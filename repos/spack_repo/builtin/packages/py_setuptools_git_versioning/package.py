@@ -17,11 +17,15 @@ class PySetuptoolsGitVersioning(PythonPackage):
 
     license("MIT")
 
+    version("3.2.2", sha256="c5b38f3242027cdc53c9eb6c4c8410496afdd2895eb0507115d44dbb98af48e5")
     version("3.0.1", sha256="c8a599bacf163b5d215552b5701faf5480ffc4d65426a5711a010b802e1590eb")
     version("1.13.3", sha256="9dfc59a31dcadcae04bcddc50534ccfc07a25a3180ab5cc1b1e3730217971c63")
 
+    depends_on("python@3.7:", type=("build", "run"))
     depends_on("py-setuptools", type=("build", "run"))
-    depends_on("py-toml@0.10.2:", when="^python@:3.10", type=("build", "run"))
+    depends_on("py-wheel", when="@3:", type="build")
+    depends_on("py-toml@0.10.2:", when="@:2.0 ^python@:3.10", type=("build", "run"))
+    depends_on("py-tomli@2.0.1:", when="@2.1: ^python@:3.10", type=("build", "run"))
     depends_on("py-packaging", type=("build", "run"))
 
     depends_on("git", type="run")
