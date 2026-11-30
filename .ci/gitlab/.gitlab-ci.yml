@@ -212,7 +212,7 @@ default:
 
 # Image for linux stacks. Only compilers in SPACK_CI_COMPILER_PATHS are registered.
 .linux-gnu:
-  image: ghcr.io/spack/linux-gnu:2026-11-26-45857315229
+  image: ghcr.io/spack/linux-gnu:2026-11-30-46507013862
   variables:
     SPACK_CI_COMPILER_PATHS: /opt/view/gcc/bin
 
