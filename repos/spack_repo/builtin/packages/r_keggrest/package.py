@@ -17,6 +17,7 @@ class RKeggrest(RPackage):
     bioc = "KEGGREST"
 
     with default_args(get_full_repo=True):
+        version("1.54.0", commit="785b874f9374f1a20780c246ba9b809a82d21aaa")  # bioc 3.24
         version("1.52.2", commit="873423d620049e78e3ce2a9ad4a627367185f8fc")  # bioc 3.23
         version("1.48.1", commit="ffe12f60ec875629deb927b786c7aad4c385b68b")  # bioc 3.21
         version("1.40.0", commit="1bdb0b57d7e9b708da14d2847c2a17ca35500b21")
