@@ -15,6 +15,11 @@ class Smartmontools(AutotoolsPackage):
 
     license("GPL-2.0-or-later")
 
+    version(
+        "7.5",
+        sha256="690b83ca331378da9ea0d9d61008c4b22dde391387b9bbad7f29387f2595f76e",
+        url="https://github.com/smartmontools/smartmontools/releases/download/RELEASE_7_5/smartmontools-7.5.tar.gz",
+    )
     version("6.6", sha256="51f43d0fb064fccaf823bbe68cf0d317d0895ff895aa353b3339a3b316a53054")
 
     depends_on("c", type="build")  # generated
