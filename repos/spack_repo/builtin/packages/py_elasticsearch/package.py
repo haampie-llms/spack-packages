@@ -15,6 +15,8 @@ class PyElasticsearch(PythonPackage):
 
     license("Apache-2.0")
 
+    version("9.6.0", sha256="eec53c1239ac1aa6f845d17aebd838c7dff1dceeb026e9c76a6e5495a37b5e03")
+    version("9.5.1", sha256="98210cd96c256dd9936f58e1c762aba94da7db7d38d058bb0fbaf7e4b9567146")
     version("8.6.2", sha256="084458e84caa91e3ad807b68aa82c022e785bead853a3b125641a25e894a1d47")
     version("7.6.0", sha256="d228b2d37ac0865f7631335268172dbdaa426adec1da3ed006dddf05134f89c8")
     version("7.5.1", sha256="2a0ca516378ae9b87ac840e7bb529ec508f3010360dd9feed605dff2a898aff5")
@@ -24,11 +26,18 @@ class PyElasticsearch(PythonPackage):
 
     variant("async", when="@8.6.2:", default=False, description="Include support for asyncio")
 
-    depends_on("py-setuptools", type="build")
+    depends_on("py-setuptools", when="@:8", type="build")
+    depends_on("py-hatchling", when="@9:", type="build")
     depends_on("python@3.7:3", when="@7.6.0:", type=("build", "run"))
+    depends_on("python@3.10:3", when="@9.5.1:", type=("build", "run"))
     depends_on("py-urllib3@1.8:1", when="@:5.2.0", type=("build", "run"))
     depends_on("py-urllib3@1.21.1:", when="@6:7", type=("build", "run"))
-    depends_on("py-elastic-transport@8.0:8", when="@8.6.2:", type=("build", "run"))
+    depends_on("py-elastic-transport@8.0:8", when="@8.6.2:8", type=("build", "run"))
+    depends_on("py-elastic-transport@9.4.1:9", when="@9.5.1:", type=("build", "run"))
+    depends_on("py-python-dateutil", when="@9.5.1:", type=("build", "run"))
+    depends_on("py-typing-extensions", when="@9.5.1:", type=("build", "run"))
+    depends_on("py-sniffio", when="@9.5.1:", type=("build", "run"))
+    depends_on("py-anyio", when="@9.5.1:", type=("build", "run"))
     depends_on("py-aiohttp@3.0:3", when="+async", type=("build", "run"))
 
     # tests_require
