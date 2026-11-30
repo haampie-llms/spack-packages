@@ -19,6 +19,7 @@ class PyKubernetes(PythonPackage):
 
     license("Apache-2.0")
 
+    version("37.0.3", sha256="862069ade8490916018a0a4e303050700f96f887edb5ec25db325a5212cb3923")
     version("29.0.0", sha256="c4812e227ae74d07d53c88293e564e54b850452715a59a927e7e1bc6b9a60459")
     version("28.1.0", sha256="1468069a573430fb1cb5ad22876868f57977930f80a6749405da31cd6086a7e9")
     version("27.2.0", sha256="d479931c6f37561dbfdf28fc5f46384b1cb8b28f9db344ed4a232ce91990825a")
@@ -36,13 +37,35 @@ class PyKubernetes(PythonPackage):
     version("10.0.1", sha256="3770a496663396ad1def665eeadb947b3f45217a08b64b10c01a57e981ac8592")
     version("9.0.0", sha256="a8b0aed55ba946faea660712595a52ae53a8854df773d96f47a63fa0c9d4e3bf")
 
+    variant("google_auth", default=True, description="Enable Google authentication", when="@37:")
+
+    # The published wheel includes the async client that the sdist setup.py leaves out.
+    patch("include-async-client.patch", when="@=37.0.3")
+
+    with when("@37:"):
+        depends_on("py-setuptools@77:", type="build")
+
+        with default_args(type=("build", "run")):
+            depends_on("python@3.10:")
+            depends_on("py-certifi@2024.7.4:")
+            depends_on("py-python-dateutil@2.8.2:")
+            depends_on("py-pydantic@2.14.2:")
+            depends_on("py-pyyaml@6.0.3:")
+            depends_on("py-oauthlib@4:")
+            depends_on("py-typing-extensions@4.16:")
+            depends_on("py-urllib3@2.8:2")
+            depends_on("py-durationpy@0.11:")
+            depends_on("py-aiohttp@3.14.5:3")
+            depends_on("py-aiohttp-retry@2.9.1:")
+            depends_on("py-google-auth@1.0.1:", when="+google_auth")
+
     depends_on("py-certifi@14.05.14:", type=("build", "run"))
-    depends_on("py-six@1.9.0:", type=("build", "run"))
+    depends_on("py-six@1.9.0:", when="@:29", type=("build", "run"))
     depends_on("py-python-dateutil@2.5.3:", type=("build", "run"))
     depends_on("py-setuptools@21.0.0:", type=("build"))
     depends_on("py-pyyaml@3.12:", when="@:18.19", type=("build", "run"))
     depends_on("py-pyyaml@5.4.1:", when="@18.20.0:", type=("build", "run"))
-    depends_on("py-google-auth@1.0.1:", type=("build", "run"))
+    depends_on("py-google-auth@1.0.1:", when="@:29", type=("build", "run"))
     depends_on("py-websocket-client@0.32:0.39,0.43:", type=("build", "run"))
     depends_on("py-requests", type=("build", "run"))
     depends_on("py-requests-oauthlib", type=("build", "run"))
