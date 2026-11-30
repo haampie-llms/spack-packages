@@ -18,6 +18,7 @@ class OpenalSoft(CMakePackage):
 
     license("LGPL-2.0-or-later")
 
+    version("1.25.2", sha256="1dbaac44e7579d5bc8847ca8db4b2e8b9fd3961041f35ee20def4958301e1089")
     version("1.23.1", sha256="796f4b89134c4e57270b7f0d755f0fa3435b90da437b745160a49bd41c845b21")
     version("1.23.0", sha256="057dcf96c3cdfcf40159800a93f57740fe79c2956f76247bee10e436b6657183")
     version("1.21.1", sha256="c8ad767e9a3230df66756a21cc8ebf218a9d47288f2514014832204e666af5d8")
@@ -26,6 +27,10 @@ class OpenalSoft(CMakePackage):
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
+    depends_on("cmake@3.13:", type="build", when="@1.25.2:")
+
+    conflicts("%gcc@:9", when="@1.25:", msg="Requires C++20")
+    conflicts("%clang@:9", when="@1.25:", msg="Requires C++20")
 
     depends_on("alsa-lib", when="+alsa")
 
