@@ -17,6 +17,11 @@ class RGoDb(RPackage):
     url = "https://www.bioconductor.org/packages/release/data/annotation/src/contrib/GO.db_3.4.1.tar.gz"
 
     version(
+        "3.24.0",
+        url="https://bioconductor.org/packages/3.24/data/annotation/src/contrib/GO.db_3.24.0.tar.gz",
+        sha256="ef235f7cc8f29295ab85d137eef47c01dc51eefd07a5dc428d887fe55b9a53bf",
+    )
+    version(
         "3.21.0",
         url="https://bioconductor.org/packages/3.21/data/annotation/src/contrib/GO.db_3.21.0.tar.gz",
         sha256="77e9e35350924fee8a096de94833c4cd25b2b997c3062c5b5f9c1070f1d7a054",
@@ -69,6 +74,7 @@ class RGoDb(RPackage):
 
     depends_on("r@2.7.0:", type=("build", "run"))
 
+    depends_on("r-annotationdbi@1.75.2:", type=("build", "run"), when="@3.24.0:")
     depends_on("r-annotationdbi@1.69.0:", type=("build", "run"), when="@3.21.0:")
     depends_on("r-annotationdbi@1.67.0:", type=("build", "run"), when="@3.20.0:")
     depends_on("r-annotationdbi@1.65.2:", type=("build", "run"), when="@3.19.1:")
