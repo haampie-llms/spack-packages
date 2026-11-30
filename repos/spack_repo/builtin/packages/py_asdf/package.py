@@ -19,6 +19,7 @@ class PyAsdf(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("6.0.0", sha256="c78c59dc7e5ec93b23479ee0b45193d1ea5a9661b8a1512a4f5a4daeeceeb7c1")
     version("4.1.0", sha256="0ff44992c85fd768bd9a9512ab7f012afb52ddcee390e9caf67e30d404122da1")
     version("3.5.0", sha256="047ad7bdd8f40b04b8625abfd119a35d18b344301c60ea9ddf63964e7ce19669")
     version("2.15.0", sha256="686f1c91ebf987d41f915cfb6aa70940d7ad17f87ede0be70463147ad2314587")
@@ -30,13 +31,18 @@ class PyAsdf(PythonPackage):
 
     with when("@3.5.0:"):
         depends_on("python@3.9:", type=("build", "run"))
+        depends_on("python@3.10:", type=("build", "run"), when="@5.2:")
+        depends_on("python@3.11:", type=("build", "run"), when="@6:")
 
         depends_on("py-setuptools-scm@8: +toml", type="build")  # for version_file
+        depends_on("py-setuptools@77:", type="build", when="@4.2:")
 
         depends_on("py-asdf-standard@1.1.0:", type=("build", "run"))
         depends_on("py-importlib-metadata@4.11.4:", type=("build", "run"), when="^python@:3.11")
         depends_on("py-numpy@1.22:", type=("build", "run"))
         depends_on("py-attrs@22.2.0:", type=("build", "run"))
+        depends_on("py-pyyaml@6:", type=("build", "run"), when="@5.2:")
+        depends_on("py-typing-extensions@4.16:", type=("build", "run"), when="@6:")
 
     with when("@2.15.0:"):
         depends_on("python@3.8:", type=("build", "run"))
@@ -45,7 +51,7 @@ class PyAsdf(PythonPackage):
         depends_on("py-setuptools-scm@3.4: +toml", type="build")
 
         depends_on("py-asdf-standard@1.0.1:", type=("build", "run"))
-        depends_on("py-asdf-transform-schemas@0.3:", type=("build", "run"))
+        depends_on("py-asdf-transform-schemas@0.3:", type=("build", "run"), when="@:5.1")
         depends_on("py-jmespath@0.6.2:", type=("build", "run"))
         depends_on("py-numpy@1.20:", type=("build", "run"))
         depends_on("py-packaging@19:", type=("build", "run"))
