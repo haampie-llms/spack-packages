@@ -17,6 +17,7 @@ class PerlPpi(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("1.291", sha256="74ac10bf66443ea813fb37d2ff5219c4d8e685379272d6699c812a39d91f3c1d")
     version("1.277", sha256="87c79f83b6876e206051965d5019d2507c551f819a86750080ec7ec43b2e0af8")
 
     depends_on("perl@5.6.0:", type=("build", "link", "run", "test"))
@@ -27,3 +28,5 @@ class PerlPpi(PerlPackage):
     depends_on("perl-test-nowarnings", type=("build", "test"))
     depends_on("perl-test-object@0.07:", type=("build", "test"))
     depends_on("perl-test-subcalls@1.07:", type=("build", "test"))
+    depends_on("perl-safe-isa", when="@1.281:", type=("build", "run", "test"))
+    depends_on("perl-yaml-pp", when="@1.281:", type=("build", "run", "test"))
