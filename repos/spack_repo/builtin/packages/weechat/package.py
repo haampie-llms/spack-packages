@@ -17,6 +17,7 @@ class Weechat(CMakePackage):
 
     license("GPL-3.0-or-later")
 
+    version("4.10.5", sha256="6a48485fc7096018ee015184a3000bf6331a9fc75b3a6c1f0722b41306e22644")
     version("2.9", sha256="3a78063b76c42ba306eacf8f74cb8c9a260f8a61d1915d0b5d76f11d2be69a53")
 
     variant("perl", default=False, description="Include perl support")
@@ -37,6 +38,15 @@ class Weechat(CMakePackage):
     depends_on("libgcrypt")
     depends_on("curl")
     depends_on("zlib-api")
+    with when("@4.10.5:"):
+        depends_on("cmake@3.18:", type="build")
+        depends_on("pkgconfig", type="build")
+        depends_on("libgcrypt@1.8:")
+        depends_on("gnutls@3.6.3:")
+        depends_on("curl@7.68:")
+        depends_on("zstd@1.4:")
+        depends_on("cjson")
+
     depends_on("ruby@1.9.1:", when="+ruby")
     depends_on("tcl@8.5:", when="+tcl")
     depends_on("perl", when="+perl")
