@@ -33,11 +33,17 @@ class Sbcl(MakefilePackage):
     license("MIT", checked_by="ashermancinelli")
 
     version("master", branch="master")
+    version(
+        "2.6.11",
+        sha256="b9b5d742d42a4b066039cf29deeffee27a47f600470666edecf325de4dbea7e3",
+        url="https://github.com/sbcl/sbcl/archive/refs/tags/sbcl-2.6.11.tar.gz",
+    )
     version("2.4.8", sha256="fc6ecdcc538e80a14a998d530ccc384a41790f4f4fc6cd7ffe8cb126a677694c")
 
     depends_on("c", type="build")
     depends_on("sbcl-bootstrap", type="build")
     depends_on("zstd", when="platform=darwin")
+    depends_on("zstd", when="+fancy")
 
     variant(
         "fancy", default=True, description="Enable extra features like compression and threading."
