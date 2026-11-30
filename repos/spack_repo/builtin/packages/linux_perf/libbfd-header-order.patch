@@ -1,0 +1,11 @@
+--- a/tools/perf/util/libbfd.c
++++ b/tools/perf/util/libbfd.c
+@@ -13,3 +13,4 @@
+ #include "util.h"
++#define PACKAGE "perf"
+ #include <tools/dis-asm-compat.h>
+ #ifdef HAVE_LIBBPF_SUPPORT
+@@ -22,3 +23,2 @@
+ #include <stdlib.h>
+-#define PACKAGE "perf"
+ #include <bfd.h>
