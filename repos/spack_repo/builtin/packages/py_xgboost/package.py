@@ -20,6 +20,11 @@ class PyXgboost(PythonPackage):
     license("Apache-2.0")
     maintainers("adamjstewart")
 
+    version(
+        "3.4.2",
+        sha256="d7de76bdaf48e9e0bc84b27c0c42f15f3d831e624d102d6c019bab7027b3cabd",
+        url="https://github.com/dmlc/xgboost/releases/download/v3.4.2/xgboost-src-3.4.2.tar.gz",
+    )
     version("2.1.4", sha256="ab84c4bbedd7fae1a26f61e9dd7897421d5b08454b51c6eb072abc1d346d08d7")
     version("2.1.1", sha256="4b1729837f9f1ba88a32ef1be3f8efb860fee6454a68719b196dc88032c23d97")
     version("2.1.0", sha256="7144980923e76ce741c7b03a14d3bd7514db6de5c7cabe96ba95b229d274f5ca")
@@ -39,9 +44,15 @@ class PyXgboost(PythonPackage):
     for ver in ["1.3.3", "1.5.2", "1.6.1", "1.6.2", "1.7.6", "2.1.0", "2.1.1", "2.1.4"]:
         depends_on("xgboost@" + ver, when="@" + ver)
 
+    depends_on("xgboost@=3.4.2", when="@=3.4.2", type=("build", "link", "run"))
+    depends_on("python@3.11:", when="@3.4.2:", type=("build", "run"))
+
     with default_args(type="build"):
-        depends_on("py-packaging@21.3:", type="build", when="@2.1.2:")
-        depends_on("py-hatchling@1.12.1:", type="build", when="@2:")
+        depends_on("py-packaging@21.3:", when="@2.1.2:2")
+        depends_on("py-hatchling@1.12.1:", when="@2")
+        depends_on("cmake@3.18:", when="@3.4.2:")
+        depends_on("ninja", when="@3.4.2:")
+        depends_on("py-scikit-build-core@0.11:", when="@3.4.2:")
         # Required to use --config-settings
         depends_on("py-pip@22.1:", when="@2:")
 
@@ -74,9 +85,28 @@ class PyXgboost(PythonPackage):
 
     # Hard-coded to search lib directory, add lib64 for certain distros
     patch("add-lib64-1.patch", when="@1")
-    patch("add-lib64-2.patch", when="@2:")
+    patch("add-lib64-2.patch", when="@2")
+
+    @property
+    def build_directory(self):
+        if self.spec.satisfies("@3.4.2:"):
+            return join_path(self.stage.source_path, "python-package")
+        return self.stage.source_path
 
     def patch(self):
+        if self.spec.satisfies("@3.4.2:"):
+            libdir = self.spec["xgboost"].libs.directories[0]
+            with working_dir(self.build_directory):
+                filter_file(
+                    'os.path.join(sys.base_prefix, "lib"),',
+                    f"{libdir!r},",
+                    join_path("xgboost", "libpath.py"),
+                    string=True,
+                )
+                # The native XGBoost dependency supplies NCCL when enabled.
+                filter_file(r'^\s*"nvidia-nccl-cu13\b[^"]*",\s*$', "", "pyproject.toml")
+            return
+
         # Hard-coded to search for system libxgboost in the Python installation prefix
         # https://github.com/dmlc/xgboost/issues/6706
         files = [os.path.join("xgboost", "libpath.py")]
@@ -88,7 +118,11 @@ class PyXgboost(PythonPackage):
             files.append("setup.py")
         filter_file(regex, repr(self.spec["xgboost"].prefix), *files, string=True)
 
-    @when("@2:")
+    @when("@3.4.2:")
+    def config_settings(self, spec, prefix):
+        return {"cmake.define.XGBOOST_USE_SYSTEM_LIBXGBOOST": "ON"}
+
+    @when("@2")
     def config_settings(self, spec, prefix):
         return {"use_system_libxgboost": True}
 
