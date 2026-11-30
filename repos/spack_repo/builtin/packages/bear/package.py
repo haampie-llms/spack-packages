@@ -2,12 +2,14 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+from spack_repo.builtin.build_systems import cargo
+from spack_repo.builtin.build_systems.cargo import CargoPackage
 from spack_repo.builtin.build_systems.cmake import CMakePackage
 
 from spack.package import *
 
 
-class Bear(CMakePackage):
+class Bear(CMakePackage, CargoPackage):
     """Bear is a tool that generates a compilation database for clang tooling
     from non-cmake build systems."""
 
@@ -18,6 +20,11 @@ class Bear(CMakePackage):
 
     license("GPL-3.0-or-later")
 
+    build_system(
+        conditional("cmake", when="@:3"), conditional("cargo", when="@4:"), default="cargo"
+    )
+
+    version("4.3.0", sha256="9205e8418445e5f00bf78f34886ac19e7317200fb1a4a18275a772e0a4a8331d")
     version("3.1.6", sha256="99cd891eec6e89b734d7cafe0e623dd8c2f27d8cbf3ee9bc4807e69e5c8fb55c")
     version("3.1.5", sha256="4ac7b041222dcfc7231c6570d5bd76c39eaeda7a075ee2385b84256e7d659733")
     version("3.1.4", sha256="a1105023795b3e1b9abc29c088cdec5464cc9f3b640b5078dc90a505498da5ff")
@@ -35,27 +42,30 @@ class Bear(CMakePackage):
     version("2.2.0", sha256="6bd61a6d64a24a61eab17e7f2950e688820c72635e1cf7ea8ea7bf9482f3b612")
     version("2.0.4", sha256="33ea117b09068aa2cd59c0f0f7535ad82c5ee473133779f1cc20f6f99793a63e")
 
-    depends_on("c", type="build")  # generated
-    depends_on("cxx", type="build")  # generated
+    depends_on("rust@1.89:", type="build", when="@4:")
+    depends_on("rust@1.90:", type="build", when="@4.3:")
 
-    depends_on("pkgconfig", when="@3:")
-    depends_on("fmt@8", when="@3.0.0:")
-    depends_on("grpc +shared", when="@3.0.0:")
-    depends_on("nlohmann-json", when="@3.0.0:")
-    depends_on("spdlog", when="@3.0.0:")
-    depends_on("cmake@2.8:", when="@2.0.4:", type="build")
-    depends_on("cmake@3.12:", when="@3.0.0:", type="build")
-    depends_on("python", type="build")
-    depends_on("googletest", type="test", when="@3:")
+    with when("build_system=cmake"):
+        depends_on("c", type="build")  # generated
+        depends_on("cxx", type="build")  # generated
 
-    # specific version constraints
-    conflicts("@3.0.0", when="%apple-clang@15", msg="Problems with nlohmann-json integration")
-    conflicts("@3.0.0", when="%clang@13.0.1", msg="Problems with std::optional")
+        depends_on("pkgconfig", when="@3:")
+        depends_on("fmt@8", when="@3.0.0:")
+        depends_on("grpc +shared", when="@3.0.0:")
+        depends_on("nlohmann-json", when="@3.0.0:")
+        depends_on("spdlog", when="@3.0.0:")
+        depends_on("cmake@2.8:", when="@2.0.4:", type="build")
+        depends_on("cmake@3.12:", when="@3.0.0:", type="build")
+        depends_on("python", type="build")
+        depends_on("googletest", type="test", when="@3:")
 
-    # general version constraints
-    conflicts("@3:", when="%gcc@:8.9", msg="Bear requires GCC with full std::filesystem support")
+        conflicts("@3.0.0", when="%apple-clang@15", msg="Problems with nlohmann-json integration")
+        conflicts("@3.0.0", when="%clang@13.0.1", msg="Problems with std::optional")
+        conflicts(
+            "@3:", when="%gcc@:8.9", msg="Bear requires GCC with full std::filesystem support"
+        )
 
-    patch("rpath-handling-3.0.20.patch", when="@3.0.20:")
+        patch("rpath-handling-3.0.20.patch", when="@3.0.20:")
 
     def cmake_args(self):
         return [
@@ -63,3 +73,18 @@ class Bear(CMakePackage):
             "-DENABLE_FUNC_TESTS=OFF",
             "-DENABLE_MULTILIB=OFF",
         ]
+
+
+class CargoBuilder(cargo.CargoBuilder):
+    def build(self, pkg, spec, prefix):
+        with working_dir(self.build_directory):
+            pkg.module.cargo(
+                "build", "--release", "--locked", "--target-dir", "target", *self.std_build_args
+            )
+            Executable("./target/release/generate-completions")("target/release/completions")
+
+    def install(self, pkg, spec, prefix):
+        with working_dir(self.build_directory):
+            Executable("./scripts/install.sh")(extra_env={"PREFIX": prefix})
+
+    check_args = ["--locked"]
