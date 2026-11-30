@@ -24,6 +24,8 @@ class Graphviz(AutotoolsPackage):
 
     license("EPL-1.0")
 
+    version("16.1.3", sha256="bf89c809b144a35ef4241ed4ed9e97104d3e116fedc92c0e52319b2abfde1a24")
+    version("16.1.2", sha256="3b4788642c123657fd1b3e177dc31e4948f6c334dfdaee3ade73927554d7746c")
     version("14.0.1", sha256="7ce6c384da3c3e5e1f2216489c37f42c313def843eea4d20199c219779f544b8")
     version("13.1.2", sha256="c062e7ef870b2b2d0196076b601839316ede3a5a10efad2e9d9f2d3fbd9d57ca")
     version("12.2.1", sha256="a990b38c3ea807a06597ce8d46d87878e59bb3fb12609fd98c02a861a4ca81b8")
@@ -198,6 +200,8 @@ class Graphviz(AutotoolsPackage):
     def configure_args(self):
         spec = self.spec
         args = ["--disable-silent-rules"]
+        if spec.satisfies("@16.1.2:"):
+            args.append("--without-aalib")
 
         use_swig = False
         for lang in self.language_bindings:
