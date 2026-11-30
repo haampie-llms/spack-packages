@@ -30,6 +30,7 @@ class PyPsyclone(PythonPackage):
 
     # Releases
     version("master", branch="master")
+    version("3.4.0", sha256="7aa4ad8185e9360ffe08d91a5f501608cbf568c00a2e9adf13b5321fcfde8862")
     version("3.3.1", sha256="9d256cc4ee1494286b1ed8b4b8447b576748008ea5e236159717db1ddc3bd09a")
     version("3.2.2", sha256="8452fad84a2e61566e8599dc6ff336c4ada73ec03e17900aa5d37afe656d46d5")
     version("3.2.1", sha256="5e8280528f3243148be9567f8cc66e978fcf287ef07156d708ca1fcb0d78929d")
@@ -48,9 +49,11 @@ class PyPsyclone(PythonPackage):
     depends_on("py-setuptools", type="build")
     depends_on("py-setuptools@77:", type="build", when="@3.3:")
     depends_on("py-pyparsing", type=("build", "run"))
+    depends_on("py-pyparsing@=3.3.2", type=("build", "run"), when="@3.4:")
     depends_on("py-graphviz", type=("build", "run"))
     depends_on("py-configparser", type=("build", "run"))
     depends_on("py-jinja2", type="build")
+    depends_on("py-jinja2", type="run", when="@3:")
     # Anything more recent than sympy 1.13.3 currently causes problems
     # https://github.com/stfc/PSyclone/issues/3474
     depends_on("py-sympy@1.13.3", type=("build", "run"))
@@ -58,7 +61,8 @@ class PyPsyclone(PythonPackage):
     depends_on("py-termcolor", type=("build", "run"))
 
     # Test cases fail without compatible versions of py-fparser:
-    depends_on("py-fparser@0.2.4", type=("build", "run"), when="@3.3:")
+    depends_on("py-fparser@=0.2.5", type=("build", "run"), when="@3.4:")
+    depends_on("py-fparser@0.2.4", type=("build", "run"), when="@3.3")
     depends_on("py-fparser@0.2.1", type=("build", "run"), when="@3.2")
     depends_on("py-fparser@0.2.0", type=("build", "run"), when="@3.0:3.1")
     depends_on("py-fparser@0.1.4", type=("build", "run"), when="@2.5.0")
