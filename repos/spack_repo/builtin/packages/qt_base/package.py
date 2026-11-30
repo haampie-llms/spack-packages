@@ -41,6 +41,7 @@ class QtPackage(CMakePackage):
     depends_on("cmake@3.16:", type="build")
     depends_on("cmake@3.19:", when="@6.8.1:", type="build")
     depends_on("cmake@3.22:", when="@6.9.0:", type="build")
+    depends_on("cmake@3.25:", when="@6.12:", type="build")
     depends_on("pkgconfig", type="build", when="platform=linux")
     depends_on("python", type="build")
 
@@ -161,6 +162,12 @@ class QtBase(QtPackage):
 
     license("BSD-3-Clause")
 
+    version(
+        "6.12.1",
+        sha256="cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53",
+        url="https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/"
+        "qtbase-everywhere-src-6.12.1.tar.xz",
+    )
     version("6.11.2", sha256="06cd7aa6b3ab19cb5a1664a2891ef0df960f78c97fa31b80b1d6d7ee70688414")
     version("6.11.1", sha256="e20852bd45cdef5da5175f3634e285e03e2be7ca437f3d2b7e1a2af7321bca7a")
     version("6.10.2", sha256="95271bc1f32db239723f597ab1899e624e3b22a16678b88520dee51ad5035faa")
