@@ -18,6 +18,7 @@ class Goimports(GoPackage):
 
     license("BSD-3-Clause", checked_by="alecbcs")
 
+    version("0.53.0", sha256="c74b3b140f7fe5d5482e5fea18fb543bf34a13c9370ade58e402e5e87e0e4cbf")
     version("0.48.0", sha256="26829576e4bb8e3fee60d2da2fcfb5f5b6c4780154b76cf73a667cd33a664a3c")
     version("0.38.0", sha256="39c2467aa441a75a5c758100291846ec5304f8f76fea2e89043071b7c526e113")
     version("0.37.0", sha256="6a88c95ce260c45fe9bdf49a3286db72e4fd3732a873676d551b777407345acf")
@@ -25,6 +26,7 @@ class Goimports(GoPackage):
     version("0.28.0", sha256="2c0aa55c1748ba406eec2db21bf44ebec62b1d5812b6ba350b5d421af1544adb")
     version("0.25.0", sha256="c536188f5db744371f526f3059960945ed580b3ee60553a4f01956251ab36d20")
 
+    depends_on("go@1.26:", type="build", when="@0.50:")
     depends_on("go@1.25:", type="build", when="@0.43:")
     depends_on("go@1.24:", type="build", when="@0.37:")
     depends_on("go@1.23:", type="build", when="@0.31:")
