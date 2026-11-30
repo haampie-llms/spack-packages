@@ -18,6 +18,7 @@ class Simdjson(CMakePackage):
 
     license("Apache-2.0 OR MIT")
 
+    version("5.4.1", sha256="69441a278d01f834d3af21b6298ed7943afebfd04053b3830d584b2c4149f646")
     version("3.12.2", sha256="8ac7c97073d5079f54ad66d04381ec75e1169c2e20bfe9b6500bc81304da3faf")
     version("3.12.1", sha256="b73e21f78eabdaf89bf026d8ef0d65d2f1a9bfdc1cb26659c4ec88959989bf70")
     version("3.12.0", sha256="1e5e82f0a34c331c1b0d0c21609791bfe6d6849edfc24983fc241626b433e1c3")
@@ -31,6 +32,7 @@ class Simdjson(CMakePackage):
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")
+    depends_on("cmake@3.14:", type="build")
 
     # variants by library linkage type
     variant("shared", default=False, description="Build a dynamically linked library")
