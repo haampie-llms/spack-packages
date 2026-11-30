@@ -22,6 +22,12 @@ class QtWebsockets(QtPackage):
 
     license("BSD-3-Clause")
 
+    version(
+        "6.12.1",
+        sha256="a8d91e4649b22e9f606eb1f363a10f77ac82d1c22945d5ff3c88a8f7410a0d8e",
+        url="https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/"
+        "qtwebsockets-everywhere-src-6.12.1.tar.xz",
+    )
     version("6.11.2", commit="3eab06de7076a83514e98c2403baa433d137b013", submodules=True)
     version("6.11.1", commit="451920600d7f0b8a4b458bba56a2dd303e587026", submodules=True)
     version("6.10.2", commit="2b969cb983d1e22df0e6fc6ece54043942090bd8", submodules=True)
