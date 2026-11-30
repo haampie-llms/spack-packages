@@ -19,6 +19,16 @@ class Qemu(AutotoolsPackage):
     # Docs say TCG is "under a BSD license" but all the headers for TCG have the MIT license.
     license("GPL-2.0-only AND LGPL-2.1-only AND MIT", checked_by="tgamblin")
 
+    _gitlab_archive = (
+        "https://gitlab.com/api/v4/projects/qemu-project%2F{}/repository/archive.tar.gz?sha={}"
+    )
+
+    # The upstream release tarball is unavailable. Use the signed tag's tree and its wraps.
+    version(
+        "11.1.4",
+        sha256="96a5008c21642960e7636167fe688abcf85973395430bb53b1ccf9e515fc2000",
+        url=_gitlab_archive.format("qemu", "d82d183997549b1c62836a19621dad1cb48fbaf5"),
+    )
     version("10.1.0", sha256="e0517349b50ca73ebec2fa85b06050d5c463ca65c738833bd8fc1f15f180be51")
     version("9.2.4", sha256="f3cc1c4eabfdb288218ac3e33763dbe9e276d8bc890b867a2335d58de2ddd39a")
     version("9.1.0", sha256="816b7022a8ba7c2ac30e2e0cf973e826f6bcc8505339603212c5ede8e94d7834")
@@ -108,9 +118,51 @@ class Qemu(AutotoolsPackage):
     version("0.10.0", sha256="cd554729fa9d0ec17164afbc1cea62d02bde3db8e16db3fd1b8e71d8e1b3dd41")
     version("0.9.1", sha256="a9655a471d0649f5540b890447b35849c162d9b986bf2bbddcb68461748e0f42")
 
+    with when("@=11.1.4"):
+        resource(
+            name="keycodemapdb",
+            url=_gitlab_archive.format("keycodemapdb", "f5772a62ec52591ff6870b7e8ef32482371f22c6"),
+            sha256="b80915dc0b1e2ca9868b7492c422e9acb0b452394614c77c824b4dda284b7ea5",
+            destination="subprojects",
+            placement="keycodemapdb",
+        )
+        resource(
+            name="berkeley-softfloat-3",
+            url=_gitlab_archive.format(
+                "berkeley-softfloat-3", "b64af41c3276f97f0e181920400ee056b9c88037"
+            ),
+            sha256="be8c14c23b18bbf661f4db24fdc30af38cb785e4fe862ba90fa0a5f0114f7d3a",
+            destination="subprojects",
+            placement="berkeley-softfloat-3",
+        )
+        resource(
+            name="berkeley-testfloat-3",
+            url=_gitlab_archive.format(
+                "berkeley-testfloat-3", "e7af9751d9f9fd3b47911f51a5cfd08af256a9ab"
+            ),
+            sha256="4785bcfd128419aed17c6a9b74a791a1b1db919c03047963e62b8506b1abd6d6",
+            destination="subprojects",
+            placement="berkeley-testfloat-3",
+        )
+        resource(
+            name="slof",
+            url=_gitlab_archive.format("SLOF", "47457c9078a217150aa1634f2657e6804fbde467"),
+            sha256="f9e429b6ab07c0485862b302d849089eb278c8e8b3e4e19a7f4a80a39d8e1153",
+            destination="roms",
+            placement="spack-slof",
+        )
+
+    patch("linux-user-madvise-target.patch", when="@=11.1.4 platform=linux")
+    patch(
+        "https://github.com/qemu/qemu/commit/bdfe26faca7b7c8daa7895783d55ec6d05164880.patch?full_index=1",
+        sha256="11d68c62210a6256da6160a611d15ab3f4c62d73491e7dcd4f460e69c5ee8893",
+        when="@=11.1.4",
+    )
+
     with default_args(type="build"):
         depends_on("python")
         depends_on("python@3.8:", when="@8.2:")
+        depends_on("python@3.9:", when="@10.1:")
         # qemu is not forward compatible with pip 25.2, which is vendored by python,
         # bumped in v3.13.6
         # https://github.com/qemu/qemu/commit/6ad034e71232c2929ed546304c9d249312bb632f
@@ -124,6 +176,9 @@ class Qemu(AutotoolsPackage):
     depends_on("diffutils", type="build")
     depends_on("py-tomli", when="@9:", type="build")
     depends_on("meson@1.1.0:", when="@9:", type="build")
+    depends_on("meson@1.5.0:", when="@9.2:", type="build")
+    depends_on("py-setuptools@44.1.1:", when="@11.0:", type="build")
+    depends_on("py-wheel@0.34.2:", when="@11.0:", type="build")
 
     depends_on("bison", when="@9:")
     depends_on("bzip2", when="@9:")
@@ -153,6 +208,19 @@ class Qemu(AutotoolsPackage):
 
     build_directory = "build"
 
+    @run_before("configure")
+    def prepare_git_archive(self):
+        if self.spec.satisfies("@=11.1.4"):
+            source = self.stage.source_path
+            subprojects = join_path(source, "subprojects")
+            for name in ("berkeley-softfloat-3", "berkeley-testfloat-3"):
+                install_tree(
+                    join_path(subprojects, "packagefiles", name), join_path(subprojects, name)
+                )
+            # The archive has an empty gitlink directory, so the resource uses a staging name.
+            roms = join_path(source, "roms")
+            install_tree(join_path(roms, "spack-slof"), join_path(roms, "SLOF"))
+
     @when("@9:")
     def configure_args(self):
         args = [
@@ -171,6 +239,8 @@ class Qemu(AutotoolsPackage):
             "--enable-zstd",
             "--disable-docs",
         ]
+        if self.spec.satisfies("@=11.1.4"):
+            args.append("--disable-download")
         extra_cflags = "-Wno-unknown-warning-option"
         if self.spec.satisfies("platform=darwin %apple-clang"):
             # qemu 9: uses pthread_jit_write_protect_np which requires OSX 11.0 or newer
