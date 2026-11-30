@@ -19,8 +19,10 @@ class PyOpenai(PythonPackage):
 
     tags = ["e4s"]
 
-    license("MIT")
+    license("Apache-2.0", when="@1:")
+    license("MIT", when="@:0")
 
+    version("3.66.0", sha256="2764e304af68a61827c3f27f9e6aaf613fbdcad7c37a34b098f5a51e5fe4c934")
     version("2.29.0", sha256="32d09eb2f661b38d3edd7d7e1a2943d1633f572596febe64c0cd370c86d52bec")
     version("2.26.0", sha256="b41f37c140ae0034a6e92b0c509376d907f3a66109935fba2c1b471a7c05a8fb")
     version("0.27.8", sha256="2483095c7db1eee274cebac79e315a986c4e55207bb4fa7b82d185b3a2ed9536")
@@ -42,27 +44,33 @@ class PyOpenai(PythonPackage):
     )
     variant("realtime", default=False, description="support for Realtime API", when="@1.58:")
 
+    depends_on("python@3.10:", type=("build", "run"), when="@3:")
     depends_on("python@3.9:", type=("build", "run"), when="@2.7.2:")
     depends_on("python@3.8:", type=("build", "run"), when="@1.54:")
     depends_on("python@3.7.1:", type=("build", "run"))
-    depends_on("py-httpx@0.23.0:0", type=("build", "run"), when="@1:")
-    depends_on("py-pydantic@1.9.0:2", type=("build", "run"), when="@1:")
-    depends_on("py-tqdm@4:", type=("build", "run"), when="@1:")  # the repo says tqdm>4, impossible
-    depends_on("py-tqdm", type=("build", "run"))
+    depends_on("py-httpx2@2.12:2", type=("build", "run"), when="@3:")
+    depends_on("py-httpx@0.23.0:0", type=("build", "run"), when="@1:2")
+    depends_on("py-pydantic@1.10.13:1,2.4:2", type=("build", "run"), when="@3:")
+    depends_on("py-pydantic@1.9.0:2", type=("build", "run"), when="@1:2")
+    depends_on("py-tqdm@4:", type=("build", "run"), when="@1:2")
+    depends_on("py-tqdm", type=("build", "run"), when="@:0")
     depends_on("py-typing-extensions@4.14:4", type=("build", "run"), when="@2.29:")
     depends_on("py-typing-extensions@4.11:4", type=("build", "run"), when="@1.40:2.28")
     depends_on("py-typing-extensions@4.7:4", type=("build", "run"), when="@1.6:1.39")
     depends_on("py-typing-extensions@4.5:4", type=("build", "run"), when="@1:1.5")
     depends_on("py-typing-extensions", type=("build", "run"), when="^python@3.7")
+    depends_on("py-anyio@4.10:4", type=("build", "run"), when="@3:")
     depends_on("py-anyio@3.5:4", type=("build", "run"), when="@1.3.8:")
     depends_on("py-anyio@3.5:3", type=("build", "run"), when="@:1.3.7")
-    depends_on("py-distro@1.7.0:1", type=("build", "run"), when="@1:")
+    depends_on("py-distro@1.7.0:1", type=("build", "run"), when="@1:2")
     depends_on("py-sniffio", type=("build", "run"), when="@1.3.6:")
+    depends_on("py-jiter@0.16:0", type=("build", "run"), when="@3:")
     depends_on("py-jiter@0.10:0", type=("build", "run"), when="@2.3.0:")
     depends_on("py-jiter@0.4:0", when="@1.40:", type=("build", "run"))
-    depends_on("py-hatchling@1.26.3:", when="@1.66.4:", type="build")  # upstream pins 1.26.3
+    depends_on("py-hatchling@=1.33.0", when="@3.60:", type="build")
+    depends_on("py-hatchling@1.26.3:", when="@1.66.4:", type="build")
     depends_on("py-hatchling", when="@1:", type="build")
-    depends_on("py-hatch-fancy-pypi-readme", when="@1:", type="build")
+    depends_on("py-hatch-fancy-pypi-readme", when="@1:2", type="build")
 
     # Historical dependencies
     depends_on("py-setuptools", when="@0", type="build")
@@ -73,7 +81,7 @@ class PyOpenai(PythonPackage):
         depends_on("py-numpy@1:", type=("build", "run"), when="@1:")
         depends_on("py-numpy", type=("build", "run"))
         depends_on("py-pandas@1.2.3:", type=("build", "run"))
-        depends_on("py-pandas-stubs@1.1.0.11:", type=("build", "run"))
+        depends_on("py-pandas-stubs@1.1.0.11:", when="@:2", type=("build", "run"))
 
         # Historical dependencies
         depends_on("py-openpyxl@3.0.7:", type=("build", "run"), when="@:0")
@@ -86,11 +94,16 @@ class PyOpenai(PythonPackage):
         depends_on("py-openpyxl@3.0.7:", type=("build", "run"))
 
     with when("+aiohttp"):
-        depends_on("py-aiohttp", type=("build", "run"))
-        depends_on("py-httpx-aiohttp@0.1.9:", type=("build", "run"))
+        depends_on("py-aiohttp", when="@:2", type=("build", "run"))
+        depends_on("py-httpx-aiohttp@0.1.9:", when="@:2", type=("build", "run"))
+        depends_on("py-aiohttp@3.14.4:", when="@3.60:", type=("build", "run"))
+        depends_on("py-multidict@6.9.1:", when="@3.60:", type=("build", "run"))
+        depends_on("py-yarl@1.25.1:", when="@3.60:", type=("build", "run"))
 
     with when("+realtime"):
-        depends_on("py-websockets@13:15", type=("build", "run"))
+        depends_on("py-websockets@13:15", when="@:3.60", type=("build", "run"))
+        depends_on("py-websockets@13:16", when="@3.61:3.62", type=("build", "run"))
+        depends_on("py-websockets@13:17", when="@3.63:", type=("build", "run"))
 
     with when("+voice"):
         depends_on("py-sounddevice@0.5.1:", type=("build", "run"))
