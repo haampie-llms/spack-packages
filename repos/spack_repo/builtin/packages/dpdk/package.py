@@ -21,6 +21,11 @@ class Dpdk(MakefilePackage, MesonPackage):
     license("BSD-3-Clause AND GPL-2.0-only")
 
     version("main", branch="main")
+    version(
+        "26.11",
+        sha256="392b7be5d830ecd6842ce12f5dbd530f8211c20efebc65e7992dfe15ee32ed33",
+        url="https://static.dpdk.org/rel/dpdk-26.11.tar.xz",
+    )
     version("23.03", sha256="8a8fa67941b1e0d428937f9068f401457e4e4fd576031479450da065385b332c")
     version("22.11", sha256="ed8b2a2b153f0311ffa065d35af29a098367af44a22b3c33e191e1a74211f2e3")
     version("20.02", sha256="29e56ea8e47e30110ecb881fa5a37125a865dd2d45b61f68e93e334caaab16b7")
@@ -40,6 +45,7 @@ class Dpdk(MakefilePackage, MesonPackage):
     )
 
     with when("build_system=meson"):
+        depends_on("meson@0.61:", type="build", when="@26.11:")
         depends_on("cmake@3.9:", type="build")
         depends_on("ninja", type="build")
         depends_on("py-pyelftools", when="@22.11:")
