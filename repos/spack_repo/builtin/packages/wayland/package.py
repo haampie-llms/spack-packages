@@ -33,6 +33,7 @@ class Wayland(MesonPackage, AutotoolsPackage):
 
     license("MIT")
 
+    version("1.26.0", sha256="56b3a985cbfe17a926e3bcf037e4d374f44eaa33f3a4b364549dddf0d324cebc")
     version("1.23.1", sha256="158ec49af498f2558c7fbf7e8b070d010d4e270cc6076003a18a6c813f87e244")
     version("1.23.0", sha256="7c5c28fa73f22d1c5021e17e1148f29ab17bf8b776a406f1c4489d3e2992ec3a")
     version("1.22.0", sha256="bbca9c906a8fb8992409ebf51812f19e2a784b2c169d4b784cdd753b4bb448ef")
@@ -55,6 +56,7 @@ class Wayland(MesonPackage, AutotoolsPackage):
     with when("build_system=meson"):
         depends_on("meson@0.56.0:", type="build")
         depends_on("meson@0.57.0:", type="build", when="@1.23:")
+        depends_on("meson@0.64.0:", type="build", when="@1.25:")
 
     depends_on("pkgconfig", type="build")
     depends_on("libxml2")
