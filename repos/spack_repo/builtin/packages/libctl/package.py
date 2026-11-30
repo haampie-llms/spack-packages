@@ -17,6 +17,7 @@ class Libctl(AutotoolsPackage):
 
     license("GPL-2.0-or-later AND LGPL-2.1-or-later")
 
+    version("4.7.1", sha256="e023b4a3b6975b45260bcf343f305a62f2a7988c7349bc0dacc1208ccbf7b6b5")
     version("4.5.1", sha256="fcfeb2f13dda05b560f0ec6872757d9318fdfe8f4bc587eb2053a29ba328ae25")
     version("4.5.0", sha256="621e46a238c4d5e8ce0866183f8e04abac6e1a94d90932af0d56ee61370ea153")
     version("4.2.0", sha256="0341ad6ea260ecda2efb3d4b679abb3d05ca6211792381979b036177a9291975")
@@ -34,9 +35,12 @@ class Libctl(AutotoolsPackage):
     def configure_args(self):
         spec = self.spec
 
-        return [
+        args = [
             "--enable-shared",
             "GUILE={0}".format(join_path(spec["guile"].prefix.bin, "guile")),
             "GUILE_CONFIG={0}".format(join_path(spec["guile"].prefix.bin, "guile-config")),
             "LIBS=-lm",
         ]
+        if spec.satisfies("@4.6:"):
+            args.append("--without-python")
+        return args
