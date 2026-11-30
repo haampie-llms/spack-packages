@@ -18,6 +18,11 @@ class Gdl(CMakePackage):
     homepage = "https://github.com/gnudatalanguage/gdl"
     url = "https://github.com/gnudatalanguage/gdl/archive/v0.9.9.tar.gz"
 
+    version(
+        "1.1.3",
+        sha256="7f2b39cec13d7589e7d810ca2197ffb080f80d3de0de440a8cba26e21cadf8a1",
+        url="https://github.com/gnudatalanguage/gdl/releases/download/v1.1.3/gdl-v1.1.3.tar.gz",
+    )
     version("0.9.9", sha256="ad5de3fec095a5c58b46338dcc7367d2565c093794ab1bbcf180bba1a712cf14")
     version("0.9.8", sha256="0e22df7314feaf18a76ae39ee57eea2ac8c3633bc095acbc25e1e07277d7c98b")
 
@@ -38,16 +43,17 @@ class Gdl(CMakePackage):
     depends_on("fortran", type="build")  # generated
 
     depends_on("cmake@3:", type="build")
+    depends_on("cmake@3.13.3:", when="@1.1.3:", type="build")
     depends_on("graphicsmagick", when="+graphicsmagick")
     depends_on("hdf", when="+hdf4")
+    depends_on("hdf@:4.3", when="@:0.9.9 +hdf4")
     depends_on("hdf5", when="+hdf5")
     depends_on("libx11", when="+x11")
-    depends_on("plplot+wx", when="+wx@:5.11")
-    depends_on("plplot+wx+wxold", when="+wx@5.12:")
-    depends_on("plplot~wx", when="~wx")
-    # Too many dependencies to test if GDL supports PROJ.6,
-    # so restricting to old API
-    depends_on("proj@:5", when="+proj")
+    # GDL builds its own PLplot drivers starting in 1.1.1.
+    depends_on("plplot+wx", when="@:1.0.6 +wx")
+    depends_on("plplot~wx", when="@:1.0.6 ~wx")
+    depends_on("proj@:5", when="@:0.9.9 +proj")
+    depends_on("proj", when="@1.0: +proj")
     depends_on("wxwidgets", when="+wx")
 
     depends_on("eigen")
@@ -59,10 +65,23 @@ class Gdl(CMakePackage):
     depends_on("libxinerama")
     depends_on("libxxf86vm")
     depends_on("netcdf-c")
-    depends_on("pslib")
+    depends_on("pslib", when="@:0.9.9")
     depends_on("readline")
     depends_on("libtirpc", type="link")
     depends_on("libgeotiff", type="link")
+
+    with when("@1.1.3:"):
+        depends_on("eccodes")
+        depends_on("expat")
+        depends_on("freetype")
+        depends_on("glpk")
+        depends_on("libpng")
+        depends_on("libtiff")
+        depends_on("ncurses")
+        depends_on("qhull")
+        depends_on("shapelib")
+        depends_on("udunits")
+        depends_on("zlib-api")
 
     # Building the Python module requires patches currently targetting 0.9.8
     # othwerwise asking for the Python module *only* builds the Python module
@@ -108,15 +127,17 @@ class Gdl(CMakePackage):
         else:
             args += ["-DOPENMP=OFF"]
 
+        proj_option = "LIBPROJ" if self.spec.satisfies("@1.0:") else "LIBPROJ4"
+        args.append(self.define_from_variant(proj_option, "proj"))
         if self.spec.satisfies("+proj"):
-            args += ["-DLIBPROJ4=ON", "-DLIBPROJ4DIR={0}".format(self.spec["proj"].prefix)]
-        else:
-            args += ["-DLIBPROJ4=OFF"]
+            args.append(self.define(proj_option + "DIR", self.spec["proj"].prefix))
 
         if self.spec.satisfies("+python"):
             args += ["-DPYTHON_MODULE=ON"]
         else:
             args += ["-DPYTHON_MODULE=OFF"]
+            if self.spec.satisfies("@0.9.9:"):
+                args += ["-DPYTHON=OFF"]
 
         if self.spec.satisfies("+wx"):
             args += ["-DWXWIDGETS=ON"]
