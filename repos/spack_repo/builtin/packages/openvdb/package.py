@@ -16,12 +16,14 @@ class Openvdb(CMakePackage):
     homepage = "https://github.com/AcademySoftwareFoundation/openvdb"
     url = "https://github.com/AcademySoftwareFoundation/openvdb/archive/refs/tags/v13.0.0.tar.gz"
     git = "https://github.com/AcademySoftwareFoundation/openvdb.git"
-    license("MPL-2.0")
+    license("MPL-2.0", when="@:11")
+    license("Apache-2.0", when="@12:")
 
     # Github account name for drew@lagrangian.xyz
     maintainers("eloop")
 
     version("master", branch="master")
+    version("14.0.0", sha256="2c38592a42a9dc1f3e9749418cc9d286d88ed912232dafee954ce5156174e5b0")
     version("13.0.0", sha256="4d6a91df5f347017496fe8d22c3dbb7c4b5d7289499d4eb4d53dd2c75bb454e1")
     version("10.0.0", sha256="6d4f6b5ccd0f9d35a4886d9a51a98c97fa314f75bf9737c5121e91b706e2db70")
     version("9.1.0", sha256="914ee417b4607c75c95b53bc73a0599de4157c7d6a32e849e80f24e40fb64181")
@@ -37,18 +39,21 @@ class Openvdb(CMakePackage):
     variant("vdb_render", default=False, description="Build the vdb_render tool.")
     # variant("ax", default=False, description="Build the AX extension.")
 
+    depends_on("c", type="build", when="@14:")
     depends_on("cxx", type="build")
     depends_on("cmake@3.18:", type="build")  # VDB 10+ needed newer cmake.
     depends_on("cmake@3.24:", type="build", when="@13:")
     depends_on("git", type="build", when="@develop")
 
     depends_on("ilmbase", when="@8:9")  # note: ilmbase has been rolled into OpenEXR 3
-    depends_on("imath@3.1:", when="@13:")
+    depends_on("imath@3.1:", when="@13")
+    depends_on("imath@3.2:", when="@14: +vdb_render")
 
-    depends_on("openexr")
+    depends_on("openexr", when="@:13")
     depends_on("openexr@2.3", when="@8:9")
     depends_on("openexr@2.3:", when="@10")
-    depends_on("openexr@3.2:", when="@13:")
+    depends_on("openexr@3.2:", when="@13")
+    depends_on("openexr@3.3:", when="@14: +vdb_render")
 
     depends_on("intel-tbb")
     depends_on("intel-tbb@:2020.1", when="@:8.1")
@@ -57,17 +62,19 @@ class Openvdb(CMakePackage):
 
     depends_on("jemalloc")
     depends_on("zlib-api")
-    depends_on("c-blosc@1.17:")
+    depends_on("c-blosc@1.17:", when="@:13")
+    depends_on("zstd@1.5.2:", when="@14:")
 
     depends_on("boost+iostreams+system@1.82:", type=("build", "link"), when="@:10")
-    depends_on("boost+iostreams@1.82:", type=("build", "link"), when="@13:")
+    depends_on("boost+iostreams@1.82:", type=("build", "link"), when="@13:13.1")
 
     with when("+python"):
         extends("python")
         depends_on("py-numpy", type=("build", "link"))
         with when("@13:"):
             depends_on("python@3.11", type=("build", "link"))
-            depends_on("py-nanobind", type=("build"))
+            depends_on("py-nanobind", type="build")
+        depends_on("py-nanobind@2.5:", type="build", when="@14:")
         with when("@:10"):
             depends_on("python@3.10", type=("build", "link"))
             # pre py-nanobind they used boost python
@@ -83,11 +90,6 @@ class Openvdb(CMakePackage):
     def cmake_args(self):
         args = [
             self.define("OPENVDB_BUILD_CORE", True),
-            # Force the specific Spack-built Boost prefix
-            self.define("Boost_ROOT", self.spec["boost"].prefix),
-            self.define("Boost_NO_BOOST_CMAKE", True),
-            self.define("Boost_NO_SYSTEM_PATHS", True),
-            self.define_from_variant("BUILD_SHARED_LIBS", "shared"),
             self.define_from_variant("OPENVDB_BUILD_VDB_PRINT", "vdb_print"),
             self.define_from_variant("OPENVDB_BUILD_VDB_LOD", "vdb_lod"),
             self.define_from_variant("OPENVDB_BUILD_VDB_RENDER", "vdb_render"),
@@ -97,8 +99,29 @@ class Openvdb(CMakePackage):
             # self.define_from_variant("OPENVDB_BUILD_AX_BINARIES", "ax"),
         ]
 
-        if self.spec.satisfies("+python"):
-            args.append(self.define("Python3_EXECUTABLE", self.spec["python"].command.path))
+        if self.spec.satisfies("@14:"):
+            args.extend(
+                [
+                    self.define_from_variant("OPENVDB_CORE_SHARED", "shared"),
+                    self.define("OPENVDB_CORE_STATIC", "~shared" in self.spec),
+                    self.define_from_variant("USE_EXR", "vdb_render"),
+                ]
+            )
+        else:
+            args.append(self.define_from_variant("BUILD_SHARED_LIBS", "shared"))
+
+        if "boost" in self.spec:
+            args.extend(
+                [
+                    self.define("Boost_ROOT", self.spec["boost"].prefix),
+                    self.define("Boost_NO_BOOST_CMAKE", True),
+                    self.define("Boost_NO_SYSTEM_PATHS", True),
+                ]
+            )
+
+        if "+python" in self.spec:
+            python_var = "Python_EXECUTABLE" if "@14:" in self.spec else "Python3_EXECUTABLE"
+            args.append(self.define(python_var, self.spec["python"].command.path))
 
         return args
 
