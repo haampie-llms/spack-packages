@@ -31,6 +31,7 @@ class WaylandProtocols(MesonPackage, AutotoolsPackage):
 
     license("MIT")
 
+    version("1.50", sha256="6f618077d14f6cd13be53133bc0cfb50107cfff2b98b25c06510300ce3a410da")
     version("1.45", sha256="460dad72a6c84b2a7d80745bee43d96ba117f4e3dfc4d7c45f83f66469ea27df")
     version("1.44", sha256="a8670a81a92a7108deff767a7b725afaa819b6c5a8b857cba41eac6acba783eb")
     version("1.43", sha256="05fc0ff0c6b3081549d8f81c6b584076a20be18e8c2b9be65ae09ce05e5aea9e")
@@ -69,6 +70,8 @@ class WaylandProtocols(MesonPackage, AutotoolsPackage):
 
     depends_on("pkgconfig", type="build")
     depends_on("wayland")
+    depends_on("wayland@1.22.90:", when="@1.49:")
+    depends_on("wayland@1.25:", when="@1.49:", type="test")
 
 
 class MesonBuilder(meson.MesonBuilder):
