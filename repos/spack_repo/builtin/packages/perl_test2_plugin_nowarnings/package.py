@@ -17,7 +17,13 @@ class PerlTest2PluginNowarnings(PerlPackage):
 
     license("Artistic-2.0")
 
+    version(
+        "0.10",
+        sha256="c97cb1122cc6e3e4a079059da71e12f65760bfb0671d19d25a7ec7c5f1f240fb",
+        url="https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/Test2-Plugin-NoWarnings-0.10.tar.gz",
+    )
     version("0.09", sha256="be3dd800042eef362bf17d2056cf9e934dee91ccce98e4f178b8fb5772f2fb74")
 
     depends_on("perl-ipc-run3", type=("build", "test"))
     depends_on("perl-test2-suite", type=("build", "test"))
+    depends_on("perl-module-pluggable", when="@0.10:", type="test")
