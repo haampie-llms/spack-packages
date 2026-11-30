@@ -20,6 +20,12 @@ class PyParsl(PythonPackage):
     license("Apache-2.0")
 
     version(
+        "2026.11.30", sha256="3e9ef568484dcb31999e53e04adff9144b955c305dd513696c7f3071120ddf1f"
+    )
+    version(
+        "2026.11.23", sha256="79c73e80a998c9a00533c0787a99da509c08f852100f950673b7e7953e750e3d"
+    )
+    version(
         "2026.02.16", sha256="9867f0027251a36022c340c0cbfe5c6173220e1499ee4757f71ff47afeeaf730"
     )
     version(
@@ -39,6 +45,7 @@ class PyParsl(PythonPackage):
     depends_on("py-setuptools", type="build")
     depends_on("py-pyzmq@17.1.2:", type=("build", "run"))
     depends_on("py-typeguard@2.10:2,4", type=("build", "run"), when="@2026.02.16:")
+    depends_on("py-typeguard@4", when="@2026.11.23:", type=("build", "run"))
     depends_on("py-typeguard@2.10:2", type=("build", "run"), when="@2023.08.21")
     depends_on("py-typeguard@2.10:", type=("build", "run"), when="@:1.2")
     depends_on("py-typing-extensions@4.6:4", type=("build", "run"), when="@2023.08.21:")
@@ -52,10 +59,11 @@ class PyParsl(PythonPackage):
     depends_on("py-paramiko", type=("build", "run"), when="@:2023.08.21")
     depends_on("py-psutil@5.5.1:", type=("build", "run"))
     depends_on("py-setproctitle", type=("build", "run"), when="@2023.08.21:")
-    depends_on("py-filelock@3.13:3", type=("build", "run"), when="@2026.02.16:")
+    depends_on("py-filelock@3.13:3", type=("build", "run"), when="@2026.02.16:2026.11.22")
+    depends_on("py-filelock@3.13:4", when="@2026.11.23:", type=("build", "run"))
 
     with when("+monitoring"):
-        depends_on("py-sqlalchemy@2.0", type=("build", "run"), when="@2026.02.16")
+        depends_on("py-sqlalchemy@2.0", type=("build", "run"), when="@2026.02.16:")
         depends_on("py-sqlalchemy@1.4:1", type=("build", "run"), when="@2023.08.21")
         depends_on("py-sqlalchemy@1.3", type=("build", "run"), when="@:1.2")
         conflicts("^py-sqlalchemy@1.3.4", when="@:1.2")
