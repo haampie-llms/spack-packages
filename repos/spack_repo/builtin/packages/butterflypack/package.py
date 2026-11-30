@@ -31,6 +31,7 @@ class Butterflypack(CMakePackage):
     license("BSD-3-Clause-LBNL")
 
     version("master", branch="master")
+    version("5.0.0", sha256="9a6ba1685b0181851faba3f020285893c61318f6abcfca2309cc26703485ecf5")
     version("4.1.0", sha256="3782840011a28c89339059e02062f4a21ab5b97f95d16cdba6ae0b66c7b5fb33")
     version("4.0.0", sha256="f632ef4e4b5a349a36d86c286039440badac57d3047751174dfe3990c750a31d")
     version("3.2.0", sha256="0f1570947f0a7c0e130bbec3abbb2fa275ae453dc3f428e7a3a2265fecafe1ae")
@@ -55,8 +56,11 @@ class Butterflypack(CMakePackage):
     depends_on("cxx", type="build")  # generated
     depends_on("fortran", type="build")  # generated
 
+    depends_on("cmake@3.14:", type="build", when="@5:")
+
     depends_on("mpi")
     depends_on("blas")
+    depends_on("openblas@0.3.28:~ilp64", when="@5: ^[virtuals=blas] openblas")
     depends_on("lapack")
     depends_on("scalapack")
     depends_on("arpack-ng")
