@@ -18,6 +18,7 @@ class Evtgen(CMakePackage):
 
     maintainers("vvolkl")
 
+    version("03.01.00", sha256="ebe50b528b11ded8725826411f66ea75f8437f089dbe09d327e707996e6a48d5")
     version("02.02.03", sha256="b642700b703190e3304edb98ff464622db5d03c1cfc5d275ba4a628227d7d6d0")
     version("02.02.02", sha256="e543d1213cd5003124139d0dc7eee9247b0b9d44154ff8a88bac52ba91c5dfc9")
     version("02.02.01", sha256="1fcae56c6b27b89c4a2f4b224d27980607442185f5570e961f6334a3543c6e77")
@@ -34,9 +35,11 @@ class Evtgen(CMakePackage):
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")
+    depends_on("cmake@3.11:", when="@03.01.00:", type="build")
 
     depends_on("hepmc", when="~hepmc3")
     depends_on("hepmc3", when="+hepmc3")
+    depends_on("root", when="@03.01.00: +hepmc3", type="build")
     depends_on("pythia8@:8.309", when="@:02.02.00 +pythia8")
     depends_on("pythia8", when="+pythia8")
     depends_on("tauola~hepmc3", when="+tauola~hepmc3")
@@ -73,6 +76,8 @@ class Evtgen(CMakePackage):
         args.append(self.define_from_variant("EVTGEN_PHOTOS", "photos"))
         args.append(self.define_from_variant("EVTGEN_SHERPA", "sherpa"))
         args.append(self.define_from_variant("EVTGEN_HEPMC3", "hepmc3"))
+        if self.spec.satisfies("@03.01.00: +sherpa"):
+            args.append(self.define("EVTGEN_SHERPA3", self.spec["sherpa"].satisfies("@3:")))
 
         return args
 
@@ -81,7 +86,7 @@ class Evtgen(CMakePackage):
         # the `-undefined dynamic_lookup` flag enables weak linking on Mac
         # Patch taken from CMS recipe:
         # https://github.com/cms-sw/cmsdist/blob/IB/CMSSW_12_1_X/master/evtgen.spec#L48
-        if not self.spec.satisfies("platform=darwin %gcc"):
+        if not self.spec.satisfies("@:02 platform=darwin %gcc"):
             return
 
         filter_file("-shared", "-dynamiclib -undefined dynamic_lookup", "make.inc")
