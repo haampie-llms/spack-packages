@@ -16,6 +16,7 @@ class Libpsl(AutotoolsPackage):
 
     license("MIT")
 
+    version("0.23.3", sha256="93941f85a1e7bd593fa94f299233cb5dfc91cd144fd9a78a6ceb75001c5b03be")
     version("0.21.5", sha256="1dcc9ceae8b128f3c0b3f654decd0e1e891afc6ff81098f227ef260449dae208")
     version("0.21.2", sha256="e35991b6e17001afa2c0ca3b10c357650602b92596209b7492802f3768a6285f")
     version("0.20.2", sha256="7aa949fd3fdba61b0dc7b3f4c2520263b942c189746e157f48436386eca3398e")
@@ -44,7 +45,7 @@ class Libpsl(AutotoolsPackage):
     def configure_args(self):
         spec = self.spec
 
-        args = [f"PYTHON={spec['python'].command.path}"]
+        args = [f"PYTHON={spec['python'].command.path}", "--enable-runtime=libicu"]
 
         if self.run_tests:
             args.append("--enable-valgrind-tests")
