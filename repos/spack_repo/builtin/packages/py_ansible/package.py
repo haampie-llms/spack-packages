@@ -18,6 +18,11 @@ class PyAnsible(PythonPackage):
 
     license("GPL-3.0-or-later")
 
+    version(
+        "15.1.0",
+        sha256="17d608b6d4e6f6425f0cd1f53dd055fd24f2ea5928e405cf32dcf4b922902fbf",
+        url="https://files.pythonhosted.org/packages/source/a/ansible/ansible-15.1.0.tar.gz",
+    )
     version("2.16.3", sha256="1ea5d3110f19d11bd1f330ab00bcc0dbfc51a5146349da849b8496be50b0bff7")
     version("2.9.2", sha256="27673726435e8773ef031ef6ffb121b8ec75b85b07b7684454b430c3c9a848a9")
     version("2.9.1", sha256="087a7644890e27c26171b0d24fc5d64024f12201ffb81d222aaa5704987e4c12")
@@ -28,19 +33,24 @@ class PyAnsible(PythonPackage):
     version("2.7.14", sha256="92f0be1de4f9d1c0a3a35963fb853a6d7831360fd1e734cb36d601495a71770c")
     version("2.6.20", sha256="55962e79e24a67a5534bf08aa0482d5f7322ad3f112a3ebffc4a58ae02b82277")
 
-    depends_on("python@3.8:", type=("build", "run"), when="@2.12.0:")
-    depends_on("python@3.9:", type=("build", "run"), when="@2.14.0:")
-    depends_on("python@3.10:", type=("build", "run"), when="@2.16.0:")
-
     depends_on("py-setuptools", type="build")
-    depends_on("py-setuptools@39.2.0:", type="build", when="@2.13.0:")
-    depends_on("py-setuptools@45.2.0:", type="build", when="@2.14.9:")
-    depends_on("py-setuptools@66.1.0:", type="build", when="@2.16.0:")
+    depends_on("python@3.13:", when="@15:", type=("build", "run"))
+    depends_on("py-ansible-core@2.22.1:2.22", when="@15.1:15", type=("build", "run"))
 
-    depends_on("py-jinja2", type=("build", "run"))
-    depends_on("py-jinja2@3:", type=("build", "run"), when="@2.13.0:")
-    depends_on("py-pyyaml", type=("build", "run"))
-    depends_on("py-pyyaml@5.1:", type=("build", "run"))
-    depends_on("py-cryptography", type=("build", "run"))
-    depends_on("py-packaging", type=("build", "run"), when="@2.10.0:")
-    depends_on("py-resolvelib@0.5.3:1.0", type=("build", "run"), when="@2.11.0:")
+    # Earlier recipe versions use the Ansible Core source repository.
+    with when("@:2"):
+        depends_on("python@3.8:", type=("build", "run"), when="@2.12.0:")
+        depends_on("python@3.9:", type=("build", "run"), when="@2.14.0:")
+        depends_on("python@3.10:", type=("build", "run"), when="@2.16.0:")
+
+        depends_on("py-setuptools@39.2.0:", type="build", when="@2.13.0:")
+        depends_on("py-setuptools@45.2.0:", type="build", when="@2.14.9:")
+        depends_on("py-setuptools@66.1.0:", type="build", when="@2.16.0:")
+
+        depends_on("py-jinja2", type=("build", "run"))
+        depends_on("py-jinja2@3:", type=("build", "run"), when="@2.13.0:")
+        depends_on("py-pyyaml", type=("build", "run"))
+        depends_on("py-pyyaml@5.1:", type=("build", "run"))
+        depends_on("py-cryptography", type=("build", "run"))
+        depends_on("py-packaging", type=("build", "run"), when="@2.10.0:")
+        depends_on("py-resolvelib@0.5.3:1.0", type=("build", "run"), when="@2.11.0:")
