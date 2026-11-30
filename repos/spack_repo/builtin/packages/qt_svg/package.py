@@ -18,6 +18,12 @@ class QtSvg(QtPackage):
 
     license("BSD-3-Clause")
 
+    version(
+        "6.12.1",
+        sha256="6a7157a9a0556a129ae6582c7fbe57a0d6c0b83083cfcbd38d5d4a93b30c46e1",
+        url="https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/"
+        "qtsvg-everywhere-src-6.12.1.tar.xz",
+    )
     version("6.11.2", sha256="52a89c4efcb0cbe57bf85c71f5db50ef59184eeadf9972351202a9261a9bfa6e")
     version("6.11.1", sha256="06d7cefd2776a072b6906aaf9529a3a17eb51a254fba0cb52f5a35d97c342569")
     version("6.10.2", sha256="70c58c2ad2d99ce1caf7e394e8e6c8a328563b70f97f9428e5c48d28d913a504")
