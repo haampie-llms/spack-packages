@@ -16,6 +16,11 @@ class PyGraphviz(PythonPackage):
 
     license("MIT")
 
+    version(
+        "0.21",
+        sha256="20743e7183be82aaaa8ad6c93f8893c923bd6658a04c32ee115edb3c8a835f78",
+        url="https://files.pythonhosted.org/packages/f8/b3/3ac91e9be6b761a4b30d66ff165e54439dcd48b83f4e20d644867215f6ca/graphviz-0.21.tar.gz",
+    )
     version("0.20.3", sha256="09d6bc81e6a9fa392e7ba52135a9d49f1ed62526f96499325930e87ca1b5925d")
     version("0.13.2", sha256="60acbeee346e8c14555821eab57dbf68a169e6c10bce40e83c1bf44f63a62a01")
     version("0.13", sha256="dc08677f37c65a4a480f00df4bd0d19a0a103c06aad95f21a37f0b7fd440de81")
@@ -38,3 +43,12 @@ class PyGraphviz(PythonPackage):
     depends_on("py-twine", type=("build", "run"), when="+dev")
     depends_on("py-sphinx@1.7:", type=("build", "run"), when="+docs")
     depends_on("py-sphinx-rtd-theme", type=("build", "run"), when="+docs")
+
+    depends_on("python@3.9:", type=("build", "run"), when="@0.21:")
+    depends_on("py-setuptools@77:", type="build", when="@0.21:")
+    depends_on("graphviz", type="run")
+    depends_on("py-build", type="run", when="@0.21: +dev")
+    depends_on("py-flake8-pyproject", type="run", when="@0.21: +dev")
+    depends_on("py-sphinx@5:6", type=("build", "run"), when="@0.21: +docs")
+    depends_on("py-sphinx-autodoc-typehints", type=("build", "run"), when="@0.21: +docs")
+    depends_on("py-sphinx-rtd-theme@0.2.5:", type=("build", "run"), when="@0.21: +docs")
