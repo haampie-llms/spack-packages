@@ -19,6 +19,7 @@ class Libxcomposite(AutotoolsPackage, XorgPackage):
 
     maintainers("wdconinc")
 
+    version("0.4.7", sha256="5fc39a8fd6452ec225a95070dd5ac312899247a154fd041cc5f100a93c4ce192")
     version("0.4.6", sha256="3599dfcd96cd48d45e6aeb08578aa27636fa903f480f880c863622c2b352d076")
     version("0.4.4", sha256="83c04649819c6f52cda1b0ce8bcdcc48ad8618428ad803fb07f20b802f1bdad1")
 
@@ -28,6 +29,6 @@ class Libxcomposite(AutotoolsPackage, XorgPackage):
     depends_on("libxfixes")
     depends_on("fixesproto@0.4:", type="build")
     depends_on("compositeproto@0.4:", type=("build", "link"))
-    depends_on("xproto@7.0.22:", type=("build", "link"), when="@0.4.6")
+    depends_on("xproto@7.0.22:", type=("build", "link"), when="@0.4.6:")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
