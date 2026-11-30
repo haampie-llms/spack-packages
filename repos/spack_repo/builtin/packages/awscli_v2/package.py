@@ -17,6 +17,8 @@ class AwscliV2(PythonPackage):
     license("Apache-2.0")
     maintainers("climbfuji", "teaguesterling")
 
+    version("2.43.5", sha256="8142f97ec62b6ff9537a02eeb15901ce79542378b9bd9952bd0797eee7286f09")
+    version("2.42.7", sha256="3c561d9ee1894bfb3315bc15f077b7f2627bebcb7eb1e67f73c840356cfcc6a0")
     version("2.39.6", sha256="d4cfa933d7ed916f9eca693ee9e863c0560021bd61bcf9f04963c56870313b4f")
     version("2.35.16", sha256="55754646274f224b19b0daeb9f01e4232a3e6e46665f3c1fdb425b2f026ade7d")
     version("2.24.24", sha256="d7b135ef02c96d50d81c0b5eb2723cf474cfda8e1758cccabbcaa6c14f281419")
@@ -51,7 +53,7 @@ class AwscliV2(PythonPackage):
         depends_on("py-prompt-toolkit@3.0.24:3.0.51", when="@2.39:")
         depends_on("py-prompt-toolkit@3.0.24:3.0.38", when="@:2.35")
         depends_on("py-distro@1.5:1.8")
-        depends_on("py-awscrt@0.38.1", when="@2.39.6")
+        depends_on("py-awscrt@=0.38.1", when="@=2.39.6,=2.42.7,=2.43.5")
         depends_on("py-awscrt@0.35.0", when="@2.35.16")
         depends_on("py-awscrt@0.19.18:0.22.0", when="@2.22:2.35.15")
         depends_on("py-awscrt@0.19.18:0.19.19", when="@2.15")
@@ -73,6 +75,9 @@ class AwscliV2(PythonPackage):
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
         if "~autocomplete" in self.spec:
             env.set("AWSCLI_SKIP_AUTOCOMPLETE_INDEX", "1")
+        else:
+            # SSO command discovery checks the instance region while generating the index.
+            env.set("AWS_EC2_METADATA_DISABLED", "true")
 
     @run_after("install", when="~examples")
     def post_install(self):
