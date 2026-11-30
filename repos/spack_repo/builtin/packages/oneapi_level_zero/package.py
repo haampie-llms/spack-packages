@@ -24,6 +24,8 @@ class OneapiLevelZero(CMakePackage):
 
     license("MIT")
 
+    version("1.37.0", sha256="884745e1510e645532746142e6fdcd3cc4b013a23e3fe1bd3c60f7b6d98a40a6")
+    version("1.36.0", sha256="4f53722ff0d674613bba10f72ac16cce647582e09eede9d3b16bfb49acec9d94")
     version("1.26.0", sha256="252dc01ffd2134ba25563d3851b755ff81cbda5982410296d09f3f54c118c16f")
     version("1.25.2", sha256="c8f788e330e120e951bdcd7246d075244a6ea7aadd60510ecd414636d52ffb29")
     version("1.24.3", sha256="c7c53f62bd91fb845c04cdbd05ed435550d37b6a8a068ef3319747df79c380c3")
@@ -74,3 +76,4 @@ class OneapiLevelZero(CMakePackage):
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")
+    depends_on("cmake@3.12:", type="build", when="@1.36.0:")
