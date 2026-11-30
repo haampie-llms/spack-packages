@@ -20,6 +20,7 @@ class PyGpytorch(PythonPackage):
 
     license("MIT")
 
+    version("1.15.2", sha256="380625e93f851b85f772b25c5fb0a6c6d2e3eb2ef667f1e566ab4f95b8775361")
     version("1.13", sha256="f4a488633a2a7a4ab37d12553d1d1dd39690043dbceef14ca428b7d5f89f73ba")
     version("1.10", sha256="6dc978ab9fbf220a845a4f1ea13104180fc50e6934081f421b37f6120afb7f18")
     version("1.9.1", sha256="0bdbba6f6d5957a0f43ef6dc7fec39c47e8a55f632ca33760c6189f259b3ccc3")
@@ -37,6 +38,7 @@ class PyGpytorch(PythonPackage):
         depends_on("py-setuptools-scm", when="@1.9:")
 
     with default_args(type=("build", "run")):
+        depends_on("python@3.10:", when="@1.14:")
         depends_on("py-torch@2:", when="@1.13:")
         depends_on("py-torch@1.11:", when="@1.9:")
         depends_on("py-torch@1.10:", when="@1.7:")
@@ -45,11 +47,14 @@ class PyGpytorch(PythonPackage):
         depends_on("py-torch@1.7:", when="@1.3:")
         depends_on("py-torch@1.6:", when="@1.2:")
         depends_on("py-torch@1.5:")
-        depends_on("py-jaxtyping@0.2.19", when="@1.13:")
+        depends_on("py-jaxtyping@0.2.19", when="@1.13")
+        depends_on("py-jaxtyping", when="@1.14:1.15.1")
         depends_on("py-mpmath@0.19:1.3", when="@1.12:")
         depends_on("py-scikit-learn", when="@1.2:")
         depends_on("py-scipy@1.6:", when="@1.13:")
         depends_on("py-scipy", when="@1.2:1.8")
+        depends_on("py-linear-operator@0.6.1:", when="@1.15.2:")
+        depends_on("py-linear-operator@0.6:", when="@1.14:")
         depends_on("py-linear-operator@0.5.3:", when="@1.13:")
         depends_on("py-linear-operator@0.1.1:", when="@1.9:")
         depends_on("py-linear-operator@0.2.0:", when="@1.9.1:")
