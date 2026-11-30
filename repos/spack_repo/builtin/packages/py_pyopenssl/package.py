@@ -20,6 +20,7 @@ class PyPyopenssl(PythonPackage):
 
     license("Apache-2.0")
 
+    version("26.5.1", sha256="390635a570ced549027a8cad18315b2a08c6c6fa06a71d6ad0cd3bb40bb1fcaa")
     version("26.0.0", sha256="f293934e52936f2e3413b89c6ce36df66a0b34ae1ea3a053b8c5020ff2f513fc")
     version("23.2.0", sha256="276f931f55a452e7dea69c7173e984eb2a4407ce413c918aa34b55f82f9b8bac")
     version("22.1.0", sha256="7a83b7b272dd595222d672f5ce29aa030f1fb837630ef229f62e72e395ce8968")
@@ -29,7 +30,9 @@ class PyPyopenssl(PythonPackage):
     depends_on("py-setuptools", type="build")
 
     with default_args(type=("build", "run")):
-        depends_on("py-cryptography@46", when="@26:")
+        depends_on("python@3.9:", when="@26.5.1:")
+        depends_on("py-cryptography@49:51", when="@26.5.1:")
+        depends_on("py-cryptography@46", when="@26.0")
         depends_on("py-cryptography@38:41", when="@23.2")
         depends_on("py-cryptography@38", when="@22")
         depends_on("py-cryptography@2.3:", when="@19")
