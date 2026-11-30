@@ -18,6 +18,8 @@ class Libtraceevent(MakefilePackage):
 
     license("LGPL-2.1-or-later AND GPL-2.0-or-later")
 
+    version("1.9.1", sha256="3bc19dd940914260ba591b5276723bf84bb43f82c7c3d4267622bee4d016ea55")
+    version("1.8.7", sha256="cec7167e885d2f022bc5a2b0f2c0c58110fa0575e5dba49d7b694f0a6fd7fa0c")
     version("1.8.2", sha256="919f0c024c7b5059eace52d854d4df00ae7e361a4033e1b4d6fe01d97064a1b9")
 
     variant("doc", default=False, description="Build documentation")
@@ -25,6 +27,8 @@ class Libtraceevent(MakefilePackage):
     depends_on("c", type="build")
     depends_on("asciidoc", when="+doc", type="build")
     depends_on("xmlto", when="+doc", type="build")
+
+    patch("older-btf-headers.patch", when="@=1.9.1")
 
     def patch(self):
         set_executable("Documentation/install-docs.sh.in")
