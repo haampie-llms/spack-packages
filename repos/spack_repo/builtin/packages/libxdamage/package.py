@@ -18,6 +18,7 @@ class Libxdamage(AutotoolsPackage, XorgPackage):
 
     maintainers("wdconinc")
 
+    version("1.1.7", sha256="fd5fcc94626886451b731cbcc500bdb3d5afd6d608056540b7cbc314c7678bfe")
     version("1.1.6", sha256="2afcc139eb6eb926ffe344494b1fc023da25def42874496e6e6d3aa8acef8595")
     version("1.1.5", sha256="630ec53abb8c2d6dac5cd9f06c1f73ffb4a3167f8118fdebd77afd639dbc2019")
     version("1.1.4", sha256="4bb3e9d917f5f593df2277d452926ee6ad96de7b7cd1017cbcf4579fe5d3442b")
@@ -30,5 +31,6 @@ class Libxdamage(AutotoolsPackage, XorgPackage):
     depends_on("damageproto@1.1:", type=("build", "link"))
     depends_on("fixesproto", type="build")
     depends_on("xextproto", type="build")
+    depends_on("xproto@7.0.22:", type="build", when="@1.1.6:")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
