@@ -16,6 +16,7 @@ class PyFlake8(PythonPackage):
 
     license("MIT")
 
+    version("7.5.0", sha256="0dab7566341aca0d80aa29b5812bdadf256caa6a63e6068e49ac2649918236a4")
     version("7.3.0", sha256="fe044858146b9fc69b551a4b490d69cf960fcb78ad1edcb84e7fbb1b4a8e3872")
     version("7.1.2", sha256="c586ffd0b41540951ae41af572e6790dbd49fc12b3aa2541685d253d9bd504bd")
     version("6.1.0", sha256="d5b3857f07c030bdb5bf41c7f53799571d75c4491748a3adcd47de929e34cd23")
@@ -34,6 +35,8 @@ class PyFlake8(PythonPackage):
     version("3.0.4", sha256="b4c210c998f07d6ff24325dd91fbc011f2c37bcd6bf576b188de01d8656e970d")
     version("2.5.4", sha256="cc1e58179f6cf10524c7bfdd378f5536d0a61497688517791639a5ecc867492f")
 
+    depends_on("python@3.11:", when="@7.5:", type=("build", "run"))
+    depends_on("python@3.10:", when="@7.4:", type=("build", "run"))
     depends_on("python@3.9.0:", when="@7:", type=("build", "run"))
     depends_on("python@3.8.1:", when="@6:", type=("build", "run"))
     depends_on("python@3.6.1:", when="@5:", type=("build", "run"))
@@ -49,6 +52,10 @@ class PyFlake8(PythonPackage):
     # error codes within each minor release:
     # http://flake8.pycqa.org/en/latest/faq.html#why-does-flake8-use-ranges-for-its-dependencies
     # http://flake8.pycqa.org/en/latest/internal/releases.html#releasing-flake8
+
+    depends_on("py-mccabe@0.7", when="@7.4:7.5", type=("build", "run"))
+    depends_on("py-pycodestyle@2.15", when="@7.4:7.5", type=("build", "run"))
+    depends_on("py-pyflakes@4.1", when="@7.5", type=("build", "run"))
 
     # Flak8 7.3.X
     depends_on("py-mccabe@0.7", when="@7.3.0", type=("build", "run"))
