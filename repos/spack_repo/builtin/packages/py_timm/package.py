@@ -16,6 +16,8 @@ class PyTimm(PythonPackage):
     license("Apache-2.0")
     maintainers("adamjstewart")
 
+    version("1.0.32", sha256="f9d2e6f7132250779967ffbe79bfd9502aa45f10ea69eb1b4c73e9840cfd2041")
+    version("1.0.31", sha256="baa0b333339c46d3d6d4965d99b69f5053afed71210e8f433d7ea5ee6a18f0ec")
     version("1.0.24", sha256="c7b909f43fe2ef8fe62c505e270cd4f1af230dfbc37f2ee93e3608492b9d9a40")
     version("1.0.16", sha256="a3b8130dd2cb8dc3b9f5e3d09ab6d677a6315a8695fd5264eb6d52a4a46c1044")
     version("1.0.15", sha256="756a3bc30c96565f056e608a9b559daed904617eaadb6be536f96874879b1055")
@@ -38,6 +40,7 @@ class PyTimm(PythonPackage):
         depends_on("py-setuptools", when="@:0")
 
     with default_args(type=("build", "run")):
+        depends_on("python@3.10:", when="@1.0.31:")
         # https://github.com/huggingface/pytorch-image-models/issues/1530
         # https://github.com/huggingface/pytorch-image-models/pull/1649
         depends_on("python@:3.10", when="@:0.6.12")
