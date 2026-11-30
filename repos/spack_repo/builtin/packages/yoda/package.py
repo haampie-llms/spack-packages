@@ -18,6 +18,7 @@ class Yoda(AutotoolsPackage):
 
     license("GPL-3.0-or-later")
 
+    version("2.1.5", sha256="7196b7450a0d20b9929257ed61ac0a217a7e419a33db5b3e810309f7096b442b")
     version("2.1.3", sha256="f840228c73936163e5414799965571a4b19620480eb5e0fa883c33d776fa3b21")
     version("2.1.2", sha256="f11c9ad00d7db5da59950c834a094eadaf886dfd9d9ccac161afd44a6a334bf1")
     version("2.1.1", sha256="012f58ee682f3037842f23a2f6deb964572214a1d647258c277e0a097c39a66b")
@@ -80,11 +81,12 @@ class Yoda(AutotoolsPackage):
 
     variant("hdf5", default=False, description="Enable HDF5 compatibility", when="@2.1:")
     variant("highfive", default=False, description="Enable HighFive compatibility", when="@2.1:")
-    variant("root", default=False, description="Enable ROOT interface", when="@:2.0")
+    variant("root", default=False, description="Enable ROOT interface")
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")
     depends_on("findutils", type="build")
+    depends_on("pkgconfig", type="build", when="@2.1.4:")
 
     depends_on("python", type=("build", "link", "run"))
     depends_on("py-future", type=("build", "run"))
@@ -100,8 +102,8 @@ class Yoda(AutotoolsPackage):
     depends_on("hdf5", type=("build", "link", "run"), when="+hdf5")
     depends_on("highfive", type=("build", "link", "run"), when="+highfive")
 
-    depends_on("root", type=("build", "link", "run"), when="@2.1:")
-    depends_on("root", type=("build", "link", "run"), when="+root")
+    depends_on("root+python", type="run", when="@2.1: +root")
+    depends_on("root", type=("build", "link", "run"), when="@:2.0 +root")
 
     extends("python")
 
@@ -133,6 +135,7 @@ class Yoda(AutotoolsPackage):
         args.extend(
             self.with_or_without("highfive", variant="highfive", activation_value="prefix")
         )
-        args.extend(self.enable_or_disable("root"))
+        if self.spec.satisfies("@:2.0"):
+            args.extend(self.enable_or_disable("root"))
 
         return args
