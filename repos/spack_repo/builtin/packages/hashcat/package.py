@@ -19,6 +19,11 @@ class Hashcat(MakefilePackage):
 
     license("MIT")
 
+    version(
+        "8.1.0",
+        sha256="df61912cf9d94dd336af9349a864716761fd9ecb3a807e2f0ac56c1b36a3309c",
+        url="https://hashcat.net/files/hashcat-8.1.0.tar.gz",
+    )
     version("7.1.2", sha256="9546a6326d747530b44fcc079babad40304a87f32d3c9080016d58b39cfc8b96")
     version("7.1.1", sha256="1cdf6db3058088d7e3883f63519b5d345dbda0184ec8e1e1cb984e1255e297f0")
     version("7.1.0", sha256="cf2d73d36b85dfc5a36d20bf2d7516858173d5ef780df2055bc926c6f902da77")
@@ -35,11 +40,20 @@ class Hashcat(MakefilePackage):
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
+    depends_on("findutils", type="build")
+    depends_on("diffutils", type="build", when="@8.1:")
     depends_on("python@3.12:", type=("build", "run"), when="+python")
     depends_on("rust", type="build", when="+rust")
+    depends_on("rust@1.85:", type="build", when="@8.1: +rust")
+
+    def make_args(self):
+        args = ["SHARED=1", "PREFIX={0}".format(self.prefix)]
+        if self.spec.satisfies("@8.1:"):
+            args.append("MAINTAINER_MODE=1")
+        return args
 
     def build(self, spec, prefix):
-        make("SHARED=1")
+        make(*self.make_args())
 
     def install(self, spec, prefix):
-        make("PREFIX={0}".format(prefix), "install")
+        make(*self.make_args(), "install")
