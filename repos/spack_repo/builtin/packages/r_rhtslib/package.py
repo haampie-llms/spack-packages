@@ -29,6 +29,7 @@ class RRhtslib(RPackage):
     #             Aborting
     # version("1.28.0", commit='214fde2218bdbca89f1e12a30d2e081e76915aef')
     with default_args(get_full_repo=True):
+        version("3.10.0", commit="817f5a7594d7af045e5d4c75342d38306be5926b")  # bioc 3.24
         version("3.4.0", commit="2779f264713fa4bb06811a220fb00bda155d9dc1")
         version("2.0.0", commit="1757333eb88625158505e5fa47840081110cf8a4")
         version("1.28.0", branch="RELEASE_3_15")
@@ -43,7 +44,8 @@ class RRhtslib(RPackage):
 
     depends_on("c", type="build")  # generated
 
-    depends_on("r-zlibbioc", type=("build", "run"))
+    depends_on("r-zlibbioc", type=("build", "run"), when="@:3.3.0")
+    depends_on("zlib-api", type=("build", "link", "run"), when="@3.3.1:")
     depends_on("bzip2", type=("build", "link", "run"))
     depends_on("xz", type=("build", "link", "run"))
     depends_on("curl", type=("build", "link", "run"))
