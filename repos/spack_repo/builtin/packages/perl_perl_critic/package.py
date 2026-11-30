@@ -17,9 +17,15 @@ class PerlPerlCritic(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version(
+        "1.156",
+        sha256="572a7c8758ba1c0ab6daf0bd40297c4f0dcf1516f084522df2c2bf04d525e232",
+        url="https://cpan.metacpan.org/authors/id/P/PE/PETDANCE/Perl-Critic-1.156.tar.gz",
+    )
     version("1.152", sha256="e5bfaf67f61a2a6a0ed343f0403b19f515b4890eed6272abaab707749c5e5e1e")
 
     depends_on("perl@5.10.1:", type=("build", "link", "run", "test"))
+    depends_on("perl-module-build@0.4204:", type="build")
     depends_on("perl-b-keywords@1.23:", type=("build", "run", "test"))
     depends_on("perl-config-tiny@2:", type=("build", "run", "test"))
     depends_on("perl-exception-class@1.23:", type=("build", "run", "test"))
