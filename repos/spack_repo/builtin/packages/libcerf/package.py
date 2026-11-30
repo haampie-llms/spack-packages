@@ -21,6 +21,7 @@ class Libcerf(AutotoolsPackage, CMakePackage):
 
     maintainers("white238")
 
+    version("3.9", sha256="094d39c7ea32682ba451a0c9b250545833cbb6cf24e0193fe727bdd39613b0eb")
     version("2.4", sha256="080b30ae564c3dabe3b89264522adaf5647ec754021572bee54929697b276cdc")
     version("2.3", sha256="cceefee46e84ce88d075103390b4f9d04c34e4bc3b96d733292c36836d4f7065")
     version(
@@ -37,6 +38,8 @@ class Libcerf(AutotoolsPackage, CMakePackage):
     )
 
     depends_on("c", type="build")
+    depends_on("cxx", type="build", when="+cpp")
+    depends_on("cmake@3.23:", type="build", when="@3.5:")
     depends_on("fortran", type="build")
 
     depends_on("perl", type="build")
