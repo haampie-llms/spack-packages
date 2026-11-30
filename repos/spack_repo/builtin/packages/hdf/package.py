@@ -6,11 +6,12 @@ import os
 import sys
 
 from spack_repo.builtin.build_systems.autotools import AutotoolsPackage
+from spack_repo.builtin.build_systems.cmake import CMakeBuilder, CMakePackage
 
 from spack.package import *
 
 
-class Hdf(AutotoolsPackage):
+class Hdf(CMakePackage, AutotoolsPackage):
     """HDF4 (also known as HDF) is a library and multi-object
     file format for storing and managing data between machines."""
 
@@ -20,6 +21,11 @@ class Hdf(AutotoolsPackage):
     list_depth = 2
     maintainers("lrknox")
 
+    version(
+        "4.4.0",
+        sha256="f69afb6362529c606f05fb4c95279316497c68bea9ed7794683b31544163e286",
+        url="https://github.com/HDFGroup/hdf4/releases/download/hdf4.4.0/hdf4.4.0.tar.gz",
+    )
     version(
         "4.3.1",
         sha256="a2c69eb752aee385b73d4255e4387134dd5e182780d64da0a5cb0d6e1d3dea3b",
@@ -31,9 +37,16 @@ class Hdf(AutotoolsPackage):
     version("4.2.12", sha256="dd419c55e85d1a0e13f3ea5ed35d00710033ccb16c85df088eb7925d486e040c")
     version("4.2.11", sha256="c3f7753b2fb9b27d09eced4d2164605f111f270c9a60b37a578f7de02de86d24")
 
+    build_system(
+        conditional("autotools", when="@:4.3"), conditional("cmake", when="@4.4:"), default="cmake"
+    )
+
     variant("szip", default=False, description="Enable szip support")
     variant(
-        "external-xdr", default=sys.platform != "darwin", description="Use an external XDR backend"
+        "external-xdr",
+        default=sys.platform != "darwin",
+        description="Use an external XDR backend",
+        when="@:4.3",
     )
     variant("netcdf", default=False, description="Build NetCDF API (version 2.3.2)")
     variant("fortran", default=False, description="Enable Fortran interface")
@@ -42,26 +55,33 @@ class Hdf(AutotoolsPackage):
     variant("pic", default=True, description="Produce position-independent code")
 
     depends_on("c", type="build")  # generated
-    depends_on("cxx", type="build")  # generated
-    depends_on("fortran", type="build")  # generated
+    depends_on("cxx", type="build", when="build_system=autotools")
+    depends_on("fortran", type="build", when="build_system=autotools")
+    depends_on("fortran", type="build", when="+fortran")
 
     depends_on("zlib-api")
     depends_on("jpeg")
-    depends_on("szip", when="+szip")
-    depends_on("rpc", when="+external-xdr")
+    depends_on("szip", when="@:4.3 +szip")
+    depends_on("libaec@1.0.5:", when="@4.4: +szip")
+    depends_on("rpc", when="@:4.3 +external-xdr")
 
-    depends_on("bison", type="build")
-    depends_on("flex", type="build")
+    depends_on("bison", type="build", when="build_system=autotools")
+    depends_on("flex", type="build", when="build_system=autotools")
+    depends_on("cmake@3.18:", type="build", when="build_system=cmake")
     depends_on("java@7:", when="+java", type=("build", "run"))
+    depends_on("java@8:", when="@4.4: +java", type=("build", "run"))
 
     # https://forum.hdfgroup.org/t/cant-build-hdf-4-2-14-with-jdk-11-and-enable-java/5702
     patch("disable_doclint.patch", when="@:4.2.14^java@9:")
+    patch("install-legacy-library-symlinks-last.patch", when="@=4.4.0 build_system=cmake")
 
     conflicts("^libjpeg@:6a")
 
     # configure: error: Cannot build shared fortran libraries.
     # Please configure with --disable-fortran flag.
-    conflicts("+fortran", when="+shared")
+    conflicts("+fortran", when="@:4.3 +shared")
+    conflicts("+netcdf", when="@4.4:", msg="HDF4 4.4 removed the legacy NetCDF API")
+    conflicts("~pic", when="@4.4:", msg="The HDF4 CMake build always enables PIC")
 
     # configure: error: Java requires shared libraries to be built
     conflicts("+java", when="~shared")
@@ -118,7 +138,8 @@ class Hdf(AutotoolsPackage):
 
         :return: list of matching libraries
         """
-        libraries = ["libmfhdf", "libdf"]
+        core = "libhdf" if self.spec.satisfies("@4.4:") else "libdf"
+        libraries = ["libmfhdf", core]
 
         query_parameters = self.spec.last_query.extra_parameters
 
@@ -140,14 +161,19 @@ class Hdf(AutotoolsPackage):
         if not shared and "transitive" in query_parameters:
             libs += self.spec["jpeg:transitive"].libs
             libs += self.spec["zlib-api:transitive"].libs
-            if self.spec.satisfies("+szip"):
+            if self.spec.satisfies("@4.4: +szip"):
+                libs += self.spec["libaec:szip"].libs
+            elif self.spec.satisfies("+szip"):
                 libs += self.spec["szip:transitive"].libs
-            if self.spec.satisfies("+external-xdr") and self.spec["rpc"].name == "libtirpc":
+            if self.spec.satisfies("@:4.3 +external-xdr") and self.spec["rpc"].name == "libtirpc":
                 libs += self.spec["rpc:transitive"].libs
 
         return libs
 
     def flag_handler(self, name, flags):
+        if self.spec.satisfies("build_system=cmake"):
+            return flags, None, None
+
         if self.spec.satisfies("+pic"):
             if name == "cflags":
                 flags.append(self.compiler.cc_pic_flag)
@@ -229,7 +255,7 @@ class Hdf(AutotoolsPackage):
         """The working directory for cached test sources."""
         return join_path(self.test_suite.current_test_cache_dir, self.extra_install_tests)
 
-    @run_after("install")
+    @run_after("install", when="build_system=autotools")
     def remove_ncgen_ncdump(self):
         """Remove binaries ncdump and ncgen. These get built and
         installed even if the netCDF API is turned off (known bug)."""
@@ -319,3 +345,17 @@ class Hdf(AutotoolsPackage):
         hdfls = which(self.prefix.bin.hdfls, required=True)
         out = hdfls(storm_fn, output=str.split, error=str.split)
         check_outputs(expected, out)
+
+
+class CMakeBuilder(CMakeBuilder):
+    def cmake_args(self):
+        return [
+            self.define("BUILD_TESTING", self.pkg.run_tests),
+            self.define("BUILD_STATIC_LIBS", True),
+            self.define_from_variant("BUILD_SHARED_LIBS", "shared"),
+            self.define_from_variant("HDF4_BUILD_FORTRAN", "fortran"),
+            self.define_from_variant("HDF4_BUILD_JAVA", "java"),
+            self.define_from_variant("HDF4_ENABLE_SZIP_SUPPORT", "szip"),
+            self.define("HDF4_ALLOW_EXTERNAL_SUPPORT", "NO"),
+            self.define("HDF4_BUILD_EXAMPLES", False),
+        ]
