@@ -2,12 +2,14 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+from spack_repo.builtin.build_systems import autotools, meson
 from spack_repo.builtin.build_systems.autotools import AutotoolsPackage
+from spack_repo.builtin.build_systems.meson import MesonPackage
 
 from spack.package import *
 
 
-class Lxc(AutotoolsPackage):
+class Lxc(AutotoolsPackage, MesonPackage):
     """LXC is the well-known and heavily tested low-level Linux container
     runtime. It is in active development since 2008 and has proven itself
     in critical production environments world-wide. Some of its core
@@ -19,6 +21,15 @@ class Lxc(AutotoolsPackage):
 
     license("LGPL-2.1-or-later")
 
+    build_system(
+        conditional("autotools", when="@:4"), conditional("meson", when="@5:"), default="meson"
+    )
+
+    version(
+        "7.0.0",
+        sha256="ba0c860626efbac6683f351dd718edb062065e919716d787b89e3d547c5d9493",
+        url="https://linuxcontainers.org/downloads/lxc/lxc-7.0.0.tar.gz",
+    )
     version("4.0.2", sha256="89a9f1c6c9c0c43ffc4ec4d281381d60dcf698af1578effa491be97885ab282a")
     version("4.0.1", sha256="5b17c48db24d93f8a687bf4557358e252126c50a66f5756b3e0ea2cf04a60d05")
     version("4.0.0", sha256="8cd36f002f656bbcd01679e6b8892f81ed036d5589aed45b36358014b32277dd")
@@ -32,10 +43,32 @@ class Lxc(AutotoolsPackage):
 
     depends_on("c", type="build")  # generated
 
-    depends_on("autoconf", type="build")
-    depends_on("automake", type="build")
-    depends_on("libtool", type="build")
-    depends_on("m4", type="build")
+    with when("build_system=autotools"):
+        depends_on("autoconf", type="build")
+        depends_on("automake", type="build")
+        depends_on("libtool", type="build")
+        depends_on("m4", type="build")
 
+    with when("build_system=meson"):
+        depends_on("meson@0.61:", type="build")
+        depends_on("docbook2x", type="build")
+        depends_on("dbus")
+        depends_on("libapparmor")
+        depends_on("libcap")
+        depends_on("libseccomp")
+        depends_on("libselinux")
+        depends_on("openssl")
+
+
+class AutotoolsBuilder(autotools.AutotoolsBuilder):
     def configure_args(self):
         return [f"bashcompdir={join_path(self.prefix, 'share', 'bash-completion', 'completions')}"]
+
+
+class MesonBuilder(meson.MesonBuilder):
+    def meson_args(self):
+        return [
+            "-Ddistrosysconfdir=default",
+            f"-Dlocalstatedir={self.prefix.var}",
+            f"-Dsystemd-unitdir={join_path(self.prefix, 'lib', 'systemd', 'system')}",
+        ]
