@@ -17,6 +17,7 @@ class PerlTimedate(PerlPackage):
 
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
+    version("2.36", sha256="e8ccf30d546da6ca52c92bb223775f0650c41b5202c1f141fdbff51ab6936c8d")
     version("2.33", sha256="c0b69c4b039de6f501b0d9f13ec58c86b040c1f7e9b27ef249651c143d605eb2")
     version("2.30", sha256="75bd254871cb5853a6aa0403ac0be270cdd75c9d1b6639f18ecba63c15298e86")
 
