@@ -1,0 +1,11 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -67,8 +67,6 @@
+ [tool.hatch.build.hooks.vcs]
+ version-file = "yt_dlp_ejs/_version.py"
+ 
+-[tool.hatch.build.targets.wheel.hooks.custom]
+-
+ [tool.ruff.lint]
+ select = [
+   "C4",

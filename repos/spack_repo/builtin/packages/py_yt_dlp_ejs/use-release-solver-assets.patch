@@ -1,0 +1,5 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -59,2 +58,0 @@
+-[tool.hatch.build.targets.wheel.hooks.custom]
+-
