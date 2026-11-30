@@ -17,6 +17,11 @@ class Libusbmuxd(AutotoolsPackage):
     license("LGPL-2.1-or-later")
 
     version("master", branch="master")
+    version(
+        "2.1.1",
+        sha256="5546f1aba1c3d1812c2b47d976312d00547d1044b84b6a461323c621f396efce",
+        url="https://github.com/libimobiledevice/libusbmuxd/releases/download/2.1.1/libusbmuxd-2.1.1.tar.bz2",
+    )
     version("1.0.10", sha256="1aa21391265d2284ac3ccb7cf278126d10d354878589905b35e8102104fec9f2")
     version("1.0.9", sha256="2e3f708a3df30ad7832d2d2389eeb29f68f4e4488a42a20149cc99f4f9223dfc")
 
@@ -25,6 +30,10 @@ class Libusbmuxd(AutotoolsPackage):
     depends_on("libtool", type="build", when="@master")
     depends_on("pkgconfig", type="build")
     depends_on("libplist")
+    depends_on("libplist@1.11:2.1", when="@:1")
+    depends_on("libplist@2.2.0:", when="@2.0.2:")
+    depends_on("libimobiledevice-glue@1.2.0:", when="@2.1:")
+    depends_on("c", type="build")
 
     def configure_args(self):
         return ["--disable-dependency-tracking", "--disable-silent-rules"]
