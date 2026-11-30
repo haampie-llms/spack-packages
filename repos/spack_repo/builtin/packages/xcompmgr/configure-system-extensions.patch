@@ -1,0 +1,18 @@
+diff --git a/configure.ac b/configure.ac
+index ed19b88c496233e2c3eb3fa5ef984da3dd1725a4..30267d68463bd069dec602b772ae1a46f3df2839 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -2,11 +2,12 @@
+ # Process this file with autoconf to produce a configure script.
+ 
+ # Initialize Autoconf
+-AC_PREREQ(2.60)
++AC_PREREQ([2.70])
+ AC_INIT([xcompmgr], [1.1.10],
+         [https://gitlab.freedesktop.org/xorg/app/xcompmgr/-/issues])
+ AC_CONFIG_SRCDIR([xcompmgr.c])
+ AC_CONFIG_HEADERS([config.h])
++AC_USE_SYSTEM_EXTENSIONS
+ 
+ # Initialize Automake
+ AM_INIT_AUTOMAKE([foreign dist-xz])

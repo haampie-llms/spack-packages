@@ -18,6 +18,7 @@ class Xcompmgr(AutotoolsPackage, XorgPackage):
 
     license("MIT")
 
+    version("1.1.10", sha256="ae672bb6a0b162e5b36bb375cf04d309b8192261a6a9758bc0f2ac5a6327eaec")
     version("1.1.9", sha256="978294a31bf8decb90acae750c9630b986b78a98c3e0517bd63486a62fa10030")
     version("1.1.8", sha256="ba10933678a5665d06fa7096bd08f37316add8ed84aaacd7ba26a97e8f2e0498")
     version("1.1.7", sha256="ef4b23c370f99403bbd9b6227f8aa4edc3bc83fc6d57ee71f6f442397cef505a")
@@ -32,3 +33,12 @@ class Xcompmgr(AutotoolsPackage, XorgPackage):
 
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+    depends_on("autoconf@2.70:", when="@=1.1.10", type="build")
+    depends_on("automake", when="@=1.1.10", type="build")
+    depends_on("libtool", when="@=1.1.10", type="build")
+
+    patch("configure-system-extensions.patch", when="@=1.1.10")
+
+    @property
+    def force_autoreconf(self):
+        return self.spec.satisfies("@=1.1.10")
