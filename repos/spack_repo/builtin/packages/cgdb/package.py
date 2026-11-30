@@ -18,8 +18,15 @@ class Cgdb(AutotoolsPackage):
     license("GPL-2.0-or-later")
 
     version("master", branch="master", submodules=False, preferred=True)
+    version(
+        "0.8.0",
+        sha256="0d38b524d377257b106bad6d856d8ae3304140e1ee24085343e6ddf1b65811f1",
+        url="https://github.com/cgdb/cgdb/releases/download/v0.8.0/cgdb-0.8.0.tar.gz",
+    )
     version("0.7.1", sha256="bb723be58ec68cb59a598b8e24a31d10ef31e0e9c277a4de07b2f457fe7de198")
     version("0.7.0", sha256="bf7a9264668db3f9342591b08b2cc3bbb08e235ba2372877b4650b70c6fb5423")
+
+    patch("readline-version-probe.patch", when="@=0.8.0")
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
