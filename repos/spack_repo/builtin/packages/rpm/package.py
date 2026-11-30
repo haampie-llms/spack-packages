@@ -4,11 +4,12 @@
 
 
 from spack_repo.builtin.build_systems.autotools import AutotoolsPackage
+from spack_repo.builtin.build_systems.cmake import CMakePackage
 
 from spack.package import *
 
 
-class Rpm(AutotoolsPackage):
+class Rpm(AutotoolsPackage, CMakePackage):
     """
     The RPM package manager
     https://github.com/rpm-software-management/rpm/blob/master/INSTALL
@@ -24,16 +25,36 @@ class Rpm(AutotoolsPackage):
     maintainers("haampie")
 
     version("master", branch="master")
+    version(
+        "6.1.0",
+        sha256="f520810d27c74bf1c5d8b8885845c61e0c845f62d33e68b02e020633a8b62fe3",
+        url="https://github.com/rpm-software-management/rpm/releases/download/rpm-6.1.0-release/rpm-6.1.0.tar.bz2",
+    )
     version("4.18.2", sha256="8be0a812b2e707c72ae486b54db18ae211dd4158ad35e32b308d662c59a75e85")
     version("4.16.1.2", sha256="3d2807807a8ccaa92a8ced74e09b5bf5b2417a5bbf9bee4abc7c6aa497547bf3")
     version("4.16.0", sha256="a62b744e3404b107e8467e1a36ff0f2bf9e5c1b748dbfeb36db54bbb859446ea")
+
+    build_system(
+        conditional("autotools", when="@:4.18"),
+        conditional("cmake", when="@4.19:"),
+        default="cmake",
+    )
 
     variant(
         "crypto",
         values=("openssl", "libgcrypt"),
         default="libgcrypt",
         multi=False,
+        when="build_system=autotools",
         description="What cryptographic library to use",
+    )
+    variant(
+        "crypto",
+        values=("sequoia", "openssl"),
+        default="sequoia",
+        multi=False,
+        description="Use Sequoia OpenPGP, optionally with its OpenSSL backend",
+        when="build_system=cmake",
     )
     variant("sqlite", default=False, description="Use sqlite instead of ndb")
     variant(
@@ -65,8 +86,8 @@ class Rpm(AutotoolsPackage):
 
     # Enable POSIX.1e draft 15 file capabilities support
     depends_on("libcap", when="+posix")
-    depends_on("berkeley-db@4.5:", when="berkeley-db=full")
-    depends_on("berkeley-db@4.5:", when="berkeley-db=readonly")
+    depends_on("berkeley-db@4.5:", when="build_system=autotools berkeley-db=full")
+    depends_on("berkeley-db@4.5:", when="build_system=autotools berkeley-db=readonly")
 
     depends_on("gettext", when="+nls")
     depends_on("gettext", type="build")
@@ -78,14 +99,14 @@ class Rpm(AutotoolsPackage):
     depends_on("gnupg", when="+gpg")
 
     # cryptographic library to support digests and signatures
-    depends_on("libgcrypt", when="crypto=libgcrypt")
-    depends_on("openssl@1.0.2:", when="crypto=openssl")
+    depends_on("libgcrypt", when="build_system=autotools crypto=libgcrypt")
+    depends_on("openssl@1.0.2:", when="build_system=autotools crypto=openssl")
 
     # RPM needs some database, ndb requires no extra dependencies but sqlite does
     depends_on("sqlite@3.22.0:", when="+sqlite")
 
     # Python 2.x support is being deprecated
-    depends_on("python@3.1:", when="+sqlite")
+    depends_on("python@3.1:", when="build_system=autotools +sqlite")
 
     # compression support -- there is no configure option for many of these
     # and they autodetect the libraries, so it's better to just make them
@@ -103,15 +124,74 @@ class Rpm(AutotoolsPackage):
 
     # Build dependencies
     depends_on("doxygen", type="build")
-    depends_on("pandoc", type="build", when="@4.17:")
+    depends_on("pandoc", type="build", when="@4.17: build_system=autotools")
     depends_on("pkgconfig", type="build")
-    depends_on("autoconf", type="build")
-    depends_on("automake", type="build")
-    depends_on("libtool", type="build")
-    depends_on("m4", type="build")
+
+    with when("build_system=autotools"):
+        depends_on("autoconf", type="build")
+        depends_on("automake", type="build")
+        depends_on("libtool", type="build")
+        depends_on("m4", type="build")
+
+    with when("build_system=cmake"):
+        depends_on("cmake@3.18:", type="build")
+        conflicts("%cxx=gcc@:9", msg="RPM's CMake build requires C++20")
+        conflicts("%cxx=llvm@:11", msg="RPM's CMake build requires C++20")
+        depends_on("scdoc", type="build")
+        depends_on("gawk", type="build")
+        depends_on("rpm-sequoia@1.9:")
+        depends_on("rpm-sequoia crypto=openssl", when="crypto=openssl")
+        depends_on("readline")
+        depends_on("acl", when="platform=linux")
+        depends_on("elfutils", when="platform=linux")
+        depends_on("libselinux", when="+selinux")
+        depends_on("python@3.10:", when="+python")
+        extends("python", when="+python")
+        conflicts("berkeley-db=full", msg="Modern RPM supports only read-only Berkeley DB.")
 
     # Lua is about to become a hard requirement
     conflicts("~lua", when="@4.17:")
+
+    @when("build_system=cmake +python")
+    def patch(self):
+        # CMake's Python3_SITEARCH belongs to the Python dependency.
+        filter_file(
+            r"\$\{Python3_SITEARCH\}",
+            "${RPM_PYTHON_SITEARCH}",
+            "python/CMakeLists.txt",
+        )
+
+    def cmake_args(self):
+        spec = self.spec
+        linux = spec.satisfies("platform=linux")
+        args = [
+            self.define_from_variant("ENABLE_NLS", "nls"),
+            self.define_from_variant("ENABLE_OPENMP", "openmp"),
+            self.define_from_variant("ENABLE_PYTHON", "python"),
+            self.define_from_variant("ENABLE_SQLITE", "sqlite"),
+            self.define_from_variant("WITH_CAP", "posix"),
+            self.define_from_variant("WITH_SELINUX", "selinux"),
+            self.define_from_variant("WITH_ZSTD", "zstd"),
+            self.define("ENABLE_NDB", True),
+            self.define("ENABLE_BDB_RO", "berkeley-db=readonly" in spec),
+            self.define("WITH_SEQUOIA", True),
+            self.define("WITH_ACL", linux),
+            self.define("WITH_LIBDW", linux),
+            self.define("WITH_LIBELF", linux),
+            self.define("WITH_DOXYGEN", True),
+            # Keep the optional host integration plugins out of the default
+            # build, as in the Autotools recipe's declared dependencies.
+            self.define("WITH_DBUS", False),
+            self.define("WITH_AUDIT", False),
+        ]
+        if "+python" in spec:
+            args.append(
+                self.define(
+                    "RPM_PYTHON_SITEARCH",
+                    join_path(self.prefix, spec["python"].package.platlib),
+                )
+            )
+        return args
 
     def autoreconf(self, spec, prefix):
         bash = which("bash", required=True)
