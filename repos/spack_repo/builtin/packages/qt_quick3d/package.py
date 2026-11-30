@@ -16,6 +16,12 @@ class QtQuick3d(QtPackage):
 
     license("BSD-3-Clause")
 
+    version(
+        "6.12.1",
+        sha256="32ba7a637f05ae2e198b215a814a3945b6b9ddd3b5fafff2406436994ccc0843",
+        url="https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/"
+        "qtquick3d-everywhere-src-6.12.1.tar.xz",
+    )
     version("6.11.2", sha256="1c7672078df13ea44ebe2966532641ae9c9135b4108e115de32aa66f3d6ffdef")
     version("6.11.1", sha256="fa684e2a86e0de6d128d30d71b8d6155082d2dbfc0b6d4f8f3196dbf106e81ac")
     version("6.10.2", sha256="88082ab6847283c3c2b83c387538099c8d2840eb4b5efe7ab0b6cc8c565ee388")
