@@ -20,6 +20,7 @@ class RSf(RPackage):
 
     license("GPL-2.0-only OR MIT")
 
+    version("1.1-4", sha256="236b215dfd92c6fed5cb66f077622743b23df57b1524e4340fc3d0a9195d64af")
     version("1.1-0", sha256="7ce76026eb51c789c123639901ad655273fedea29be508e3afd35000a122da25")
     version("1.0-23", sha256="4a44abad6e94b648b8a31269fa5a5ff862f69a9dfcdd60b8958a5b9ee3bddceb")
     version("1.0-16", sha256="e96e191011cdf2a073c773bdfc50ffd4a5d80f1da0ba1aa05db8015da45a9987")
@@ -36,10 +37,11 @@ class RSf(RPackage):
     depends_on("cxx", type="build")
 
     depends_on("r@3.3.0:", type=("build", "run"))
+    depends_on("r@4.1.0:", type=("build", "run"), when="@1.1-1:")
     depends_on("r-classint@0.2-1:", type=("build", "run"))
     depends_on("r-classint@0.4-1:", type=("build", "run"), when="@0.9-7:")
     depends_on("r-dbi@0.8:", type=("build", "run"))
-    depends_on("r-magrittr", type=("build", "run"))
+    depends_on("r-magrittr", type=("build", "run"), when="@:1.1-0")
     depends_on("r-rcpp@0.12.18:", type=("build", "run"))
     depends_on("r-s2@1.0.7:", type=("build", "run"), when="@1.0-5:")
     depends_on("r-s2@1.1.0:", type=("build", "run"), when="@1.0-9:")
@@ -51,4 +53,5 @@ class RSf(RPackage):
     depends_on("proj@4.8.0:5", when="@:0.7-3")
     depends_on("proj@4.8.0:6", when="@0.7-4:0.7-7")
     depends_on("proj@4.8.0:")
+    depends_on("proj@6:", when="@1.1-4:")
     depends_on("sqlite", when="@0.9-7:")
