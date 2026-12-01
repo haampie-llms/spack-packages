@@ -1,0 +1,8 @@
+The 8.5 Autotools build enters wxPython unconditionally, even when the
+Python wx module is unavailable. Skip that subdirectory for ~wxwidgets.
+
+--- a/gui/Makefile
++++ b/gui/Makefile
+@@ -3 +3 @@
+-SUBDIRS = icons images scripts xml wxpython
++SUBDIRS = icons images scripts xml

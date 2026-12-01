@@ -1,0 +1,12 @@
+The documentation thumbnails use Cairo and call g.remove, which is
+available when regex support is enabled. Keep the raster commands and
+their manuals available in builds that lack either prerequisite.
+
+--- a/raster/r.colors/Makefile
++++ b/raster/r.colors/Makefile
+@@ -15 +15,4 @@
+-default: multi thumbnails
++default: multi
++ifneq ($(and $(USE_CAIRO),$(USE_REGEX)),)
++default: thumbnails
++endif
