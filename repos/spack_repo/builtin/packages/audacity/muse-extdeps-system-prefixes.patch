@@ -1,0 +1,17 @@
+diff --git a/muse_deps/buildtools/resolve.cmake b/muse_deps/buildtools/resolve.cmake
+--- a/muse_deps/buildtools/resolve.cmake
++++ b/muse_deps/buildtools/resolve.cmake
+@@ -200,7 +200,12 @@
+ function(_extdeps_build name local_path os arch config)
+     set(_dep_prefixes "")
+     foreach(_dep_name ${DEP_DEPENDS})
+-        list(APPEND _dep_prefixes "${local_path}/../${_dep_name}")
++        string(TOUPPER "${_dep_name}" _dep_upper)
++        if(DEFINED EXTDEPS_SYSTEM_PREFIX_${_dep_upper})
++            list(APPEND _dep_prefixes "${EXTDEPS_SYSTEM_PREFIX_${_dep_upper}}")
++        else()
++            list(APPEND _dep_prefixes "${local_path}/../${_dep_name}")
++        endif()
+     endforeach()
+     build_dep(NAME ${name} RECIPE_DIR "${_EXTDEPS_ROOT}/recipes/${name}"
+               OS ${os} ARCH ${arch} CONFIG "${config}"

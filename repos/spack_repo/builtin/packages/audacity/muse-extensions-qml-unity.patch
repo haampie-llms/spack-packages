@@ -1,0 +1,14 @@
+diff --git a/muse/framework/extensions/qml/Muse/Extensions/CMakeLists.txt b/muse/framework/extensions/qml/Muse/Extensions/CMakeLists.txt
+--- a/muse/framework/extensions/qml/Muse/Extensions/CMakeLists.txt
++++ b/muse/framework/extensions/qml/Muse/Extensions/CMakeLists.txt
+@@ -18,7 +18,9 @@
+ # You should have received a copy of the GNU General Public License
+ # along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+-muse_create_qml_module(muse_extensions_qml ALIAS muse::extensions_qml FOR muse_extensions)
++# Qt 6.12's QML cache sources declare a Type that collides with the extension
++# Type when the generated QML and C++ model files share a unity translation unit.
++muse_create_qml_module(muse_extensions_qml NO_UNITY ALIAS muse::extensions_qml FOR muse_extensions)
+
+ qt_add_qml_module(muse_extensions_qml
+     URI Muse.Extensions
