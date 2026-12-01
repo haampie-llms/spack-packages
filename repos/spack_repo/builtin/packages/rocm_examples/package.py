@@ -224,8 +224,7 @@ class RocmExamples(CMakePackage):
             args.append(self.define("MESA_INCLUDE_DIR", self.spec["mesa"].prefix.include))
             args.append(
                 self.define(
-                    "CUDA_DRIVER_LIB",
-                    f"{self.spec['cuda'].prefix}/targets/x86_64-linux/lib/stubs/libcuda.so",
+                    "CUDA_DRIVER_LIB", self.spec["cuda"].prefix.lib64.stubs.join("libcuda.so")
                 )
             )
             # TODO: enable reduction for +cuda
