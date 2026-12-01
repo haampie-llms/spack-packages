@@ -3,6 +3,8 @@
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
 
+import os
+
 from spack_repo.builtin.build_systems.python import PythonPackage
 
 from spack.package import *
@@ -46,4 +48,5 @@ class PyApebench(PythonPackage):
             cuda_home = self.spec["cuda"].prefix
             # This is an irrelevant lib path and it is purely used by NVIDIA profilers.
             # But, since JAX throws RuntimeError on it, we set this path.
-            env.prepend_path("LD_LIBRARY_PATH", f"{cuda_home}/extras/CUPTI/lib64")
+            cupti = join_path(cuda_home, "extras", "CUPTI", "lib64")
+            env.prepend_path("LD_LIBRARY_PATH", cupti if os.path.isdir(cupti) else cuda_home.lib)
