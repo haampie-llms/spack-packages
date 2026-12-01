@@ -126,12 +126,7 @@ class Libgeopmd(AutotoolsPackage):
         ]
 
         if self.spec.satisfies("+nvml"):
-            args += [
-                "--with-nvml="
-                + join_path(
-                    self.spec["cuda"].prefix, "targets", f"{self.spec.target.family}-linux"
-                )
-            ]
+            args.append(f"--with-nvml={self.spec['cuda'].prefix}")
 
         if self.spec.satisfies("@develop") and self.spec.target.family != "x86_64":
             args.append("--disable-cpuid")
