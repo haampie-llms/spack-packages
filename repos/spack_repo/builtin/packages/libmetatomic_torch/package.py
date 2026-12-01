@@ -17,6 +17,8 @@ class LibmetatomicTorch(CMakePackage):
     maintainers("HaoZeke", "Luthaf", "RMeli")
     license("BSD-3-Clause", checked_by="HaoZeke")
 
+    version("0.1.20", sha256="90a400028ebea9ce5ceeb272aca25825eebd9f872b0e9b0f29cc59ff52521f7d")
+    version("0.1.19", sha256="ea951a87602ef1d300f1267c08a11812d886c2c3b8e221d97b89ab5a268991d4")
     version("0.1.15", sha256="2fa4c94144164168834a90ff195ed7d788959c9d9ffd3ea4a85e2f470925c708")
     version("0.1.14", sha256="f2fcdb67b4d43482bfd45722496cf7babef0e6ccb6f71b436532e60e4882b7b5")
     version("0.1.13", sha256="ca521613d81eb380d8ce17a48ee640867e11c00b5041dd28eaf31dd9d8b3f9c8")
@@ -42,3 +44,7 @@ class LibmetatomicTorch(CMakePackage):
     depends_on("libmetatensor-torch@0.7.6:0.7", when="@0.1.3")
     depends_on("py-torch@2.3.0:", when="@0.1.9:")
     depends_on("py-torch@2.1.0:")
+    depends_on("nlohmann-json@3.11.3:", type="build", when="@=0.1.19,=0.1.20")
+
+    # Use the declared JSON package in builds without network access.
+    patch("external-json.patch", when="@=0.1.19,=0.1.20")
