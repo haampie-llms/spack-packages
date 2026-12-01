@@ -1,0 +1,53 @@
+diff --git a/testsuite/gdk/udmabuf.c b/testsuite/gdk/udmabuf.c
+--- a/testsuite/gdk/udmabuf.c
++++ b/testsuite/gdk/udmabuf.c
+@@ -1,6 +1,10 @@
+ #include "config.h"
+ 
+ #include "udmabuf.h"
++
++#ifdef HAVE_DMABUF
++#include "gdk/gdkdmabuffourccprivate.h"
++#endif
+ 
+ #if defined(HAVE_DMABUF) && defined(HAVE_UDMABUF)
+ 
+@@ -12,7 +16,6 @@
+ #include <errno.h>
+ #include <gtk/gtk.h>
+ #include <gio/gio.h>
+-#include "gdk/gdkdmabuffourccprivate.h"
+ 
+ 
+ typedef struct
+@@ -213,6 +216,15 @@
+ 
+ #else
+ 
++gboolean
++udmabuf_initialize (GError **error)
++{
++  g_set_error_literal (error,
++                       G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
++                       "UDMABUF support was not built");
++  return FALSE;
++}
++
+ GdkTexture *
+ udmabuf_texture_new (gsize           width,
+                      gsize           height,
+diff --git a/testsuite/gdk/dmabuf-support.c b/testsuite/gdk/dmabuf-support.c
+--- a/testsuite/gdk/dmabuf-support.c
++++ b/testsuite/gdk/dmabuf-support.c
+@@ -17,7 +17,10 @@
+ 
+   if (!udmabuf_initialize (&error))
+     {
+-      g_test_fail_printf ("%s", error->message);
++      if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED))
++        g_test_skip (error->message);
++      else
++        g_test_fail_printf ("%s", error->message);
+       g_error_free (error);
+       return;
+     }
