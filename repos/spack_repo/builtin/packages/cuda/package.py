@@ -863,13 +863,15 @@ class Cuda(Package):
         description="Allow unsupported host compiler and CUDA version combinations",
     )
 
-    # `cuda_installer` binary contained in run script depends on libxml2.so.2
+    # `cuda-installer` binary contained in run script depends on libxml2.so.2,
+    # libstdc++.so.6 and libgcc_s.so.1
     # To verify this is true in the future:
     # 1. stage the installer with `spack stage cuda`
     # 2. extract the installer exe with `./cuda_*.run --noexec --target {temp dir}`
-    # 3. check links with `readelf -d {temp-dir}/cuda_files/cuda-installer`
+    # 3. check links with `readelf -d {temp-dir}/cuda-installer`
     # libxml2 2.14 changed its soname to libxml2.so.16
     depends_on("libxml2@:2.13", when="@10.1.243:", type="build")
+    depends_on("gcc-runtime", when="@10.1.243:", type="build")
     # cuda-gdb needed libncurses.so.5 before 11.4.0
     # see https://docs.nvidia.com/cuda/archive/11.3.1/cuda-gdb/index.html#common-issues-oss
     # see https://docs.nvidia.com/cuda/archive/11.4.0/cuda-gdb/index.html#release-notes
@@ -898,6 +900,9 @@ class Cuda(Package):
             libxml2_home = self.spec["libxml2"].prefix
             env.set("LIBXML2HOME", libxml2_home)
             env.append_path("LD_LIBRARY_PATH", libxml2_home.lib)
+
+        if self.spec.satisfies("%gcc-runtime"):
+            env.append_path("LD_LIBRARY_PATH", self.spec["gcc-runtime"].prefix.lib)
 
     def setup_dependent_build_environment(
         self, env: EnvironmentModifications, dependent_spec: Spec
