@@ -19,6 +19,8 @@ class AwsOfiNccl(AutotoolsPackage):
     maintainers("bvanessen", "msimberg")
 
     version("master", branch="master")
+    version("1.23.0", sha256="c77aad0849bb4a5d0b7e5726f49116f89eedabb9fc9239b598eb49261fc73dc8")
+    version("1.22.0", sha256="c791bd33b73c089bd37e314c8e7c551a5247e3feee53f077e0835daf730db09a")
     version("1.19.0", sha256="fd8ecd15f0de88e07b2194637938dadcf247ad3b5150651dfd0bb0c4bb32ff3c")
     version("1.18.0", sha256="12fd67f05872600c485d74b8e3c3a640d063322371170f3a9c17d67a5a2ca681")
     version("1.17.3", sha256="0b3313e9ad48226cb143c8f1dead60bcd59a8083e582558ee44a438d58cc23c1")
@@ -62,6 +64,8 @@ class AwsOfiNccl(AutotoolsPackage):
     depends_on("cxx", type="build", when="@1.15:")
 
     depends_on("libfabric")
+    depends_on("libfabric@1.11:", when="@1.7:")
+    conflicts("%gcc@:9", when="@1.21:", msg="AWS OFI NCCL requires C++20 support")
     depends_on("cuda", when="+cuda")
     depends_on("nccl fabrics=auto", when="+cuda")
     depends_on("hip", when="+rocm")
