@@ -75,6 +75,12 @@ class Flann(CMakePackage):
         "boost+mpi+system+serialization+thread+regex+graph+chrono+exception", when="+mpi ^hdf5+mpi"
     )
 
+    depends_on("boost@:1.86", when="@:1.9.1 +mpi ^hdf5+mpi")
+
+    with when("@=1.9.2 +mpi ^hdf5+mpi ^boost@1.87:"):
+        depends_on("cmake@3.18:", type="build")
+        depends_on("python", type=("build", "link"))
+
     # Doc deps
     depends_on("texlive", when="+doc")
 
@@ -86,6 +92,7 @@ class Flann(CMakePackage):
 
     # See: https://github.com/mariusmuja/flann/issues/369
     patch("linux-gcc-cmakev3.11-plus.patch", when="@:1.9.1%gcc^cmake@3.11:")
+    patch("boost-mpi-compat.patch", when="@=1.9.2 ^boost@1.87:")
 
     def patch(self):
         # Fix up the python setup.py call inside the install(CODE
@@ -126,5 +133,8 @@ class Flann(CMakePackage):
 
         use_mpi = "ON" if "+mpi" in spec else "OFF"
         args.append("-DUSE_MPI:BOOL={0}".format(use_mpi))
+
+        if spec.satisfies("@=1.9.2 +mpi ^hdf5+mpi ^boost@1.87:"):
+            args.append(self.define("Python3_ROOT_DIR", spec["python"].prefix))
 
         return args

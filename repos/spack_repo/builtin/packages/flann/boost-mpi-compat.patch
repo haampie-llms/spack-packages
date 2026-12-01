@@ -1,0 +1,46 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -110,5 +110,7 @@
+ if (USE_MPI AND HDF5_IS_PARALLEL)
+-    find_package(Boost COMPONENTS mpi system serialization thread REQUIRED)
++    find_package(Boost REQUIRED COMPONENTS mpi serialization thread python OPTIONAL_COMPONENTS system)
++    find_package(Python3 REQUIRED COMPONENTS Development.Embed)
++    list(APPEND Boost_LIBRARIES Python3::Python)
+     include_directories(${Boost_INCLUDE_DIRS})
+     add_definitions("-DHAVE_MPI")
+ endif()
+--- a/src/cpp/flann/mpi/client.h
++++ b/src/cpp/flann/mpi/client.h
+@@ -48,3 +48,2 @@
+-	    tcp::resolver resolver(io_service_);
+-	    tcp::resolver::query query(tcp::v4(), host, service);
+-	    iterator_ = resolver.resolve(query);
++	    tcp::resolver resolver(io_context_);
++	    endpoints_ = resolver.resolve(tcp::v4(), host, service, tcp::resolver::address_configured);
+@@ -57,2 +56,2 @@
+-	    tcp::socket sock(io_service_);
+-	    sock.connect(*iterator_);
++	    tcp::socket sock(io_context_);
++	    sock.connect(endpoints_.begin()->endpoint());
+@@ -81,2 +80,2 @@
+-	boost::asio::io_service io_service_;
+-	tcp::resolver::iterator iterator_;
++	boost::asio::io_context io_context_;
++	tcp::resolver::results_type endpoints_;
+--- a/src/cpp/flann/mpi/flann_mpi_client.cpp
++++ b/src/cpp/flann/mpi/flann_mpi_client.cpp
+@@ -1,0 +2 @@
++#include <sys/time.h>
+--- a/src/cpp/flann/mpi/server.h
++++ b/src/cpp/flann/mpi/server.h
+@@ -122 +122 @@
+-		boost::shared_ptr<boost::asio::io_service> io_service;
++		boost::shared_ptr<boost::asio::io_context> io_context;
+@@ -126,2 +126,2 @@
+-			io_service.reset(new boost::asio::io_service());
+-			acceptor.reset(new tcp::acceptor(*io_service, tcp::endpoint(tcp::v4(), port_)));
++			io_context.reset(new boost::asio::io_context());
++			acceptor.reset(new tcp::acceptor(*io_context, tcp::endpoint(tcp::v4(), port_)));
+@@ -133 +133 @@
+-				sock.reset(new tcp::socket(*io_service));
++				sock.reset(new tcp::socket(*io_context));
