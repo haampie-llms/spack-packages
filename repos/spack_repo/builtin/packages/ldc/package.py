@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+import json
+
 from spack_repo.builtin.build_systems.cmake import CMakePackage
 
 from spack.package import *
@@ -22,6 +24,7 @@ class Ldc(CMakePackage):
 
     license("BSD-3-Clause AND BSL-1.0 AND ( Artistic-1.0 OR GPL-2.0-or-later ) AND NCSA AND MIT")
 
+    version("1.43.0", sha256="d655aad0daf0ce9a17b2ffffb947bb79ec6968bc7fb88bc918316dbe78c616e7")
     version("1.3.0", sha256="efe31a639bcb44e1f5b752da21713376d9410a01279fecc8aab8572065a3050b")
 
     variant("shared", default=True, description="Build runtime and tooling as shared libs")
@@ -35,7 +38,11 @@ class Ldc(CMakePackage):
     depends_on("curl")
     depends_on("libedit")
     depends_on("binutils", type=("build", "link", "run"))
-    depends_on("ldc-bootstrap", type=("build", "link"))
+    depends_on("ldc-bootstrap@=0.17.4", type=("build", "link"), when="@:1.3")
+    with when("@1.43:"):
+        depends_on("cmake@3.16:", type="build")
+        depends_on("llvm@18:22")
+        depends_on("ldc-bootstrap@1.43:", type="build")
 
     def cmake_args(self):
         ldmd2 = self.spec["ldc-bootstrap"].prefix.bin.ldmd2
@@ -49,9 +56,32 @@ class Ldc(CMakePackage):
             "-DLDC_BUILD_WITH_LTO:BOOL=OFF",
         ]
 
+        if self.spec.satisfies("@1.43:"):
+            llvm = self.spec["llvm"].package
+            args.append(f"-DLLVM_ROOT_DIR:PATH={llvm.prefix}")
+            args.append("-DPHOBOS_SYSTEM_ZLIB:BOOL=ON")
+            if self.spec.satisfies("platform=linux"):
+                triple = llvm.llvm_config("--host-target").strip()
+                args.append(f"-DD_COMPILER_FLAGS:STRING=-mtriple={triple}")
+
         return args
 
-    @run_after("install")
+    @run_after("install", when="@1.43: platform=linux")
+    def add_system_zlib_to_conf(self):
+        # The driver passes -lz when linking Phobos, even for programs using its shared library.
+        triple = self.spec["llvm"].package.llvm_config("--host-target").strip()
+        directories = self.spec["zlib-api"].libs.directories
+        lib_dirs = ", ".join(json.dumps(directory) for directory in directories)
+        rpath_flags = ", ".join(json.dumps(f"-L-rpath={directory}") for directory in directories)
+
+        config = join_path(self.prefix.etc, "ldc2.conf", "70-spack-system-zlib.conf")
+        with open(config, "w", encoding="utf-8") as stream:
+            stream.write(f'"^{triple}$":\n{{\n')
+            stream.write(f"    lib-dirs ~= [{lib_dirs}];\n")
+            stream.write(f"    switches ~= [{rpath_flags}];\n")
+            stream.write("};\n")
+
+    @run_after("install", when="@:1.3")
     def add_rpath_to_conf(self):
         # Here we modify the configuration file for ldc2 to inject flags
         # that will rpath the standard library location
