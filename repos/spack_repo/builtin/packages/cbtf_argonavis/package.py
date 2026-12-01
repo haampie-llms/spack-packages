@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+import os
+
 from spack_repo.builtin.build_systems.cmake import CMakePackage
 from spack_repo.builtin.packages.boost.package import Boost
 
@@ -96,6 +98,11 @@ class CbtfArgonavis(CMakePackage):
 
     build_directory = "build_cbtf_argonavis"
 
+    @property
+    def cupti_prefix(self):
+        cuda = self.spec["cuda"].prefix
+        return cuda.extras.CUPTI if os.path.isdir(cuda.extras.CUPTI) else cuda
+
     def cmake_args(self):
         spec = self.spec
         compile_flags = "-O2 -g -Wall"
@@ -106,8 +113,8 @@ class CbtfArgonavis(CMakePackage):
             "-DCUDA_DIR=%s" % spec["cuda"].prefix,
             "-DCUDA_INSTALL_PATH=%s" % spec["cuda"].prefix,
             "-DCUDA_TOOLKIT_ROOT_DIR=%s" % spec["cuda"].prefix,
-            "-DCUPTI_DIR=%s" % spec["cuda"].prefix.extras.CUPTI,
-            "-DCUPTI_ROOT=%s" % spec["cuda"].prefix.extras.CUPTI,
+            "-DCUPTI_DIR=%s" % self.cupti_prefix,
+            "-DCUPTI_ROOT=%s" % self.cupti_prefix,
             "-DPAPI_ROOT=%s" % spec["papi"].prefix,
             "-DCBTF_DIR=%s" % spec["cbtf"].prefix,
             "-DCBTF_KRELL_DIR=%s" % spec["cbtf-krell"].prefix,
@@ -125,9 +132,9 @@ class CbtfArgonavis(CMakePackage):
     def setup_run_environment(self, env: EnvironmentModifications) -> None:
         """Set up the compile and runtime environments for a package."""
 
-        env.prepend_path("LD_LIBRARY_PATH", self.spec["cuda"].prefix + "/extras/CUPTI/lib64")
+        env.prepend_path("LD_LIBRARY_PATH", self.cupti_prefix.lib64)
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
         """Set up the compile and runtime environments for a package."""
 
-        env.prepend_path("LD_LIBRARY_PATH", self.spec["cuda"].prefix + "/extras/CUPTI/lib64")
+        env.prepend_path("LD_LIBRARY_PATH", self.cupti_prefix.lib64)
