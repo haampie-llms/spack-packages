@@ -17,6 +17,7 @@ class LibmetatensorTorch(CMakePackage):
     maintainers("HaoZeke", "Luthaf", "RMeli")
     license("BSD-3-Clause", checked_by="HaoZeke")
 
+    version("0.10.9", sha256="0f021c7d343bde42ca25dbe5599cb5609cfe8716a95bebc1feabdb54a83f1e6a")
     version("0.10.6", sha256="0da1b982ffe5b82af6ee2673fb5f7cc9fd461b7d7c501d343c30ddc180b5c2fa")
     version("0.10.5", sha256="cbdf2a7bd55880c815a64a0d2b6cb649df22ced29d730f384b63ba4433d0178d")
     version("0.10.4", sha256="53177906cbe7eedb079d8427ef941809bb2fda331485b2610820af7b4b358d84")
@@ -46,4 +47,10 @@ class LibmetatensorTorch(CMakePackage):
     depends_on("libmetatensor@0.2.0:0.2", when="@0.9.0:")
     depends_on("libmetatensor@0.2.1:0.2", when="@0.9.2:")
     depends_on("libmetatensor@0.2.2:0.2", when="@0.10:")
+    depends_on("libmetatensor@0.2.3:0.2", when="@0.10.1:")
+    depends_on("libmetatensor@0.2.4:0.2", when="@0.10.2:")
+    depends_on("libmetatensor@0.2.5:0.2", when="@0.10.6:")
+    depends_on("libmetatensor@0.2.6:0.2", when="@0.10.7:")
+    depends_on("libmetatensor@0.2.7:0.2", when="@0.10.9:")
     depends_on("py-torch@2.1.0:")
+    depends_on("py-torch@2.3.0:", when="@0.9:")
