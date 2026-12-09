@@ -10,7 +10,7 @@ jobs:
   slurm-smoke:
     if: >-
       github.repository == 'haampie-llms/spack-packages' &&
-      github.ref == 'refs/heads/develop' && github.ref_protected &&
+      github.ref == 'refs/heads/develop' &&
       (github.actor_id == '183477587' || github.actor_id == '194764') &&
       (github.triggering_actor == 'robertexternbrink' || github.triggering_actor == 'haampie')
     runs-on:
