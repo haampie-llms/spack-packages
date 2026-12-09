@@ -149,6 +149,28 @@ class Arrow(CMakePackage, CudaPackage):
 
     root_cmakelists_dir = "cpp"
 
+    for _ver, _sha256, _when in [
+        ("v3.2.7", "33621bea902711639b8f83128e64685ffc8224a65443625530747603a2d8726d", "@24"),
+        ("v3.1.5", "1c6949032069d5ebea438ec5cedd602d06f40a92ddf0f0d9dcff0993e5f6635c", "@22:23"),
+        ("v2.2.4", "754a98de5e2912fddbeaf24830f982b4540992f1bab4a0a8796ee118e0752bda", "@21"),
+        ("v2.0.6", "9f05c94cc2b017ed13698834ac2a3567b6339a8bde27640df5a1581d49d05ce5", "@9:20"),
+        ("v1.7.3", "0f987bda01ca9df87ec90e9d98c63fa893ee61f3cca565e5ca5ed744fdcc5109", "@7:8"),
+        ("v1.6.4", "fa616b1ae76b558ec38c411c59afa52b5963d7e7ac70551955e0607212d80aad", "@3:4"),
+        (
+            "270e765454f98e8bab9d42609b153425f749fff6",
+            "4b79360de66efcc18771e4e6350eb8b967e2ec8a89319f578dfabd8974758a36",
+            "@0.15:0.17",
+        ),
+    ]:
+        resource(
+            name="mimalloc",
+            url=f"https://github.com/microsoft/mimalloc/archive/{_ver}.tar.gz",
+            sha256=_sha256,
+            expand=False,
+            placement={f"{_ver}.tar.gz": "mimalloc.tar.gz"},
+            when=f"{_when} +mimalloc",
+        )
+
     patch(
         "https://github.com/apache/arrow/pull/49370.patch?full_index=1",
         sha256="ca55e18c4eaaf59bcb145ada2aa5b556b8b87a93415ace059166716864145ceb",
@@ -176,6 +198,10 @@ class Arrow(CMakePackage, CudaPackage):
                 "cpp/src/gandiva/engine.cc",
             )
 
+    def setup_build_environment(self, env: EnvironmentModifications) -> None:
+        if self.spec.satisfies("+mimalloc"):
+            env.set("ARROW_MIMALLOC_URL", join_path(self.stage.source_path, "mimalloc.tar.gz"))
+
     def cmake_args(self):
         args = ["-DARROW_DEPENDENCY_SOURCE=SYSTEM", "-DARROW_NO_DEPRECATED_API=ON"]
 
@@ -191,10 +217,7 @@ class Arrow(CMakePackage, CudaPackage):
             args.append(self.define("ARROW_USE_SSE", "ON"))
 
         # https://github.com/apache/arrow/issues/47790
-        # mimalloc is always vendored (no system lookup); Arrow downloads its source
-        # via FetchContent at build time, which fails on air-gapped compute nodes.
-        # The ~mimalloc variant allows disabling it for such environments.
-        # Note: oneapi@2025: also has a compiler bug requiring MIMALLOC=OFF regardless.
+        # oneapi@2025: has a compiler bug requiring MIMALLOC=OFF
         if self.spec.satisfies("%oneapi@2025:") or self.spec.satisfies("~mimalloc"):
             args.append(self.define("ARROW_MIMALLOC", "OFF"))
         else:
