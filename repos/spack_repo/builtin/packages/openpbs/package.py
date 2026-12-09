@@ -46,7 +46,7 @@ class Openpbs(AutotoolsPackage):
     depends_on("libedit")
     depends_on("ncurses")
     depends_on("hwloc@:1")
-    depends_on("libical")
+    depends_on("libical@:3")
     depends_on("swig")
     depends_on("tcl")
     depends_on("tk")
