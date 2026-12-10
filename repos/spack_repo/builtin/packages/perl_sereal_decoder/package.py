@@ -17,16 +17,23 @@ class PerlSerealDecoder(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
-    version("5.004", sha256="68ef0314d87d1a6e60bb0f66fcf43eb2cacdeb1754432f5e25e784e39d3e6784")
+    version("7.011", sha256="89843cd4d419a2662b40c23889b9db511d52daf8ec88f8113d9d0962d17360d6")
+    version(
+        "5.004",
+        sha256="68ef0314d87d1a6e60bb0f66fcf43eb2cacdeb1754432f5e25e784e39d3e6784",
+        deprecated=True,
+    )
 
     depends_on("c", type="build")  # generated
 
     depends_on("perl@5.8.0:", type=("build", "link", "run", "test"))
+    depends_on("perl@5.14.0:", when="@6.001:", type=("build", "link", "run", "test"))
     depends_on("perl-devel-checklib@1.16:", type=("build"))
-    depends_on("perl-test-deep", type=("build", "link", "test"))
-    depends_on("perl-test-differences", type=("build", "link", "test"))
-    depends_on("perl-test-longstring", type=("build", "link", "test"))
-    depends_on("perl-test-warn", type=("build", "link", "test"))
+    with default_args(when="@:5.004", type=("build", "link", "test")):
+        depends_on("perl-test-deep")
+        depends_on("perl-test-differences")
+        depends_on("perl-test-longstring")
+        depends_on("perl-test-warn")
     depends_on("zstd", type=("build", "link", "run", "test"))
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:

@@ -17,13 +17,16 @@ class PerlSerealEncoder(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("7.011", sha256="7544e72b22dc8070268a3239626b6c3daf0016f53ebf1ce581ba4083f578f5d6")
     version("5.004", sha256="5e5a86ccd32dae34ed80932ecbe5c68e29752b5de0e9b0a793ab7eb2ca55cb1b")
 
     depends_on("c", type="build")  # generated
 
     depends_on("perl@5.8.0:", type=("build", "link", "run", "test"))
+    depends_on("perl@5.14.0:", when="@6.001:", type=("build", "link", "run", "test"))
     depends_on("perl-devel-checklib@1.16:", type=("build"))
     depends_on("perl-sereal-decoder@5.004:", type=("build", "link", "run", "test"))
+    depends_on("perl-sereal-decoder@7.011:", when="@7.011:", type=("build", "link", "run", "test"))
     depends_on("perl-test-deep", type=("build", "link", "test"))
     depends_on("perl-test-differences", type=("build", "link", "test"))
     depends_on("perl-test-longstring", type=("build", "link", "test"))

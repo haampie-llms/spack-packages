@@ -16,11 +16,17 @@ class Aom(CMakePackage):
     license("BSD-2-Clause AND AOM-Patent-License-1.0", checked_by="tgamblin")
 
     version("3.15.3", tag="v3.15.3", commit="b141d9c45db236335351c8a4b2a14b3ade27c937")
-    version("3.12.1", tag="v3.12.1", commit="10aece4157eb79315da205f39e19bf6ab3ee30d0")
+    version(
+        "3.12.1", tag="v3.12.1", commit="10aece4157eb79315da205f39e19bf6ab3ee30d0", deprecated=True
+    )
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")
+    depends_on("cmake@3.16:", type="build")
     depends_on("nasm", type="build")
+    depends_on("perl", type="build")
+
+    patch("gtest-link-threads.patch", when="@=3.15.3 platform=linux")
 
     # https://aomedia.issues.chromium.org/issues/448994065
     patch(

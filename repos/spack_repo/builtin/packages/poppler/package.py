@@ -20,6 +20,7 @@ class Poppler(CMakePackage):
     license("GPL-2.0-or-later")
 
     version("master", branch="master")
+    version("26.12.0", sha256="1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024")
     version("26.03.0", sha256="8b3c5e2a9f2ab4c3ec5029f28af1b433c6b71f0d1e7b3997aa561cf1c0ca4ebe")
     version("25.08.0", sha256="425ed4d4515a093bdcdbbaac6876f20617451edc710df6a4fd6c45dd67eb418d")
     version("23.04.0", sha256="b6d893dc7dcd4138b9e9df59a13c59695e50e80dc5c2cacee0674670693951a1")
@@ -53,12 +54,18 @@ class Poppler(CMakePackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("cmake@3.1.0:", type="build")
+    depends_on("cmake@3.28:", type="build", when="@26.05:")
     depends_on("pkgconfig", type="build")
     depends_on("poppler-data", type=("build", "run"))
     depends_on("fontconfig")
     depends_on("fontconfig@2.13:", when="@25.08.0:")
     depends_on("freetype")
     depends_on("freetype@2.11:", when="@25.08.0:")
+    depends_on("fontconfig@2.15:", when="@26.05:")
+    depends_on("freetype@2.13:", when="@26.05:")
+    depends_on("zlib-api", when="@26.11:")
+    depends_on("harfbuzz", when="@26.09:")
+    depends_on("brotli@1.1:", when="@26.10:")
 
     depends_on("boost@1.58.0:", when="+boost")
     depends_on("boost@1.74.0:", when="@25.0.8.0: +boost")
@@ -82,10 +89,21 @@ class Poppler(CMakePackage):
     depends_on("nss@3.73:", when="+nss")
     depends_on("gpgme", when="+gpgme")
     depends_on("gpgme@1.19:", when="@25.08.0: +gpgme")
+    depends_on("gpgmepp", when="@23.06.0: +gpgme ^gpgme@2:")
 
     depends_on("qt@5.0:", when="@0.62.0:+qt")
     depends_on("qt@4.0:4.8.6", when="@:0.61+qt")
     depends_on("qt@5.15:", when="@25.08.0:+qt")
+    depends_on("qt@5.15:5,6.4:", when="@26.05:+qt")
+
+    depends_on("lcms@2.14:", when="@26.05: +cms")
+    depends_on("boost@1.83:", when="@26.05: +boost")
+    depends_on("cairo@1.18:", when="@26.05: +glib")
+    depends_on("glib@2.80:", when="@26.05: +glib")
+    depends_on("gobject-introspection@1.80:", when="@26.05: +gobject")
+    depends_on("curl@8.5:", when="@26.05: +libcurl")
+    depends_on("libtiff@4.5:", when="@26.05: +tiff")
+    depends_on("nss@3.98:", when="@26.05: +nss")
 
     conflicts("%gcc@:9", when="@25.08.0:", msg="poppler@25.08.0: requires at least gcc 10")
 
@@ -97,7 +115,28 @@ class Poppler(CMakePackage):
 
     # Only needed to run `make test`
     resource(
-        name="test", git="https://gitlab.freedesktop.org/poppler/test.git", placement="testdata"
+        name="test",
+        url="https://gitlab.freedesktop.org/poppler/test/-/archive/"
+        "b85e4d1ce75636b3e727555a9d31da34ad771c1c/"
+        "test-b85e4d1ce75636b3e727555a9d31da34ad771c1c.tar.gz",
+        sha256="2b662350a1680343a14737e4824aa98b6048a808b7972959f1da641cd5f182c7",
+        placement="testdata",
+        when="@26.03",
+    )
+    resource(
+        name="test",
+        url="https://gitlab.freedesktop.org/poppler/test/-/archive/"
+        "0ef006dca68d2206387eca1d36ae06733812e387/"
+        "test-0ef006dca68d2206387eca1d36ae06733812e387.tar.gz",
+        sha256="2e355a9de298e5ced4245258193c126e16ea5cfb0c937aeb276754e9fff249ac",
+        placement="testdata",
+        when="@26.11:26.12",
+    )
+    resource(
+        name="test",
+        git="https://gitlab.freedesktop.org/poppler/test.git",
+        placement="testdata",
+        when="@:26.02,26.04:26.10,26.13:",
     )
 
     def cmake_args(self):
@@ -135,7 +174,9 @@ class Poppler(CMakePackage):
         args.append(self.define_from_variant("ENABLE_GOBJECT_INTROSPECTION", "gobject"))
         args.append(self.define_from_variant("ENABLE_LIBCURL", "libcurl"))
 
-        if spec.satisfies("+openjpeg"):
+        if spec.satisfies("@26.07:"):
+            args.append(self.define_from_variant("ENABLE_LIBOPENJPEG", "openjpeg"))
+        elif spec.satisfies("+openjpeg"):
             args.append("-DENABLE_LIBOPENJPEG=openjpeg2")
         else:
             args.append("-DENABLE_LIBOPENJPEG=none")
@@ -159,12 +200,15 @@ class Poppler(CMakePackage):
 
         args.append(self.define_from_variant("ENABLE_ZLIB", "zlib"))
 
-        if spec.satisfies("+jpeg"):
-            args.extend(["-DENABLE_DCTDECODER=libjpeg", "-DWITH_JPEG=ON"])
+        if spec.satisfies("@26.07:"):
+            args.append(self.define_from_variant("ENABLE_LIBJPEG", "jpeg"))
+            args.append(self.define_from_variant("WITH_PNG", "png"))
         else:
-            args.extend(["-DENABLE_DCTDECODER=none", "-DWITH_JPEG=OFF"])
+            decoder = "libjpeg" if "+jpeg" in spec else "none"
+            args.append(self.define("ENABLE_DCTDECODER", decoder))
+            args.append(self.define_from_variant("WITH_JPEG", "jpeg"))
+            args.append(self.define_from_variant("ENABLE_LIBPNG", "png"))
 
-        args.append(self.define_from_variant("ENABLE_LIBPNG", "png"))
         args.append(self.define_from_variant("ENABLE_LIBTIFF", "tiff"))
         args.append(self.define_from_variant("ENABLE_NSS3", "nss"))
         args.append(self.define_from_variant("ENABLE_GPGME", "gpgme"))

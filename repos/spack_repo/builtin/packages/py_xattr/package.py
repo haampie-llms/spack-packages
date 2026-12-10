@@ -13,13 +13,14 @@ class PyXattr(PythonPackage):
     sans libattr dependency.
     """
 
-    homepage = "https://pyxattr.k1024.org/"
+    homepage = "https://github.com/xattr/xattr"
     pypi = "xattr/xattr-0.9.6.tar.gz"
     git = "https://github.com/xattr/xattr"
 
     license("MIT")
 
     version("master", branch="master")
+    version("1.3.1", sha256="55003624ea1d4a0e769d803892dd66697fb485f1aab7269dfcfab68ea5bd72f4")
     version("0.10.1", sha256="c12e7d81ffaa0605b3ac8c22c2994a8e18a9cf1c59287a1b7722a2289c952ec5")
     version("0.9.9", sha256="09cb7e1efb3aa1b4991d6be4eb25b73dc518b4fe894f0915f5b0dcede972f346")
     version("0.9.8", sha256="bf11c8c857215e3ef60b031e7807264f30af4348d7565a7e9b8dca70593753c7")
@@ -31,3 +32,9 @@ class PyXattr(PythonPackage):
     depends_on("python@2.7:", type=("build", "run"))
     depends_on("py-setuptools", type="build")
     depends_on("py-cffi@1.0.0:", type=("build", "run"))
+
+    with when("@1.3.1:"):
+        depends_on("py-setuptools@77.0.3:", type="build")
+        depends_on("py-wheel", type="build")
+        depends_on("python@3.9:", type=("build", "run"))
+        depends_on("py-cffi@1.16:", type=("build", "run"))
