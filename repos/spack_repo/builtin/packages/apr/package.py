@@ -20,6 +20,7 @@ class Apr(AutotoolsPackage):
     depends_on("c", type="build")
 
     depends_on("uuid", type="link")
+    depends_on("libxcrypt", when="platform=linux")
 
     @property
     def libs(self):
