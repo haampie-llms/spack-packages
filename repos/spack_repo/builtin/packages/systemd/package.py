@@ -156,3 +156,16 @@ class Systemd(MesonPackage):
                 lib_name = os.path.basename(lib_path)
                 lib_dir = os.path.dirname(os.path.dirname(lib_path))
                 symlink(os.path.relpath(lib_path, lib_dir), os.path.join(lib_dir, lib_name))
+
+    @run_after("install")
+    def fix_pkgconfig_prefix(self):
+        pc_files = [
+            join_path(self.prefix.lib.pkgconfig, f) for f in ("libsystemd.pc", "libudev.pc")
+        ]
+        filter_file(r"^(prefix|exec_prefix)=/$", rf"\1={self.prefix}", *pc_files, backup=False)
+        filter_file(
+            r"^(libdir|includedir)=/((?:lib|include)\S*)$",
+            rf"\1={self.prefix}/\2",
+            *pc_files,
+            backup=False,
+        )
