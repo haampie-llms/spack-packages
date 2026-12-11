@@ -20,6 +20,7 @@ class Asio(AutotoolsPackage):
     license("BSL-1.0")
 
     # As uneven minor versions of asio are not considered stable, they wont be added anymore
+    version("1.39.0", sha256="cc27087fad4b6d85c6b8e4c896c57144b417cfc5a5eab9e204565f51adaec1de")
     version("1.38.0", sha256="5cf78ede456fd13b95fe692711f4f689be26c826f1f5541c7a1df3aa32bd9dbd")
     version("1.36.0", sha256="0310a76b27e1854f09f696b30de57dc490b5e1b17faed1eb8c9a2891f956e52b")
     version("1.34.2", sha256="f3bac015305fbb700545bd2959fbc52d75a1ec2e05f9c7f695801273ceb78cf5")

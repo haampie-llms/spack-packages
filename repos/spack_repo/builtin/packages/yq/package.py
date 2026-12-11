@@ -18,6 +18,7 @@ class Yq(GoPackage):
 
     license("MIT", checked_by="teaguesterling")
 
+    version("4.54.3", sha256="93143d49b2a3bd6cb723477f585366b29f70c636af4653191d61b49b0c47de7f")
     version("4.54.2", sha256="13391403bb284452e102a532037c1ce5f5cd9d2a45f3e70521e810d5c32afe46")
     version("4.53.3", sha256="fadf86d0ae3988bb40fa8aad424d0c71658493f6377285e711c7e7e313b3b238")
     version("4.53.2", sha256="1bc19bb8b1029148afa3465a9383f6dcccb1ecce28a0af1d81f07c93396ce37d")

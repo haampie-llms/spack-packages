@@ -16,6 +16,9 @@ class PyTypesPsutil(PythonPackage):
     license("Apache-2.0")
 
     version(
+        "7.2.2.20261206", sha256="a65f97235ac33751c85cee0c5679f6aa4e70fb874b2913f6ded27e44a8b0c6b7"
+    )
+    version(
         "7.2.2.20260408", sha256="e8053450685965b8cd52afb62569073d00ea9967ae78bb45dff5f606847f97f2"
     )
     version(
