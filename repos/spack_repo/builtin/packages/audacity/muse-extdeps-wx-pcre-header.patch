@@ -1,0 +1,45 @@
+diff --git a/muse_deps/recipes/wxwidgets/spec.cmake b/muse_deps/recipes/wxwidgets/spec.cmake
+--- a/muse_deps/recipes/wxwidgets/spec.cmake
++++ b/muse_deps/recipes/wxwidgets/spec.cmake
+@@ -30,6 +30,15 @@
+ # Windows build base-only (no cocoa, and we don't want a GTK dependency).
+ set(DEP_CMAKE_ARGS_MACOS   -DwxUSE_GUI=ON)
+-set(DEP_CMAKE_ARGS_LINUX   -DwxUSE_GUI=OFF)
++set(DEP_CMAKE_ARGS_LINUX
++    -DwxUSE_GUI=OFF
++    -DwxUSE_ZLIB=sys
++    "-DZLIB_ROOT=${EXTDEPS_SYSTEM_PREFIX_ZLIB}"
++    "-DIconv_INCLUDE_DIR=${EXTDEPS_SYSTEM_PREFIX_ICONV}/include"
++    "-DIconv_LIBRARY=${EXTDEPS_SYSTEM_PREFIX_ICONV}/lib/libiconv.so"
++)
++set(DEP_DEPENDS zlib iconv)
+ set(DEP_CMAKE_ARGS_WINDOWS -DwxUSE_GUI=OFF)
++
++set(DEP_PATCHES_LINUX patch/0001-select-bundled-pcre-header.patch)
+
+ # macOS-only: wx's bundled zlib/png misdetect modern macOS as classic Mac OS
+diff --git a/muse_deps/recipes/wxwidgets/patch/0001-select-bundled-pcre-header.patch b/muse_deps/recipes/wxwidgets/patch/0001-select-bundled-pcre-header.patch
+new file mode 100644
+--- /dev/null
++++ b/muse_deps/recipes/wxwidgets/patch/0001-select-bundled-pcre-header.patch
+@@ -0,0 +1,20 @@
++diff --git a/3rdparty/pcre/src/pcre2_internal.h b/3rdparty/pcre/src/pcre2_internal.h
++--- a/3rdparty/pcre/src/pcre2_internal.h
+++++ b/3rdparty/pcre/src/pcre2_internal.h
++@@ -141,5 +141,5 @@
++ property values. This must follow the setting of PCRE2_EXP_DECL above. */
++
++-#include "pcre2.h"
+++#include "wx/pcre2.h"
++ #include "pcre2_ucp.h"
++
++diff --git a/src/common/regex.cpp b/src/common/regex.cpp
++--- a/src/common/regex.cpp
+++++ b/src/common/regex.cpp
++@@ -70,5 +70,5 @@
++ #   endif
++
++-#   include <pcre2.h>
+++#   include "../../3rdparty/pcre/src/wx/pcre2.h"
++
++ #   if wxUSE_UNICODE_UTF8

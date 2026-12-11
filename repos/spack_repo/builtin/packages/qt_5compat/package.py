@@ -18,6 +18,12 @@ class Qt5compat(QtPackage):
 
     license("LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only")
 
+    version(
+        "6.12.1",
+        sha256="32f47f68de1299d48faf02858be66fd708ee1273b1579e4fad474e7e728318b5",
+        url="https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/"
+        "qt5compat-everywhere-src-6.12.1.tar.xz",
+    )
     version("6.11.2", sha256="cda466d6412666a3592c4933ec42f4e6c5b0594430b9eabf5dbcb45a65241ac7")
     version("6.11.1", sha256="2b21eff89b309819e877f39747494c280fb7b13afea8ce68a6793c364ae289a9")
     version("6.10.2", sha256="3468f5ef429361b427a58830791b34ce4ea826583584b4ba9caaa2923002c78c")
@@ -34,11 +40,18 @@ class Qt5compat(QtPackage):
     version("6.7.3", sha256="959634d1a6a53f9a483882e81da87ec182ff44d7747a0cc771c786b0f2cf52e0")
     version("6.7.2", sha256="331a1e617952217868beeef7964828500388abeeb502ea3436f16eec816426c4")
 
+    variant("qml", default=False, description="Build the Qt5Compat.GraphicalEffects QML module")
+
     depends_on("c", type="build")
     depends_on("cxx", type="build")
 
     depends_on("qt-base")
+    depends_on("qt-base+gui", when="+qml")
+    depends_on("qt-declarative", when="+qml")
+    depends_on("qt-shadertools", when="+qml")
 
     for _v in QtBase.versions:
         v = str(_v)
         depends_on("qt-base@" + v, when="@" + v)
+        depends_on("qt-declarative@" + v, when="@" + v + " +qml")
+        depends_on("qt-shadertools@" + v, when="@" + v + " +qml")

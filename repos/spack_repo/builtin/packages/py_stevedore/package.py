@@ -15,6 +15,7 @@ class PyStevedore(PythonPackage):
 
     license("Apache-2.0")
 
+    version("5.10.0", sha256="6005f32c09dc3159802a61c04862770e439e32db22f6da78ba56e8a735466882")
     version("5.4.0", sha256="79e92235ecb828fe952b6b8b0c6c87863248631922c8e8e0fa5b17b232c4514d")
     version("5.3.0", sha256="9a64265f4060312828151c204efbe9b7a9852a0d9228756344dbc7e4023e375a")
     version("5.2.0", sha256="46b93ca40e1114cea93d738a6c1e365396981bb6bb78c27045b7587c9473544d")
@@ -27,9 +28,12 @@ class PyStevedore(PythonPackage):
     depends_on("python@2.6:", type=("build", "run"))
     depends_on("python@3.6:", type=("build", "run"), when="@3.5.0:")
     depends_on("python@3.8:", type=("build", "run"), when="@4.0.0:")
+    depends_on("python@3.10:", type=("build", "run"), when="@5.6.0:")
+    depends_on("python@3.11:", type=("build", "run"), when="@5.9.0:")
 
-    depends_on("py-setuptools", type="build")
-    depends_on("py-pbr@2.0.0:", type="build", when="@3.5.0:")
+    depends_on("py-setuptools", type="build", when="@:5.4")
+    depends_on("py-pbr@2.0.0:", type="build", when="@3.5.0:5.4")
+    depends_on("py-pbr@6.1.1:", type="build", when="@5.5.0:")
 
     depends_on("py-six@1.10.0:", type=("build", "run"), when="@:3.4")
     depends_on("py-pbr@2.0.0:2.1.0", type=("build", "run"), when="@:3.4")

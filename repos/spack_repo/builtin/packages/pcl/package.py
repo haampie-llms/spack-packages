@@ -35,6 +35,7 @@ class Pcl(CMakePackage):
     depends_on("eigen@3.3:3", when="@1.13:")
     depends_on("flann@1.7:")
     depends_on("flann@1.9.1:", when="@1.12:")
+    depends_on("gl", when="platform=linux")
     depends_on("boost@1.55:")
     depends_on("boost@1.65:", when="@1.12:")
     depends_on("boost+filesystem+iostreams+system")

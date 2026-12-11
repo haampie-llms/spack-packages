@@ -1,0 +1,10 @@
+--- a/frontend/parse.c
++++ b/frontend/parse.c
+@@ -30,2 +30,3 @@
+ #include <ctype.h>
++#include <locale.h>
+ #include <math.h>
+@@ -73,3 +74,2 @@
+ #ifdef HAVE_LANGINFO_H
+-#include <locale.h>
+ #include <langinfo.h>

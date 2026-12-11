@@ -1,0 +1,52 @@
+diff --git a/muse_deps/buildtools/build_dependency.cmake b/muse_deps/buildtools/build_dependency.cmake
+--- a/muse_deps/buildtools/build_dependency.cmake
++++ b/muse_deps/buildtools/build_dependency.cmake
+@@ -134,4 +134,5 @@
+             -DCMAKE_BUILD_TYPE=${BD_CONFIG}
+             -DCMAKE_INSTALL_PREFIX=${INSTALL}
++            -DCMAKE_INSTALL_LIBDIR=lib
+             -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+             ${_dep_cmake_args})
+@@ -231,9 +232,18 @@
+     get_filename_component(_install_lib "${install_dir}/lib" ABSOLUTE)
+     set(_rpath_entries "\$ORIGIN")
+-    foreach(_prefix ${depends_prefixes})
++    set(_rpath_prefixes ${depends_prefixes})
++    if(DEFINED EXTDEPS_TOOLCHAIN_PREFIX)
++        list(APPEND _rpath_prefixes "${EXTDEPS_TOOLCHAIN_PREFIX}")
++    endif()
++    foreach(_prefix IN LISTS _rpath_prefixes)
+         if(EXISTS "${_prefix}/lib")
+             get_filename_component(_dep_lib "${_prefix}/lib" ABSOLUTE)
+-            file(RELATIVE_PATH _rel "${_install_lib}" "${_dep_lib}")
+-            list(APPEND _rpath_entries "\$ORIGIN/${_rel}")
++            cmake_path(IS_PREFIX CMAKE_BINARY_DIR "${_dep_lib}" NORMALIZE _bundled)
++            if(_bundled)
++                file(RELATIVE_PATH _rel "${_install_lib}" "${_dep_lib}")
++                list(APPEND _rpath_entries "\$ORIGIN/${_rel}")
++            else()
++                list(APPEND _rpath_entries "${_dep_lib}")
++            endif()
+         endif()
+     endforeach()
+diff --git a/muse_deps/recipes/portaudio/spec.cmake b/muse_deps/recipes/portaudio/spec.cmake
+--- a/muse_deps/recipes/portaudio/spec.cmake
++++ b/muse_deps/recipes/portaudio/spec.cmake
+@@ -7,6 +7,17 @@
+     -DPA_BUILD_SHARED=ON
+     -DPA_BUILD_STATIC=OFF
+ )
++
++if(DEFINED EXTDEPS_SYSTEM_PREFIX_JACK2 AND DEFINED EXTDEPS_SYSTEM_PREFIX_ALSA)
++    set(DEP_DEPENDS jack2 alsa)
++    list(APPEND DEP_CMAKE_ARGS
++        "-DJACK_INCLUDE_DIRS:PATH=${EXTDEPS_SYSTEM_PREFIX_JACK2}/include"
++        "-DJACK_LIBRARIES:FILEPATH=${EXTDEPS_SYSTEM_PREFIX_JACK2}/lib/libjack.so"
++        "-DALSA_INCLUDE_DIR:PATH=${EXTDEPS_SYSTEM_PREFIX_ALSA}/include"
++        "-DALSA_LIBRARY:FILEPATH=${EXTDEPS_SYSTEM_PREFIX_ALSA}/lib/libasound.so"
++        -DPA_USE_ALSA=ON
++    )
++endif()
+
+ if(BD_OS STREQUAL "linux")
+     list(APPEND DEP_CMAKE_ARGS -DPA_USE_JACK=ON)

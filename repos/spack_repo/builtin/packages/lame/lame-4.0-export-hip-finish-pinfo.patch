@@ -1,0 +1,6 @@
+--- a/include/libmp3lame.sym
++++ b/include/libmp3lame.sym
+@@ -194,2 +194,3 @@
+ hip_decode1_headers
++hip_finish_pinfo
+ hip_decode1_headersB

@@ -39,14 +39,26 @@ class Cppzmq(CMakePackage):
 
     depends_on("cmake@3.0.0:", type="build")
     depends_on("cmake@3.11:", type="build", when="@4.8:")
+    depends_on("pkgconfig", type="build", when="@4.11:")
     depends_on("libzmq")
     depends_on("libzmq@4.2.2", when="@4.2.2:4.2.3")
     depends_on("libzmq+drafts", when="+drafts")
 
+    @when("@4.11:")
+    def patch(self):
+        filter_file(
+            "INTERFACE_INCLUDE_DIRECTORIES ${ZeroMQ_INCLUDE_DIRS})",
+            "INTERFACE_INCLUDE_DIRECTORIES ${ZeroMQ_INCLUDE_DIRS}\n"
+            '            INTERFACE_COMPILE_OPTIONS "${PC_LIBZMQ_CFLAGS_OTHER}")',
+            "libzmq-pkg-config/FindZeroMQ.cmake",
+            string=True,
+        )
+
     def cmake_args(self):
         args = []
 
-        args.append(self.define_from_variant("ENABLE_DRAFTS", "drafts"))
+        if self.spec.satisfies("@:4.10"):
+            args.append(self.define_from_variant("ENABLE_DRAFTS", "drafts"))
 
         # https://github.com/zeromq/cppzmq/issues/422
         # https://github.com/zeromq/cppzmq/pull/288

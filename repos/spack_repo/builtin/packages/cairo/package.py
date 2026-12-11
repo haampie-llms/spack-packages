@@ -170,7 +170,7 @@ class MesonBuilder(meson.MesonBuilder):
             self.enable_or_disable("png"),
             self.enable_or_disable("quartz"),
             self.enable_or_disable("tee"),
-            self.enable_or_disable("xcb"),
+            self.enable_or_disable("xcb", variant="X"),
             self.enable_or_disable("xlib", variant="X"),
             self.enable_or_disable("xlib-xcb", variant="X"),
             self.enable_or_disable("zlib"),

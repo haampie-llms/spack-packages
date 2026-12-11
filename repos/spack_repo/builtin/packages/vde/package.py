@@ -28,6 +28,10 @@ class Vde(AutotoolsPackage):
     def autoreconf(self, spec, prefix):
         autoreconf("--install", "--verbose")
 
+    def configure_args(self):
+        # Autoconf 2.73 otherwise selects C23 even with GCC 14.
+        return ["ac_cv_prog_cc_c23=no"]
+
     def flag_handler(self, name, flags):
         if name == "cflags":
             if self.spec.satisfies("%gcc@15:"):
