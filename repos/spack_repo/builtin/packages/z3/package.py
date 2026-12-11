@@ -19,6 +19,8 @@ class Z3(CMakePackage):
 
     license("MIT")
 
+    version("5.5.0", sha256="9de78863789c12a2ff50e6498634aee51590b022593cddbf03c5b645c53c9ff2")
+    version("5.4.1", sha256="6a9196fb64e0460640beee08b8e823f0d51371bd3c4db78d161af275463846ef")
     version("4.15.4", sha256="dae526252cb0585c8c863292ebec84cace4901a014b190a73f14087dd08d252b")
     version("4.12.4", sha256="25e9b18d04ee22f1d872dfe0daaf4c39034744525214e34fedd206e25140e96e")
     version("4.11.2", sha256="e3a82431b95412408a9c994466fad7252135c8ed3f719c986cd75c8c5f234c7e")
@@ -41,6 +43,7 @@ class Z3(CMakePackage):
 
     variant("gmp", default=False, description="GNU multiple precision library support")
     depends_on("cmake@3.4:", type="build")
+    depends_on("cmake@3.26:", type="build", when="@5.4.1:")
     depends_on("gmp", when="+gmp", type=("build", "link"))
 
     conflicts("%gcc@:9", when="@4.15:")

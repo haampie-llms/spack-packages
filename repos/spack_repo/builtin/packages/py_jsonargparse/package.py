@@ -18,6 +18,7 @@ class PyJsonargparse(PythonPackage):
 
     license("MIT")
 
+    version("4.54.0", sha256="2cf1728420ae82384d6f231c086f4dc85aa3eb25e2ef03034d97cf6b5fd3f82d")
     version("4.39.0", sha256="d72f9e84c251aeac6cd3cd5d91212f4a7c47be9a58e642dd3bce4b990543b360")
     version("4.35.0", sha256="815ecd190e4004d2ce69b184fe16915f8f81fd32ae3e479fa37fbb9b89130446")
     version("4.28.0", sha256="ac835a290ef18cc2a5309e6bfa8ada9c5d63f46ff18701583fc8f3e95314679c")
@@ -29,12 +30,20 @@ class PyJsonargparse(PythonPackage):
     variant("signatures", default=False, description="Enable signature features")
 
     depends_on("py-setuptools", type="build")
+    depends_on("py-setuptools@77:", when="@4.48:", type="build")
+    depends_on("python@3.9:", when="@4.41:", type=("build", "run"))
+    depends_on("python@3.10:", when="@4.50:", type=("build", "run"))
     depends_on("py-pyyaml@3.13:", type=("build", "run"))
 
-    with when("+jsonnet"):
-        depends_on("jsonnet@0.13:+python", type=("build", "run"))
+    with when("+jsonnet"), default_args(type=("build", "run")):
+        depends_on("jsonnet@0.13:+python")
+        depends_on("jsonnet@0.21:+python", when="@4.40:")
 
-    with when("+signatures"):
-        depends_on("py-typing-extensions@3.10:", when="@4.25: ^python@:3.9", type=("build", "run"))
-        depends_on("py-docstring-parser@0.15:", type=("build", "run"))
-        depends_on("py-typeshed-client@2.1:", type=("build", "run"))
+    with when("+signatures"), default_args(type=("build", "run")):
+        depends_on("py-typing-extensions@3.10:", when="@4.25:4.49 ^python@:3.9")
+        depends_on("py-typing-extensions@4.12:", when="@4.50: ^python@:3.10")
+        depends_on("py-docstring-parser@0.15:")
+        depends_on("py-docstring-parser@0.17:", when="@4.40.1:")
+        depends_on("py-typeshed-client@2.1:")
+        depends_on("py-typeshed-client@2.3:", when="@4.40:")
+        depends_on("py-typeshed-client@2.8.2:", when="@4.40.1: ^python@3.9:")

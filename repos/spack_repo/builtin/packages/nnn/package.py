@@ -18,6 +18,7 @@ class Nnn(MakefilePackage):
 
     license("BSD-2-Clause", checked_by="fthaler")
 
+    version("5.3", sha256="79ee69f3ced7c0778d207df76b4d4d680636975ccda002eeb19d0917fcba3d36")
     version("5.0", sha256="31e8fd85f3dd7ab2bf0525c3c0926269a1e6d35a5343a6714315642370d8605a")
 
     depends_on("binutils", type="build")
@@ -29,7 +30,8 @@ class Nnn(MakefilePackage):
     depends_on("file")
     depends_on("git", when="+gitstatus")
     depends_on("ncurses")
-    depends_on("pcre", when="+pcre")
+    depends_on("pcre", when="@:5.1 +pcre")
+    depends_on("pcre2", when="@5.2: +pcre")
     depends_on("readline", when="+readline")
     depends_on("sed")
     depends_on("tar")
@@ -63,19 +65,18 @@ class Nnn(MakefilePackage):
         spec = self.spec
         env.set("PREFIX", self.prefix)
         if "+pcre" in spec:
-            env.append_flags("CPPFLAGS", spec["pcre"].headers.include_flags)
-            env.append_flags("LDFLAGS", spec["pcre"].libs.ld_flags)
+            pcre = spec["pcre2"] if spec.satisfies("@5.2:") else spec["pcre"]
+            env.append_flags("CPPFLAGS", pcre.headers.include_flags)
+            env.append_flags("LDFLAGS", pcre.libs.ld_flags)
 
     @property
     def build_targets(self):
         spec = self.spec
-        targets = []
+        targets = ["O_NORL=0" if "+readline" in spec else "O_NORL=1"]
         if "~mouse" in spec:
             targets.append("O_NOMOUSE=1")
         if "+pcre" in spec:
-            targets.append("O_PCRE=1")
-        if "~readline" in spec:
-            targets.append("O_NORL=1")
+            targets.append("O_PCRE2=1" if spec.satisfies("@5.2:") else "O_PCRE=1")
 
         if "icons=emoji" in spec:
             targets.append("O_EMOJI=1")

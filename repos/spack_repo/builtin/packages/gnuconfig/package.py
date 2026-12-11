@@ -23,6 +23,11 @@ class Gnuconfig(Package):
 
     version("master", branch="master")
     version(
+        "2026-05-17",
+        sha256="f4faf07f9a907a0e573d9de0da4e261e76c5501aff862fad566ba7d27f5b17ba",
+        url="https://distfiles.gentoo.org/pub/proj/base-system/gnuconfig/gnuconfig-20260517.tar.xz",
+    )
+    version(
         "2025-07-10", sha256="7f7425886afe47aa574793f580a67a2d1a49db7c43822bcb72001e8b9797b19d"
     )
     version(

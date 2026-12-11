@@ -20,6 +20,7 @@ class PyVector(PythonPackage):
 
     license("BSD-3-Clause", checked_by="wdconinc")
 
+    version("1.9.1", sha256="7244d717f2dcbc03b27ac13db1d23018f1b9c8228ce1d0b485b432b249c6d5ca")
     version("1.8.0", sha256="58f95e9e24463851ca34176a20df2fd2e80b41d78615e5b1f7ae4bf313424ca6")
     version("1.7.0", sha256="8b05ea2953322c74c49d2af180f7eac73ad0aa3d4c391cab896175ec4fa3d642")
     version("1.6.3", sha256="a85149a62fcaa8a4d95214ca217f3910ea6800d79d65ef1cfb1005720b4f713a")
@@ -45,6 +46,7 @@ class PyVector(PythonPackage):
     depends_on("python@3.8:", type=("build", "run"), when="@1.1:")
     depends_on("python@3.9:", type=("build", "run"), when="@1.7:")
     depends_on("python@3.10:", type=("build", "run"), when="@1.8:")
+    depends_on("python@3.11:", when="@1.9.1:", type=("build", "run"))
     with when("@0.9:"):
         depends_on("py-hatchling", type="build")
         depends_on("py-hatch-vcs", type="build")

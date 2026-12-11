@@ -17,6 +17,7 @@ class PyDaskHistogram(PythonPackage):
 
     license("BSD-3-Clause", checked_by="wdconinc")
 
+    version("2026.2.0", sha256="76ea6ab994feaeaf13e2966be32f3cc493aa9d8e69f6fe14b6063c145bd3a58e")
     version("2025.2.0", sha256="ad59f787add2e280ccff409f36b8495d0a782689e6c9797b1d19fd95e3fde067")
     version("2024.12.1", sha256="cbb8c660c64eaed5c92d1987e9bad5287487548315befb00140caf90201b1641")
     version("2024.9.1", sha256="a3e778b606db4affcc4fc8b6d34f5d99e165ea1691da57f40659032cd79f03e8")
@@ -24,6 +25,7 @@ class PyDaskHistogram(PythonPackage):
 
     depends_on("python@3.8:", type=("build", "run"))
     depends_on("python@3.9:", type=("build", "run"), when="@2025.2.0:")
+    depends_on("python@3.10:", type=("build", "run"), when="@2026.2.0:")
 
     depends_on("py-hatchling@1.8:", type="build")
     depends_on("py-hatch-vcs", type="build")

@@ -18,6 +18,11 @@ class PyRpdsPy(PythonPackage):
 
     license("MIT", checked_by="wdconinc")
 
+    version(
+        "2026.11.1",
+        sha256="7bc144d53398a21ec8863bc0a70e7179cdb60f59859e27198a75aa1a9808c942",
+        url="https://github.com/crate-py/rpds/archive/refs/tags/v2026.11.1.tar.gz",
+    )
     version("2026.6.3", sha256="1cebd1337c242e4ec2293e541f712b2da849b29f48f0c293684b71c0632625d4")
     version("0.27.1", sha256="26a1c73171d10b7acccbded82bf6a586ab8203601e565badc74bbbf8bc5a10f8")
     version("0.20.0", sha256="d72a210824facfdaf8768cf2d7ca25a042c30320b3020de2fa04640920d4e121")

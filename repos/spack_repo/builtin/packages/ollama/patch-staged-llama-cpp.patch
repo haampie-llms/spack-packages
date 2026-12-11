@@ -1,0 +1,13 @@
+--- a/cmake/local.cmake
++++ b/cmake/local.cmake
+@@ -167,6 +167,10 @@
+         get_filename_component(OLLAMA_LLAMA_CPP_SOURCE_DIR
+             "${FETCHCONTENT_SOURCE_DIR_LLAMA_CPP}" ABSOLUTE BASE_DIR "${CMAKE_SOURCE_DIR}")
+         message(STATUS "Using llama.cpp source override: ${OLLAMA_LLAMA_CPP_SOURCE_DIR}")
++        execute_process(
++            COMMAND ${OLLAMA_LLAMA_CPP_COMPAT_PATCH_COMMAND}
++            WORKING_DIRECTORY "${OLLAMA_LLAMA_CPP_SOURCE_DIR}"
++            COMMAND_ERROR_IS_FATAL ANY)
+         add_custom_target(ollama-llama-cpp-source)
+     elseif(DEFINED ENV{OLLAMA_LLAMA_CPP_SOURCE})
+         get_filename_component(OLLAMA_LLAMA_CPP_SOURCE_DIR

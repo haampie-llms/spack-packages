@@ -20,8 +20,13 @@ class PyJupyterBuilder(PythonPackage):
 
     license("BSD-3-Clause", checked_by="jeremyfix")
 
+    version("1.3.1", sha256="88379a0cf27caa674e360ac2478ff19c6238535f0fe8c66187da419e5de41c82")
     version("1.2.2", sha256="b6cea88f58e44b2c5eba96f28d2e0d16fd453d3ca6dc9c4492ff8a1f2e97f601")
 
     depends_on("python@3.10:", type=("build", "run"))
+    depends_on("python@3.11:", when="@1.3.1:", type=("build", "run"))
     depends_on("py-hatchling@1.21.1:", type=("build", "run"))
     depends_on("py-hatch-nodejs-version@0.3.2:", type=("build", "run"))
+    depends_on("py-jupyter-core", type=("build", "run"))
+    depends_on("py-traitlets", type=("build", "run"))
+    depends_on("py-tomli", when="@:1.3.0 ^python@:3.10", type=("build", "run"))

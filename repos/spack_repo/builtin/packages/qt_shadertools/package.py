@@ -18,6 +18,12 @@ class QtShadertools(QtPackage):
 
     license("BSD-3-Clause")
 
+    version(
+        "6.12.1",
+        sha256="f8c5b9c91eca0927198918c537d1b4d515f96dc9a3b178a88a1ff1d2f85c7877",
+        url="https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/"
+        "qtshadertools-everywhere-src-6.12.1.tar.xz",
+    )
     version("6.11.2", sha256="b30b7dc9d3a39524ff042d90e22e048a8bb70952741dbe640f9d9ba10280aaa8")
     version("6.11.1", sha256="d4987b5fdf01d33e589cd4e4a8125734fa35fc8c8aa34c3d998571af07a4cfb8")
     version("6.10.2", sha256="dbc29c54631a97778be49d7930367bc9d9ed84014fb735917c9e7658c21eb3d1")

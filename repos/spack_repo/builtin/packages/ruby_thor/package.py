@@ -16,6 +16,8 @@ class RubyThor(RubyPackage):
 
     license("MIT")
 
+    version("1.5.0", sha256="d89489fdbcf1806c65acea16287557585a4ee4acfd9244883e35e78d4109be43")
     version("1.0.1", sha256="e6b902764e237ce296cf9e339c93f8ca83bec5b59be0bf8bacd7ffddc6684d07")
 
     depends_on("ruby@2.0.0:", type=("build", "run"))
+    depends_on("ruby@2.6.0:", type=("build", "run"), when="@1.3.0:")

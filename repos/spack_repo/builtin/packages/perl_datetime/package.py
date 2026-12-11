@@ -17,16 +17,19 @@ class PerlDatetime(PerlPackage):
 
     license("Artistic-2.0")
 
+    version("1.68", sha256="dddaf4a0def18dce6b301079881a17b4a8c91184ae3fa3dc58723a3005eab9d3")
     version("1.65", sha256="0bfda7ff0253fb3d88cf4bdb5a14afb8cea24d147975d5bdf3c88b40e7ab140e")
 
     depends_on("perl@5.8.4:", type=("build", "link", "run", "test"))
     depends_on("perl-cpan-meta-check@0.011:", type=("build", "test"))
     depends_on("perl-datetime-locale@1.06:", type=("build", "run", "test"))
+    depends_on("perl-datetime-locale@1.47:", when="@1.68:", type=("build", "run", "test"))
     depends_on("perl-datetime-timezone@2.44:", type=("build", "run", "test"))
     depends_on("perl-dist-checkconflicts@0.02:", type=("build", "run", "test"))
     depends_on("perl-namespace-autoclean@0.19:", type=("build", "run", "test"))
     depends_on("perl-params-validationcompiler@0.26:", type=("build", "run", "test"))
     depends_on("perl-specio@0.18:", type=("build", "run", "test"))
+    depends_on("perl-specio@0.50:", when="@1.66:", type=("build", "run", "test"))
     depends_on("perl-test-fatal", type=("build", "test"))
     depends_on("perl-test-warnings@0.005:", type=("build", "test"))
     depends_on("perl-test-without-module", type=("build", "test"))

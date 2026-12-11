@@ -17,4 +17,11 @@ class PerlDataUuid(PerlPackage):
 
     license("BSD")
 
+    version(
+        "1.227",
+        sha256="95bda7276265f57bc48ffdeddec5ef28cd6f765e3a183757fa5f09f0ce6b98ac",
+        url="https://cpan.metacpan.org/authors/id/G/GT/GTERMARS/Data-UUID-1.227.tar.gz",
+    )
     version("1.226", sha256="093d57ffa0d411a94bafafae495697db26f5c9d0277198fe3f7cf2be22996453")
+
+    depends_on("c", type="build")

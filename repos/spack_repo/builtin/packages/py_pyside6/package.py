@@ -44,15 +44,15 @@ class PyPyside6(PythonPackage):
     depends_on("py-mypy@1.15.0:", type="build")
 
     # required dependencies, enable more features (e.g., QtOpenGL with qt-base +opengl)
-    depends_on("qt-base@6.11: +network +accessibility")
+    depends_on("qt-base@6.11 +network +accessibility")
 
     # optional dependencies
-    depends_on("qt-tools@6.11:", when="+tools")
-    depends_on("qt-3d@6.11:", when="+qt3d")
+    depends_on("qt-tools@6.11", when="+tools")
+    depends_on("qt-3d@6.11", when="+qt3d")
     depends_on("gl", when="+qt3d")
     depends_on("glu", when="+qt3d")
-    depends_on("qt-declarative@6.11:", when="+declarative")
-    depends_on("qt-svg@6.11:", when="+svg")
+    depends_on("qt-declarative@6.11", when="+declarative")
+    depends_on("qt-svg@6.11", when="+svg")
 
     # suggested llvm version for building
     # on https://doc.qt.io/qtforpython-6/building_from_source/linux.html

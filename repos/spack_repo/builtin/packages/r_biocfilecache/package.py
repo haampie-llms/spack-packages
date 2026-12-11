@@ -18,6 +18,7 @@ class RBiocfilecache(RPackage):
     bioc = "BiocFileCache"
 
     with default_args(get_full_repo=True):
+        version("3.4.0", commit="a9b205a08bd8a0481841c60bcd4c9bd3344664b3")  # bioc 3.24
         version("2.8.0", commit="d088b3224bcee4661d954c77fe38ba8c45ecc51a")
         version("2.6.0", commit="f5b8368c1402b15e8db8eab59217f1176e902e6f")
         version("2.4.0", commit="2c00eee40d95fddad223f115f959b09e1a14f75d")
@@ -36,5 +37,10 @@ class RBiocfilecache(RPackage):
     depends_on("r-dbi", type=("build", "run"))
     depends_on("r-filelock", type=("build", "run"), when="@2.2.1:")
     depends_on("r-curl", type=("build", "run"), when="@1.6.0:")
-    depends_on("r-httr", type=("build", "run"))
+    depends_on("r-httr", type=("build", "run"), when="@:2.17.0")
+    depends_on("r-httr2", type=("build", "run"), when="@2.17.1:")
     depends_on("r-rappdirs", type=("build", "run"), when="@:2.6.0")
+
+    @when("@=3.4.0")
+    def patch(self):
+        filter_file("collect(Inf)", "collect(n = Inf)", "R/sql.R", string=True)

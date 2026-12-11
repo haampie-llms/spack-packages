@@ -17,6 +17,7 @@ class Dust(Package):
 
     license("Apache-2.0")
 
+    version("1.2.8", sha256="2df7ea0258025b2061e1a1819ee7fc48b69fbf8c084c5f0e51a457f37695453e")
     version("1.2.4", sha256="2f6768534bd01727234e67f1dd3754c9547aa18c715f6ee52094e881ebac50e3")
     version("1.2.3", sha256="424b26adfbafeac31da269ecb3f189eca09803e60fad90b3ff692cf52e0aeeee")
     version("1.2.2", sha256="e72f539ebe2f30bd85f83f8efd87c70c11e27126eeccd93560d94d2f01e153fe")
@@ -31,13 +32,15 @@ class Dust(Package):
     version("0.7.5", sha256="f892aaf7a0a7852e12d01b2ced6c2484fb6dc5fe7562abdf0c44a2d08aa52618")
 
     depends_on("c", type="build")
+    depends_on("rust@1.85:", when="@1.2:")
     depends_on("rust")
 
     sanity_check_is_file = [join_path("bin", "dust")]
 
     def install(self, spec, prefix):
         cargo = which("cargo", required=True)
-        cargo("install", "--root", prefix, "--path", ".")
+        args = ["--locked", "-j", str(make_jobs)] if spec.satisfies("@1.2.8:") else []
+        cargo("install", "--root", prefix, "--path", ".", *args)
 
     @run_after("install")
     def check_install(self):

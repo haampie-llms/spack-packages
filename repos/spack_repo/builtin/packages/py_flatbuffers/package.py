@@ -21,6 +21,11 @@ class PyFlatbuffers(PythonPackage):
 
     license("Apache-2.0")
 
+    version(
+        "25.12.19",
+        sha256="f81c3162b1046fe8b84b9a0dbdd383e24fdbcf88583b9cb6028f90d04d90696a",
+        url="https://github.com/google/flatbuffers/archive/refs/tags/v25.12.19.tar.gz",
+    )
     version("25.9.23", sha256="676f9fa62750bb50cf531b42a0a2a118ad8f7f797a511eda12881c016f093b12")
     version("24.3.25", sha256="de2ec5b203f21441716617f38443e0a8ebf3d25bf0d9c0bb0ce68fa00ad546a4")
     version("23.5.26", sha256="9ea1144cac05ce5d86e2859f431c6cd5e66cd9c78c558317c7955fb8d4c78d89")
@@ -31,3 +36,16 @@ class PyFlatbuffers(PythonPackage):
     # https://setuptools.pypa.io/en/latest/history.html#v77-0-0
     depends_on("py-setuptools@:76", type="build", when="@:24.3.25")
     depends_on("py-setuptools", type="build")
+
+    @property
+    def build_directory(self):
+        if self.spec.satisfies("@=25.12.19"):
+            return join_path(self.stage.source_path, "python")
+        return self.stage.source_path
+
+    def patch(self):
+        if self.spec.satisfies("@=25.12.19"):
+            install(join_path(self.stage.source_path, "LICENSE"), self.build_directory)
+            filter_file(
+                "../LICENSE", "LICENSE", join_path(self.build_directory, "setup.cfg"), string=True
+            )

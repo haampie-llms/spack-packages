@@ -23,6 +23,7 @@ class Socat(AutotoolsPackage):
 
     license("GPL-2.0-only WITH OpenSSL-Exception")
 
+    version("1.8.1.3", sha256="25bc6476292b2e614220989c77b0b6fca87bb2525d9747b31a6639b1fb602418")
     version("1.7.4.4", sha256="fbd42bd2f0e54a3af6d01bdf15385384ab82dbc0e4f1a5e153b3e0be1b6380ac")
 
     depends_on("c", type="build")  # generated
@@ -30,6 +31,8 @@ class Socat(AutotoolsPackage):
     depends_on("openssl")
     depends_on("readline")
     depends_on("ncurses")
+
+    patch("openssl-4.patch", when="@=1.8.1.3 ^openssl@4:")
 
     def configure_args(self):
         args = ["--disable-libwrap"]

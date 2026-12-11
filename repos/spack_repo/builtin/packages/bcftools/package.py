@@ -21,6 +21,7 @@ class Bcftools(AutotoolsPackage):
 
     license("GPL-3.0-or-later")
 
+    version("1.25", sha256="f96e583d2315998645bb56756f1c8f230c489512db2655b0f623198ebc8a2d99")
     version("1.23.1", sha256="01899a46f9420cdc1385d52fcfc84cce2806f9c996b787081a90d7dfc85eafa3")
     version("1.22", sha256="f2ab9e2f605b1203a7e9cbfb0a3eb7689322297f8c34b45dc5237fe57d98489f")
     version("1.21", sha256="528a4cc1d3555368db75a700b22a3c95da893fd1827f6d304716dfd45ea4e282")
@@ -65,6 +66,7 @@ class Bcftools(AutotoolsPackage):
     depends_on("perl", when="@1.8:+perl-filters", type=("build", "run"))
 
     depends_on("htslib")
+    depends_on("htslib@1.25", when="@1.25")
     depends_on("htslib@1.23.1", when="@1.23.1")
     depends_on("htslib@1.22", when="@1.22")
     depends_on("htslib@1.21", when="@1.21")

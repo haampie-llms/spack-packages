@@ -19,6 +19,7 @@ class Samtools(Package):
 
     license("MIT")
 
+    version("1.25", sha256="8bbd2b3cb447953149a74ab0b00e3ec4e88a789a27b8373a31fa6b5b2dee02b1")
     version("1.24", sha256="89b2a440123eeaa400392ce1736e7d60ce9041843027d76819753c5a8246bfdd")
     version("1.23.1", sha256="32266198a4bc6a6df395d8526688c9697d9c8e472f888c749fdde2e08ea88dd2")
     version("1.21", sha256="05724b083a6b6f0305fcae5243a056cc36cf826309c3cb9347a6b89ee3fc5ada")
@@ -58,6 +59,7 @@ class Samtools(Package):
     depends_on("python", type="run")
 
     # htslib became standalone @1.3.1, must use corresponding version
+    depends_on("htslib@1.25", when="@1.25")
     depends_on("htslib@1.24", when="@1.24")
     depends_on("htslib@1.23.1", when="@1.23.1")
     depends_on("htslib@1.21", when="@1.21")

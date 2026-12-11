@@ -1,0 +1,6 @@
+--- a/configure
++++ b/configure
+@@ -6515,2 +6515,2 @@
+-main()
++int main()
+ {

@@ -27,6 +27,7 @@ class Cgns(CMakePackage):
 
     version("develop", branch="develop")
     version("master", branch="master")
+    version("4.5.2", sha256="95075e1fd0b51d97b1b96b73ebe03b1a551fbcc9cd2b2b6f487ccccedcff5964")
     version("4.5.0", sha256="c72355219318755ba0a8646a8e56ee1c138cf909c1d738d258d2774fa4b529e9")
     version("4.4.0", sha256="3b0615d1e6b566aa8772616ba5fd9ca4eca1a600720e36eadd914be348925fe2")
     version("4.3.0", sha256="7709eb7d99731dea0dd1eff183f109eaef8d9556624e3fbc34dc5177afc0a032")
@@ -84,9 +85,9 @@ class Cgns(CMakePackage):
     # (adjusted an include from tk-private/generic/tkInt.h to tkInt.h)
     patch("gcc14.patch", when="@:4.4.0 %gcc@14:")
     # "wrong" include for spack (tk-private) from the patch above made it into the official version
-    patch("cgns-4.5-tk-private.patch", when="@4.5.0")
+    patch("cgns-4.5-tk-private.patch", when="@4.5.0:4.5.2")
     # patch spurious space in function name (breaks nvfortran compilation)
-    patch("cgns-4.5-nvfortran.patch", when="@4.5.0 +fortran %nvhpc")
+    patch("cgns-4.5-nvfortran.patch", when="@4.5.0:4.5.2 +fortran %nvhpc")
 
     def cmake_args(self):
         spec = self.spec

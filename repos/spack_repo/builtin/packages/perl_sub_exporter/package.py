@@ -15,9 +15,17 @@ class PerlSubExporter(PerlPackage):
 
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
+    version(
+        "0.992",
+        sha256="31d1b7016390528f3ed2cda379f4026a4e7fbad2aa40c8c9a1808961bf642c67",
+        url="https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Sub-Exporter-0.992.tar.gz",
+    )
     version("0.991", sha256="2a95695d35c5d0d5373a7e145c96b9b016113b74e94116835ac05450cae4d445")
     version("0.989", sha256="334896e0af5e0643fc3799cbbcf01f933d4ca6324cd644c0b6660e71cdbd01c9")
     version("0.987", sha256="543cb2e803ab913d44272c7da6a70bb62c19e467f3b12aaac4c9523259b083d6")
 
-    depends_on("perl-params-util", type=("build", "run"))
+    depends_on("perl-params-util", when="@:0.991", type=("build", "run"))
+    depends_on("perl-params-someutil@0.14:", when="@0.992:", type=("build", "run"))
     depends_on("perl-data-optlist", type=("build", "run"))
+    depends_on("perl-sub-install@0.92:", type=("build", "run"))
+    depends_on("perl@5.12:", type=("build", "run"), when="@0.991:")

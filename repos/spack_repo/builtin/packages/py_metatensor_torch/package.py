@@ -9,6 +9,7 @@ from spack_repo.builtin.build_systems.python import PythonPackage
 from spack.package import *
 
 VERSIONS = {
+    "0.10.9": "e7458b9c63c5e40145b3778a6f003564a45d83a5cb0021a6a9963c6e0a82bb04",
     "0.10.6": "5462126fe8793999f349d52677e30a40795ffdc38db09aafedaddba23bc245c4",
     "0.10.5": "c37d1fa6aa1a2c3ecf147d02f2092c2197dfbd6825263c9b1cbca966240d6f1c",
     "0.10.4": "29e1521086c1a51204f2093ff6b2dc868a08f905008155a15c882306aecb0ae5",
@@ -46,6 +47,7 @@ class PyMetatensorTorch(PythonPackage):
 
     # setup.py
     depends_on("py-torch@2.1:", type=("build", "run"))
+    depends_on("py-torch@2.3:", type=("build", "run"), when="@0.10.6:")
     depends_on("py-metatensor-core@0.1.13:0.1", type=("build", "run"), when="@0.7.6")
     depends_on("py-metatensor-core@0.1.15:0.1", type=("build", "run"), when="@0.8.0:0.8")
     depends_on("py-metatensor-core@0.2:", type=("build", "run"), when="@0.9.0:0.9")
@@ -53,10 +55,12 @@ class PyMetatensorTorch(PythonPackage):
     depends_on("py-metatensor-core@0.2.3", type=("build", "run"), when="@0.10.1")
     depends_on("py-metatensor-core@0.2.4:", type=("build", "run"), when="@0.10.2:0.10.5")
     depends_on("py-metatensor-core@0.2.5:", type=("build", "run"), when="@0.10.6:")
+    depends_on("py-metatensor-core@0.2.7:0.2", type=("build", "run"), when="@0.10.9:")
 
     # pyproject.toml
     depends_on("python@3.9:", type=("build", "run"))
     depends_on("python@3.10:", type=("build", "run"), when="@0.8.1:")
+    depends_on("python@3.11:", type=("build", "run"), when="@0.10.9:")
     depends_on("py-setuptools@77:", type="build")
     depends_on("py-packaging@23:", type="build")
     # metatensor/python/CMakeLists.txt

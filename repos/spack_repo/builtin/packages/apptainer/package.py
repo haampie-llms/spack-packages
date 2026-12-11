@@ -38,6 +38,8 @@ class Apptainer(SingularityBase):
     )
 
     version("main", branch="main", get_full_repo=True)  # apptainer version uses git describe
+    version("1.6.0", sha256="1d3d1206179fbb2b84b9c0a473a51ffd6fd7826fcfaa76a11a97ef2a209fee98")
+    version("1.5.5", sha256="d61347c9e554954ae662f40077a163d2af6422e65bbd254797606a8a36cf31c6")
     version("1.5.4", sha256="ec1f51e696ba384f90bc7ab2c7a438fee70da98763d001b8f3175d14a91cfcf6")
     # local privilege escalation for suid enabled builds in the 1.5.x series
     # https://github.com/apptainer/apptainer/security/advisories/GHSA-4wg8-vhjg-jq8p
@@ -83,6 +85,7 @@ class Apptainer(SingularityBase):
     depends_on("go@1.22.7:", when="@1.4:")
     depends_on("go@1.23.6:", when="@1.4.1:")
     depends_on("go@1.25.7:", when="@1.5:")
+    depends_on("go@1.26.10:", when="@1.5.5:")
     depends_on("gocryptfs@2.4:", type="run", when="@1.3:")
     depends_on("squashfuse", type="run")
     depends_on("squashfuse@0.5.1:", type="run", when="@1.3:")

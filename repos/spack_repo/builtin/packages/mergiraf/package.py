@@ -20,6 +20,7 @@ class Mergiraf(CargoPackage):
 
     license("GPL-3.0-only")
 
+    version("0.20.0", sha256="85a1dc9e60e8ebc22ffe161cc08cb998f18f5e27b7e23319f35328a69a95fd10")
     version("0.16.3", sha256="c2f3f6b50496cbadb7d9caeb6cfc4e0dab8f99aaed5d9a560b30208cb68108f0")
     version("0.15.0", sha256="75f553935df38dd84679727fe3b3232d54ed4a9fe6ca214e3fd54ac714d0fae3")
     version("0.14.0", sha256="61738fea60d15ffb223d4af2e52fd02b0abddbbd0d9f58f7a33acd49fe4d4f9b")
@@ -31,3 +32,7 @@ class Mergiraf(CargoPackage):
     depends_on("rust@1.89:", type="build", when="@0.12:")
 
     depends_on("c", type="build")
+
+    @property
+    def build_args(self):
+        return ["--locked"] if self.spec.satisfies("@0.20.0:") else []

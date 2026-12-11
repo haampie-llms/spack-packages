@@ -18,6 +18,7 @@ class PyHist(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("2.12.1", sha256="726e61e6c9594bed284bb3ab7caac1623872a9c6dc91eb15ed28ad66ba84bb03")
     version("2.10.1", sha256="dec8e6ac79a6d64ec8873cf36b3ef0394c79aff3b0e8abed71fdc77fdc421b2e")
     version("2.9.2", sha256="67bf80e15bb1ab99f89ccf6588efa357d16826d691043b726165c78334a9067b")
     version("2.8.1", sha256="7da7c900e2ef6d425793da1a9adac424ebc013a8eabf29b24301f70898218d9d")
@@ -47,8 +48,12 @@ class PyHist(PythonPackage):
     depends_on("py-boost-histogram@1.3.1:1.4", when="@2.7.2:2.7", type=("build", "run"))
     depends_on("py-boost-histogram@1.3.1:1.5", when="@2.8", type=("build", "run"))
     depends_on("py-boost-histogram@1.5:1.6", when="@2.9", type=("build", "run"))
-    depends_on("py-boost-histogram@1.6:1.7", when="@2.10:", type=("build", "run"))
+    depends_on("py-boost-histogram@1.6:1.7", when="@2.10", type=("build", "run"))
+    depends_on("py-boost-histogram@1.7:1.8", when="@2.11:", type=("build", "run"))
     depends_on("py-histoprint@2.2.0:", type=("build", "run"))
+    depends_on("py-histoprint@2.3.0:", when="@2.12:", type=("build", "run"))
+    depends_on("py-packaging@23:", when="@2.10:", type=("build", "run"))
+    depends_on("py-numpy@1.21.3:", when="@2.10:", type=("build", "run"))
     depends_on("py-numpy@1.19.3:", type=("build", "run"), when="@2.9:")
     depends_on("py-numpy@1.14.5:", type=("build", "run"), when="@:2.7.1,2.7.3:")
     depends_on("py-numpy@1.14.5:", type=("build", "run"), when="@2.7.2 ^python@:3.11")
@@ -57,6 +62,7 @@ class PyHist(PythonPackage):
     depends_on("py-typing-extensions@4:", when="@2.7: ^python@:3.10", type=("build", "run"))
 
     with when("+plot"):
+        depends_on("py-matplotlib@3.10.7:", type=("build", "run"), when="@2.10:")
         depends_on("py-matplotlib@3.0:", type=("build", "run"))
         depends_on("py-matplotlib@3.3.3:", type=("build", "run"), when="@2.9.0:")
         depends_on("py-matplotlib@3.8:", type=("build", "run"), when="@2.9.1:")

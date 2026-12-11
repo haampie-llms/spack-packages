@@ -17,6 +17,7 @@ class PerlMoosexGetopt(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("0.78", sha256="7ae89620f38827dbad2313a4e5f734049958f5d6212bd62abdbcb8ae936dcbc7")
     version("0.76", sha256="ff8731bd2b1df83347dfb6afe9ca15c04d2ecd8b288e5793d095eaf956b6b028")
 
     depends_on("perl@5.6.0:", type=("build", "link", "run", "test"))
@@ -29,6 +30,7 @@ class PerlMoosexGetopt(PerlPackage):
     depends_on("perl-path-tiny@0.009:", type=("build", "test"))
     depends_on("perl-test-deep", type=("build", "test"))
     depends_on("perl-test-fatal@0.003:", type=("build", "test"))
+    depends_on("perl-test2-suite", when="@0.77:", type="test")
     depends_on("perl-test-needs", type=("build", "test"))
     depends_on("perl-test-trap", type=("build", "test"))
     depends_on("perl-test-warnings@0.009:", type=("build", "test"))

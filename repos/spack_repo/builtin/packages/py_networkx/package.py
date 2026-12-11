@@ -17,6 +17,7 @@ class PyNetworkx(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("3.7", sha256="fd77a511bd90f39f3d016351345b52cf5319b813bdca01de3f755d3cca62e96a")
     version("3.6.1", sha256="26b7c357accc0c8cde558ad486283728b65b6a95d85ee1cd66bafab4c8168509")
     version("3.5", sha256="d4c6f9cf81f52d69230866796b82afbccdec3db7ae4fbd1b65ea750feed50037")
     version("3.4.2", sha256="307c3669428c5362aab27c8a1260aa8f47c4e91d3891f48be0141738d8d053e1")
@@ -57,6 +58,7 @@ class PyNetworkx(PythonPackage):
         depends_on("py-setuptools")
 
     with default_args(type=("build", "run")):
+        depends_on("python@3.12:", when="@3.7:")
         depends_on("python@3.11:", when="@3.5:")
         depends_on("python@3.10:", when="@3.3:")
         depends_on("python@3.9:", when="@3.2:")
@@ -64,6 +66,7 @@ class PyNetworkx(PythonPackage):
         depends_on("python@3.7:", when="@2.6:")
 
         with when("+default"):
+            depends_on("py-numpy@2.2:", when="@3.7:")
             depends_on("py-numpy@1.25:", when="@3.5:")
             depends_on("py-numpy@1.24:", when="@3.4:")
             depends_on("py-numpy@1.23:", when="@3.3:")
@@ -72,11 +75,14 @@ class PyNetworkx(PythonPackage):
             depends_on("py-numpy@1.19:", when="@2.8.6:")
             # https://github.com/networkx/networkx/pull/7390
             depends_on("py-numpy@:1", when="@:3.2")
+            depends_on("py-scipy@1.15:", when="@3.7:")
             depends_on("py-scipy@1.11.2:", when="@3.2:")
             depends_on("py-scipy@1.8:", when="@2.8.6:")
+            depends_on("py-matplotlib@3.10:", when="@3.7:")
             depends_on("py-matplotlib@3.8:", when="@3.4:")
             depends_on("py-matplotlib@3.5:", when="@3.2:")
             depends_on("py-matplotlib@3.4:", when="@2.8.6:")
+            depends_on("py-pandas@2.3:", when="@3.7:")
             depends_on("py-pandas@2.0:", when="@3.4:")
             depends_on("py-pandas@1.4:", when="@3.2:")
             depends_on("py-pandas@1.3:", when="@2.8.6:")
@@ -90,13 +96,14 @@ class PyNetworkx(PythonPackage):
         with when("+extra"):
             depends_on("py-lxml@4.6:", when="@2.7:")
             depends_on("py-lxml@4.5:", when="@2.6:")
+            depends_on("py-pygraphviz@2:", when="@3.7:")
             depends_on("py-pygraphviz@1.14:", when="@3.4:")
             depends_on("py-pygraphviz@1.12:", when="@3.3:")
             depends_on("py-pygraphviz@1.11:", when="@3.2:")
             depends_on("py-pygraphviz@1.10:", when="@3:")
             depends_on("py-pygraphviz@1.9:", when="@2.7:")
             depends_on("py-pygraphviz@1.7:", when="@2.6:")
-            depends_on("py-pygraphviz@1.5:1")
+            depends_on("py-pygraphviz@1.5:1", when="@:3.6")
             depends_on("py-pydot@3.0.1:", when="@3.4:")
             depends_on("py-pydot@2:", when="@3.3")
             depends_on("py-pydot@1.4.2:", when="@2.7:")

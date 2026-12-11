@@ -24,6 +24,7 @@ class Metall(CMakePackage):
     version("master", branch="master")
     version("develop", branch="develop")
 
+    version("0.36", sha256="531d18b261ee0dfa28e45afd7581faf1676bf9f14fb94e3cd33c76cdd41e7891")
     version("0.30", sha256="d241f45978fceeb83a4b2eda7513466341c45452fa26ec224c5235d00d279d37")
     version("0.29", sha256="03281b603b46703c324971798819242529431cbbdaa80d5dbb5f0f8a24a74a58")
     version("0.28", sha256="770dedb7f8220c333688b232a22104ca9d8d5823e7a8a21152b58ef970eb85d0")
@@ -52,7 +53,9 @@ class Metall(CMakePackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("cmake@3.12:", type="build")
+    depends_on("cmake@3.14:", when="@0.31:", type="build")
     depends_on("boost@1.75:", type=("build", "link"))
+    depends_on("boost@1.80:", when="@0.29:", type=("build", "link"))
 
     # googletest is required only for test
     # GCC is also required only for test (Metall is a header-only library)
@@ -68,10 +71,15 @@ class Metall(CMakePackage):
     def cmake_args(self):
         if self.run_tests:
             args = ["-DBUILD_TEST=ON", "-DSKIP_DOWNLOAD_GTEST=ON"]
+            if self.spec.satisfies("@0.36:"):
+                args.append(self.define("BOOST_INCLUDE_ROOT", self.spec["boost"].prefix.include))
             return args
-        else:
-            args = ["-DINSTALL_HEADER_ONLY=ON"]
-            return args
+        header_only = (
+            "JUST_INSTALL_METALL_HEADER"
+            if self.spec.satisfies("@0.36:")
+            else "INSTALL_HEADER_ONLY"
+        )
+        return [self.define(header_only, True)]
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
         # Configure the directories for test

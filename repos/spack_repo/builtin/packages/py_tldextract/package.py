@@ -22,12 +22,17 @@ class PyTldextract(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("5.4.0", sha256="6c9223212c15c25c0da2bf7313893c14f175cb36b64a0c42da67a468e0c61ee3")
     version("5.1.1", sha256="9b6dbf803cb5636397f0203d48541c0da8ba53babaf0e8a6feda2d88746813d4")
     version("3.4.1", sha256="fa9e50c4a03bede2a1d95dca620d661678484626858ccf388cf9671a0dd497a4")
 
-    depends_on("py-setuptools@61.2:", when="@5.1.1", type="build")
+    depends_on("python@3.9:", when="@5.2:", type=("build", "run"))
+    depends_on("python@3.10:", when="@5.3.1:", type=("build", "run"))
+    depends_on("py-setuptools@61.2:", when="@5.1.1:5.3.0", type="build")
+    depends_on("py-setuptools@80:", when="@5.3.1:", type="build")
     depends_on("py-setuptools", type="build")
-    depends_on("py-setuptools-scm@6.2:+toml", when="@5.1.1", type="build")
+    depends_on("py-setuptools-scm@6.2:+toml", when="@5.1.1:5.3.0", type="build")
+    depends_on("py-setuptools-scm@8:", when="@5.3.1:", type="build")
     depends_on("py-setuptools-scm", type="build")
     depends_on("py-idna", type=("build", "run"))
     depends_on("py-requests@2.1.0:", type=("build", "run"))

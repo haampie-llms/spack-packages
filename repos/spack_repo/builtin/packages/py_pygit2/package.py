@@ -15,6 +15,7 @@ class PyPygit2(PythonPackage):
     homepage = "https://www.pygit2.org/"
     pypi = "pygit2/pygit2-1.12.2.tar.gz"
 
+    version("1.21.0", sha256="1e987fbef899d1bf12aecc10b33acc917d60266ca114428dfc260df4451a555f")
     version("1.12.1", sha256="56e85d0e66de957d599d1efb2409d39afeefd8f01009bfda0796b42a4b678358")
     version("1.11.1", sha256="793f583fd33620f0ac38376db0f57768ef2922b89b459e75b1ac440377eb64ec")
     version("1.6.0", sha256="7aacea4e57011777f4774421228e5d0ddb9a6ddb87ac4b542346d17ab12a4d62")
@@ -23,18 +24,22 @@ class PyPygit2(PythonPackage):
     depends_on("c", type="build")  # generated
 
     depends_on("py-setuptools", type="build")
+    depends_on("py-setuptools@:84.1,84.2.2:", when="@1.21:", type="build")
     # https://www.pygit2.org/install.html#version-numbers
+    depends_on("libgit2@1.9", when="@1.17:1.21")
     depends_on("libgit2@1.6", when="@1.12")
     depends_on("libgit2@1.5", when="@1.10:1.11")
     depends_on("libgit2@1.4", when="@1.9")
     depends_on("libgit2@1.3", when="@1.7:1.8")
     depends_on("libgit2@1.1", when="@1.4:1.6")
+    depends_on("python@3.11:", when="@1.19:", type=("build", "run"))
     depends_on("python@3.8:3.11", when="@1.11:1.12.1")
     depends_on("python@:3.10", when="@1.7:1.10")
     depends_on("python@:3.9", when="@1.4:1.6")
     depends_on("py-cffi@1.4.0:", when="@:1.5", type=("build", "run"))
     depends_on("py-cffi@1.6.0:", when="@1.6:1.7", type=("build", "run"))
     depends_on("py-cffi@1.9.1:", when="@1.8:", type=("build", "run"))
+    depends_on("py-cffi@2:", when="@1.21:", type=("build", "run"))
     depends_on("py-cached-property", when="@1.1:1.5", type=("build", "run"))
     depends_on("py-cached-property", when="@1.6: ^python@:3.7", type=("build", "run"))
 

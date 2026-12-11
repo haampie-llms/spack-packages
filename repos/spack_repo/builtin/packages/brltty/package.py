@@ -17,6 +17,11 @@ class Brltty(AutotoolsPackage):
 
     license("LGPL-2.1-or-later")
 
+    version(
+        "6.9.1",
+        sha256="cf4619ce1471690e4ecc5544ee6289cef6c5bdf5855a1ac8dcc63f5beedf108d",
+        url="https://brltty.app/archive/brltty-6.9.1.tar.xz",
+    )
     version("6.0", sha256="acfea5274bdc9230b0ea1a87f8796e241615d4d2c1ba08d87601b9d116c7804c")
     version("5.6", sha256="74f35043943525396b340b9f65f0d73c3cc4054a8f63d1c685f27ccf59f46c5d")
     version("5.5", sha256="cd80a0d225f13779791dc3a72d7f137c06c48e5f2c9600e80a565d2378422207")
@@ -24,13 +29,29 @@ class Brltty(AutotoolsPackage):
 
     depends_on("c", type="build")  # generated
 
-    depends_on("autoconf", type="build")
-    depends_on("automake", type="build")
-    depends_on("libtool", type="build")
-    depends_on("m4", type="build")
+    with when("@:6.0"):
+        depends_on("autoconf", type="build")
+        depends_on("automake", type="build")
+        depends_on("libtool", type="build")
+        depends_on("m4", type="build")
+
+    with when("@6.9.1:"):
+        depends_on("cxx", type="build")
+        depends_on("gettext")
+        depends_on("pkgconfig", type="build")
     depends_on("expat")
     depends_on("alsa-lib", when="platform=linux", type="link")
 
+    def patch(self):
+        # Generate BrlAPI keys on the deployed system, outside the build cache.
+        filter_file(
+            "install-api-manpages install-api-key ",
+            "install-api-manpages ",
+            "Programs/Makefile.in",
+            string=True,
+        )
+
     def autoreconf(self, spec, prefix):
-        bash = which("bash", required=True)
-        bash("autogen")
+        if spec.satisfies("@:6.0"):
+            bash = which("bash", required=True)
+            bash("autogen")

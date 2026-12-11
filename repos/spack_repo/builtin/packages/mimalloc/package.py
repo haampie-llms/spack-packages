@@ -20,6 +20,7 @@ class Mimalloc(CMakePackage):
     version("dev-slice", branch="dev-slice")
     version("dev", branch="dev")
     version("master", branch="master")
+    version("3.7.2", sha256="17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb")
     version("3.3.2", sha256="ca02384e007f46950598500dfaebde5ff9948c1d231f5a81b058799afa64bbbb")
     version("3.3.1", sha256="42c16914168ac6741eeb407e83b93a12b2b7ee25a7e14e6b4807fab8b577a540")
     version("3.3.0", sha256="cf227295c307efc6f16e90c485595f9bb91c5a5532a3000f81f08907f8fc56a2")
@@ -30,6 +31,7 @@ class Mimalloc(CMakePackage):
     version("3.1.4", sha256="84992bca18d6f74829b884c369de2707085b8248aaf3a1368e21f3993020171f")
     version("3.0.3", sha256="baf343041420e2924e1760bbbc0c111101c44e1cecb998e7951f646a957ee05f")
     version("3.0.1", sha256="6a514ae31254b43e06e2a89fe1cbc9c447fdbf26edc6f794f3eb722f36e28261")
+    version("2.5.5", sha256="cf085da70eec8f57ff8e82b48c537de07351302152c5bd313fa71e6e7fbf4d52")
     version("2.2.4", sha256="754a98de5e2912fddbeaf24830f982b4540992f1bab4a0a8796ee118e0752bda")
     version("2.1.9", sha256="dd8ff701691f19bf4e225d42ef0d3d5e6ca0e03498ee4f044a0402e4697e4a20")
     version("2.1.7", sha256="0eed39319f139afde8515010ff59baf24de9e47ea316a315398e8027d198202d")
@@ -39,6 +41,8 @@ class Mimalloc(CMakePackage):
     version("2.0.9", sha256="4a29edae32a914a706715e2ac8e7e4109e25353212edeed0888f4e3e15db5850")
     version("2.0.7", sha256="f23aac6c73594e417af50cb38f1efed88ef1dc14a490f0eff07c7f7b079810a4")
     version("2.0.6", sha256="9f05c94cc2b017ed13698834ac2a3567b6339a8bde27640df5a1581d49d05ce5")
+    version("1.15.5", sha256="781cc89937606a77a63d3f6f50607ca21de499601bba00217186886a842d5702")
+    version("1.15.4", sha256="82c5ee87d95d74fd7447a02884d351ca77eb789d2280278aeb8e632a57f430c7")
     version("1.9.4", sha256="2fc9795fc2a6b85a1c25b2a4a4e4a42109c8433a262362ac1e60521f55cbf381")
     version("1.8.9", sha256="3aabe30485c4e908c1bf04136d5b95c08c6e73fa6fe6e1ec68b4851d3c60ee47")
     version("1.8.2", sha256="4058d53d6ceb75862f32c30a6ee686c3cbb5e965b2c324b828ca454f7fe064f9")
@@ -52,7 +56,9 @@ class Mimalloc(CMakePackage):
     depends_on("cxx", type="build")
 
     depends_on("cmake@3.0:", type="build")
-    conflicts("^cmake@:3.17", when="@2.1.7:")
+    depends_on("cmake@3.16:", when="@3.7:", type="build")
+    depends_on("cmake@3.13:", when="@1.7.9:1,2.0.9:2", type="build")
+    depends_on("cmake@3.18:", when="@1.8.9:1,2.1.7:2,3.0.1:3.6", type="build")
 
     libs_values = ("shared", "static", "object")
     variant(

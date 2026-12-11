@@ -24,8 +24,13 @@ class Silo(autotools.AutotoolsPackage, cmake.CMakePackage):
     version("main", branch="main")
     version("4.12RC", branch="4.12RC")
     version(
-        "4.12.1",
+        "4.12.2",
         preferred=True,
+        sha256="d9369afe3937d22bea48af066b46961f2a84765c9d058b2601bab4416c8915c9",
+        url="https://github.com/LLNL/Silo/releases/download/4.12.2/Silo-4.12.2.tar.xz",
+    )
+    version(
+        "4.12.1",
         sha256="9fdf81303b8dc7fab941e365f4156fe48d0bb036cdfdcb59a7c2d218771576b6",
         url="https://github.com/llnl/Silo/releases/download/4.12.1/Silo-4.12.1.tar.xz",
     )

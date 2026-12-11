@@ -17,6 +17,7 @@ class PyPygraphviz(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("2.0.4", sha256="510164db9abc5b7ffd79007ed94638958c0190c8206853b07dda05fa1050b829")
     version("1.14", sha256="c10df02377f4e39b00ae17c862f4ee7e5767317f1c6b2dfd04cea6acc7fc2bea")
     version("1.13", sha256="6ad8aa2f26768830a5a1cfc8a14f022d13df170a8f6fdfd68fd1aa1267000964")
     version("1.12", sha256="8b0b9207954012f3b670e53b8f8f448a28d12bdbbcf69249313bd8dbe680152f")
@@ -28,6 +29,13 @@ class PyPygraphviz(PythonPackage):
     depends_on("python@3.8:", when="@1.10:", type=("build", "run"))
     depends_on("python@3.10:", when="@1.12:", type=("build", "run"))
     depends_on("py-setuptools", type="build")
+    with when("@2:"):
+        depends_on("c", type="build")
+        depends_on("py-setuptools@78:", type="build")
+        depends_on("swig@4.1.1:", type="build")
+        depends_on("graphviz+quartz", when="platform=darwin")
+        for platform in ("linux", "freebsd", "windows"):
+            depends_on("graphviz+libgd+pangocairo", when=f"platform={platform}")
     # Graphviz 14 changed gvRenderData's length argument to size_t*.
     depends_on("graphviz@:13", when="@:1.14")
     depends_on("graphviz")
@@ -40,8 +48,17 @@ class PyPygraphviz(PythonPackage):
             fext = "zip"
         return url.format(version, fext)
 
-    # graphviz isn't detected during install.
+    def setup_build_environment(self, env):
+        if self.spec.satisfies("@2:"):
+            graphviz = self.spec["graphviz"].prefix
+            env.set("GRAPHVIZ_PREFIX", graphviz)
+            if self.spec.satisfies("platform=linux"):
+                env.append_flags("LDFLAGS", f"-Wl,-rpath,{graphviz.lib.graphviz}")
+
+    # The older setuptools script does not accept GRAPHVIZ_PREFIX.
     def patch(self):
+        if self.spec.satisfies("@2:"):
+            return
         inc_dir = self["graphviz"].prefix.include
         lib_dir = self.spec["graphviz"].libs.directories[0]
         filter_file("include_dirs=[],", f'include_dirs = ["{inc_dir}"],', "setup.py", string=True)

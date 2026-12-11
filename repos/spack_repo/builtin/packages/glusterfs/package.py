@@ -19,12 +19,18 @@ class Glusterfs(AutotoolsPackage):
 
     license("LGPL-3.0-or-later")
 
-    version("7.3", sha256="2401cc7c3f5488f6fc5ea09ce2ab30c918612f592571fb3de6124f8482ad4954")
-    version("7.2", sha256="8e43614967b90d64495fbe2c52230dd72572ce219507fb48bc317b1c228a06e1")
-    version("7.1", sha256="ffc5bd78b079009382bd01391865646bc9b2e8e72366afc96d62ba891dd9dbce")
-    version("7.0", sha256="8a872518bf9bd4dc1568f45c716bcde09e3bf7abf5b156ea90405e0fc2e9f07b")
-    version("6.8", sha256="41e855bdc456759c8c15ef494c636a25cc7b62c55ad132ecd55bec05df64793f")
-    version("6.7", sha256="e237dd59a2d5b73e156b0b71df49ff64a143b3aaf8f0a65daaf369bb40f5e923")
+    version(
+        "11.2",
+        sha256="540683ab1acdc95c7fe940061fb24464e1d3d0955a8610d79376911b73ed4ce4",
+        url="https://github.com/gluster/glusterfs/archive/refs/tags/v11.2.tar.gz",
+    )
+    with default_args(deprecated=True):
+        version("7.3", sha256="2401cc7c3f5488f6fc5ea09ce2ab30c918612f592571fb3de6124f8482ad4954")
+        version("7.2", sha256="8e43614967b90d64495fbe2c52230dd72572ce219507fb48bc317b1c228a06e1")
+        version("7.1", sha256="ffc5bd78b079009382bd01391865646bc9b2e8e72366afc96d62ba891dd9dbce")
+        version("7.0", sha256="8a872518bf9bd4dc1568f45c716bcde09e3bf7abf5b156ea90405e0fc2e9f07b")
+        version("6.8", sha256="41e855bdc456759c8c15ef494c636a25cc7b62c55ad132ecd55bec05df64793f")
+        version("6.7", sha256="e237dd59a2d5b73e156b0b71df49ff64a143b3aaf8f0a65daaf369bb40f5e923")
 
     depends_on("c", type="build")  # generated
 
@@ -41,6 +47,25 @@ class Glusterfs(AutotoolsPackage):
     depends_on("userspace-rcu")
     depends_on("pkgconfig", type="build")
 
+    with when("@11.2:"):
+        depends_on("curl")
+        depends_on("gperftools")
+        depends_on("libaio", when="platform=linux")
+        depends_on("liburing", when="platform=linux")
+        depends_on("libxml2")
+        depends_on("openssl")
+        depends_on("python@3.2:", type=("build", "run"))
+        depends_on("readline")
+        depends_on("zlib-api")
+
+        depends_on("openssh", type="run")
+        depends_on("py-prettytable", type="run")
+        depends_on("py-requests", type="run")
+        depends_on("py-pyxattr", type="run")
+        depends_on("rsync", type="run")
+
+    patch("configparser-read-file.patch", when="@=11.2")
+
     def url_for_version(self, version):
         url = "https://download.gluster.org/pub/gluster/glusterfs/{0}/{1}/glusterfs-{1}.tar.gz"
         return url.format(version.up_to(1), version)
@@ -48,3 +73,14 @@ class Glusterfs(AutotoolsPackage):
     def autoreconf(self, spec, prefix):
         bash = which("bash", required=True)
         bash("./autogen.sh")
+
+    def configure_args(self):
+        if not self.spec.satisfies("@11.2:"):
+            return []
+
+        return [
+            f"PYTHON={self.spec['python'].command.path}",
+            f"--with-mountutildir={self.prefix.sbin}",
+            f"--with-initdir={self.prefix.etc.join('init.d')}",
+            f"--with-launchddir={self.prefix.etc.join('LaunchDaemons')}",
+        ]

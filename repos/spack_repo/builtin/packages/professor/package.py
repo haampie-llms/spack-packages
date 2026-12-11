@@ -18,6 +18,12 @@ class Professor(Package):
 
     maintainers("mjk655")
 
+    version("2.5.9", sha256="857918a4cd0b29bf23479ee3b516629f9dd89269384920f9fc4c299389da02b8")
+    version(
+        "2.5.8",
+        sha256="dc6a8c113fe48929ceb58b826d8c8b8cbfe668ea76684835cd2fb003480e36d8",
+        url="https://gitlab.com/hepcedar/professor/-/archive/professor-2.5.8/professor-professor-2.5.8.tar.gz",
+    )
     version("2.5.6", sha256="7537f23078bd56f00e67e1f96c7a24026b255cc26907ad5d5234b8371e49b3c7")
     version("2.3.3", sha256="60c5ba00894c809e2c31018bccf22935a9e1f51c0184468efbdd5d27b211009f")
 
@@ -25,11 +31,15 @@ class Professor(Package):
         "interactive",
         default=True,
         description="Install prof-I (Interactive parametrization explorer)",
+        when="@:2.5.8",
     )
 
     depends_on("cxx", type="build")  # generated
     depends_on("gmake", type="build")
     depends_on("py-pip", type="build")
+    depends_on("py-setuptools", when="@2.5.6:", type="build")
+    depends_on("py-wheel", when="@2.5.6:", type="build")
+    depends_on("python@3.8:", when="@2.5.9:", type=("build", "link", "run"))
 
     depends_on("yoda")
     depends_on("eigen")
@@ -37,13 +47,18 @@ class Professor(Package):
     depends_on("py-iminuit")
     depends_on("py-iminuit@2:", when="@2.4:")
     depends_on("py-matplotlib")
-    depends_on("py-matplotlib backend=wx", when="+interactive")
+    depends_on("py-matplotlib backend=wx", when="@:2.5.8 +interactive")
+    depends_on("py-numpy", when="@2.5.6:", type=("build", "run"))
     depends_on("root")
 
     extends("python")
 
     def patch(self):
         filter_file("PROF_ROOT=$(PWD)", "PROF_ROOT=$(CURDIR)", "Makefile", string=True)
+        if self.spec.satisfies("@2.5.6:"):
+            filter_file(
+                "-m pip wheel", "-m pip wheel --no-build-isolation", "Makefile", string=True
+            )
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
         env.set("PROF_VERSION", str(self.spec.version))
@@ -60,5 +75,5 @@ class Professor(Package):
         with working_dir(self.stage.source_path):
             make()
             make("PREFIX={0}".format(prefix), "install")
-        if self.spec.satisfies("~interactive"):
+        if self.spec.satisfies("@:2.5.8 ~interactive"):
             os.remove(join_path(prefix.bin, "prof2-I"))

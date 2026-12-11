@@ -19,6 +19,11 @@ class Libxfce4ui(AutotoolsPackage):
 
     license("LGPLv2", checked_by="teaguesterling")  # https://wiki.xfce.org/licenses/audit
 
+    version(
+        "4.20.2",
+        sha256="5d3d67b1244a10cee0e89b045766c05fe1035f7938f0410ac6a3d8222b5df907",
+        url="https://archive.xfce.org/src/xfce/libxfce4ui/4.20/libxfce4ui-4.20.2.tar.bz2",
+    )
     version("4.18.0", sha256="532247c4387c17bb9ef94a73147039b8d013c3131c95cdbd2fa85fbcc848d06b")
     version("4.16.0", sha256="8b06c9e94f4be88a9d87c47592411b6cbc32073e7af9cbd64c7b2924ec90ceaa")
 
@@ -27,7 +32,10 @@ class Libxfce4ui(AutotoolsPackage):
     variant("vala", default=True, description="Build with vala support")
     variant("notification", default=True, description="Build with startup-notification support")
 
-    depends_on("intltool@0.35.0:", type="build")
+    depends_on("c", type="build")
+    depends_on("intltool@0.35.0:", when="@:4.18", type="build")
+    depends_on("gettext", when="@4.19:", type=("build", "link"))
+    depends_on("pkgconfig", when="@4.19:", type="build")
     with default_args(type=("build", "link", "run")):
         depends_on("libxfce4util")
         depends_on("xfconf")
@@ -44,7 +52,14 @@ class Libxfce4ui(AutotoolsPackage):
         with when("@4.18:"):
             depends_on("glib@2.66:")
             depends_on("gtkplus@3.24:")
+            depends_on("libxfce4util@4.17.2:")
+            depends_on("xfconf@4.12:")
             depends_on("gobject-introspection@1.66:", when="+introspection")
+        with when("@4.19.4:"):
+            depends_on("libx11@1.6.7:")
+        with when("@4.19.6:"):
+            depends_on("glib@2.72:")
+            depends_on("gobject-introspection@1.72:", when="+introspection")
         with when("@4.16:"):
             depends_on("glib@2.50:")
             depends_on("gtkplus@3.22:")
@@ -56,7 +71,7 @@ class Libxfce4ui(AutotoolsPackage):
         args += self.enable_or_disable("glibtop")
         args += self.enable_or_disable("introspection")
         args += self.enable_or_disable("vala")
-        args += self.enable_or_disable("notification")
+        args += self.enable_or_disable("startup-notification", variant="notification")
 
         return args
 

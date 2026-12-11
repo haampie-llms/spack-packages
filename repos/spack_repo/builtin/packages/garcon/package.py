@@ -20,19 +20,33 @@ class Garcon(AutotoolsPackage):
 
     license("LGPLv2", checked_by="teaguesterling")  # https://wiki.xfce.org/licenses/audit
 
+    version(
+        "4.20.0",
+        sha256="7fb8517c12309ca4ddf8b42c34bc0c315e38ea077b5442bfcc4509415feada8f",
+        url="https://archive.xfce.org/src/xfce/garcon/4.20/garcon-4.20.0.tar.bz2",
+    )
     version("4.18.0", sha256="54633487566a8b8502b71c11a7f719efe27c069bd5773cc95f11ff4ea8f11a14")
     version("0.8.0", sha256="4811d89ee5bc48dbdeffd69fc3eec6c112bbf01fde98a9e848335b374a4aa1bb")
 
     variant("introspection", default=True, description="Build with gobject-introspection support")
 
     # Base requirements
-    depends_on("intltool@0.51.0:", type="build")
+    depends_on("intltool@0.51.0:", type="build", when="@:4.18")
+    depends_on("c", type="build")
+    depends_on("pkgconfig", type="build", when="@4.19:")
+    depends_on("gettext", type=("build", "link"), when="@4.19:")
     with default_args(type=("build", "link", "run")):
         depends_on("libxfce4util")
         depends_on("xfconf")
         depends_on("libxfce4ui")
         depends_on("glib@2:")
         depends_on("gtkplus@3:")
+        with when("@4.19.2:"):
+            depends_on("glib@2.72:")
+            depends_on("gobject-introspection@1.72:", when="+introspection")
+        with when("@4.19:"):
+            depends_on("libxfce4util@4.15.6:")
+            depends_on("libxfce4ui@4.15.7:")
         with when("@4.18.0:"):
             depends_on("glib@2.66:")
             depends_on("gtkplus@3.24:")
@@ -46,6 +60,11 @@ class Garcon(AutotoolsPackage):
         args = []
         args += self.enable_or_disable("introspection")
         return args
+
+    def setup_build_environment(self, env: EnvironmentModifications) -> None:
+        if self.spec.satisfies("@4.18: +introspection platform=linux"):
+            for dependency in ("libxfce4util", "libxfce4ui"):
+                env.prepend_path("LD_LIBRARY_PATH", self.spec[dependency].prefix.lib)
 
     def setup_dependent_build_environment(
         self, env: EnvironmentModifications, dependent_spec: Spec

@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+from pathlib import Path
+
 from spack_repo.builtin.build_systems.makefile import MakefilePackage
 
 from spack.package import *
@@ -20,6 +22,7 @@ class Bfs(MakefilePackage):
     license("0BSD")
 
     version("main", branch="main")
+    version("4.1.7", sha256="7b17e3ff2fac9a41ca9f06f61cfa1c7bd2474ad583fcbbee6e6d72fa8572c837")
     version("4.1.4", sha256="0cac6849efb8a9447268fb273de3fab38f8460adb26a1770934e3f325fab8f5d")
     version("4.1.3", sha256="64ed282aa3a1e05f10c9888943857cb1b0fb783e12ffd15500249383f13ea5b6")
     version("4.1.2", sha256="4dc9846bbd23acdad4bafb279416b4a60aee98829ab6c5a1380006ab28894f3d")
@@ -52,6 +55,19 @@ class Bfs(MakefilePackage):
     def configure(self):
         """Configure for version 4.0 and later."""
         args = ["--enable-release", f"--prefix={self.prefix}"]
+        if self.spec.satisfies("@4.1.5: %c=gcc"):
+            compiler = Path(self.compiler.cc).resolve()
+            archiver_name = compiler.name.replace("gcc", "gcc-ar", 1)
+            if archiver_name == compiler.name:
+                archiver_name = "gcc-ar"
+            archiver = which(archiver_name, "gcc-ar", path=[str(compiler.parent)])
+            if archiver is not None:
+                args.append(f"AR={archiver.path}")
+        if self.spec.satisfies("@4.1.5: %c=llvm"):
+            compiler = Path(self.compiler.cc).resolve()
+            archiver = which("llvm-ar", path=[str(compiler.parent)])
+            if archiver is not None:
+                args.append(f"AR={archiver.path}")
 
         configure_exe = Executable("./configure")
         configure_exe(*args)

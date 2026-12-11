@@ -25,6 +25,7 @@ class Ecflow(CMakePackage):
 
     maintainers("climbfuji", "AlexanderRichert-NOAA")
 
+    version("5.19.0", sha256="84c7efe001ff293498d8313440c91f57596cd404d3391c5ed8777888b32e55e7")
     version("5.18.0", sha256="f01826a442671575a5079bc8c57abaf079317e5c14fe45bdc5acbfe24b8bc4b5")
     version("5.16.0", sha256="666f804473e0bdc63f51e0b74531217c74f6e6ed40a33c11f7d2916918489741")
     version("5.11.4", sha256="4836a876277c9a65a47a3dc87cae116c3009699f8a25bab4e3afabf160bcf212")
@@ -60,6 +61,7 @@ class Ecflow(CMakePackage):
     depends_on("py-pip", type="build")
     # ecFlow 5.18+ configures its Python bindings with pybind11.
     depends_on("py-pybind11@2.10.3:2", type=("build", "link"), when="@5.18:")
+    depends_on("py-pytest@8:", type="test", when="@5.19:")
 
     # v4: Boost-1.7X release not working well on serialization
     depends_on("boost@1.53:1.69+python", when="@:4")
@@ -79,7 +81,9 @@ class Ecflow(CMakePackage):
         "boost@1.72:+chrono+date_time+exception+filesystem+program_options+python+regex+serialization+system+test+thread+timer+pic",  # noqa
         when="@5: +static_boost",
     )
+    conflicts("^boost@1.86:~process", when="@5.16:")
 
+    depends_on("libxcrypt", when="@5.16: platform=linux")
     depends_on("openssl@1:", when="@5:")
     depends_on("pkgconfig", type="build", when="+ssl ^openssl ~shared")
     depends_on("qt@5: +gui", when="+ui")

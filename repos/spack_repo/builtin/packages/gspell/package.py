@@ -17,17 +17,18 @@ class Gspell(MesonPackage):
 
     license("GNU LGPL-2.1")
 
+    version("1.14.6", sha256="d02a6f1ff3cf324798f184062a6777302ef4b325deab277d8469d3816c69282d")
     version("1.14.0", sha256="64ea1d8e9edc1c25b45a920e80daf67559d1866ffcd7f8432fecfea6d0fe8897")
 
     depends_on("c", type="build")
 
     depends_on("cairo", type="build")
-    depends_on("enchant", type="build")
-    depends_on("glib@2.54:", type="build")
+    depends_on("enchant", type=("build", "link"))
+    depends_on("glib@2.54:", type=("build", "link"))
     depends_on("gtk-doc", type="build")
     depends_on("gtkplus")
     depends_on("harfbuzz", type="build")
-    depends_on("icu4c", type="build")
+    depends_on("icu4c", type=("build", "link"))
     depends_on("libffi", type="build")
     depends_on("mesa", type="build")
     depends_on("pcre2", type="build")

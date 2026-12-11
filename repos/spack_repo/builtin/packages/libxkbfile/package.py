@@ -3,21 +3,33 @@
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
 from spack_repo.builtin.build_systems.autotools import AutotoolsPackage
+from spack_repo.builtin.build_systems.meson import MesonPackage
 from spack_repo.builtin.build_systems.xorg import XorgPackage
 
 from spack.package import *
 
 
-class Libxkbfile(AutotoolsPackage, XorgPackage):
+class Libxkbfile(AutotoolsPackage, MesonPackage, XorgPackage):
     """XKB file handling routines."""
 
     homepage = "https://gitlab.freedesktop.org/xorg/lib/libxkbfile"
     xorg_mirror_path = "lib/libxkbfile-1.0.9.tar.gz"
 
+    build_system(
+        conditional("autotools", when="@:1.1"),
+        conditional("meson", when="@1.2:"),
+        default="autotools",
+    )
+
     license("MIT")
 
     maintainers("wdconinc")
 
+    version(
+        "1.2.0",
+        sha256="7f71884e5faf56fb0e823f3848599cf9b5a9afce51c90982baeb64f635233ebf",
+        url="https://xorg.freedesktop.org/releases/individual/lib/libxkbfile-1.2.0.tar.xz",
+    )
     version("1.1.3", sha256="c4c2687729d1f920f165ebb96557a1ead2ef655809ab5eaa66a1ad36dc31050d")
     version("1.1.2", sha256="d1a7e659bc7ae1aa1fc1ecced261c734df5ad5d86af1ef7a946be0e2d841e51d")
     version("1.1.1", sha256="87faee6d4873c5631e8bb53e85134084b862185da682de8617f08ca18d82e216")
@@ -30,4 +42,6 @@ class Libxkbfile(AutotoolsPackage, XorgPackage):
 
     depends_on("kbproto", type=("build", "link"))
     depends_on("pkgconfig", type="build")
-    depends_on("util-macros", type="build")
+    depends_on("util-macros", type="build", when="build_system=autotools")
+    depends_on("meson@0.57:", type="build", when="build_system=meson")
+    depends_on("xproto@7.0.22:", type="build", when="@1.2:")

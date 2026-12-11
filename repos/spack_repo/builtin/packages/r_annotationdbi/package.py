@@ -16,6 +16,7 @@ class RAnnotationdbi(RPackage):
     bioc = "AnnotationDbi"
 
     with default_args(get_full_repo=True):
+        version("1.76.1", commit="9e84722afe315b95d6dc3686be958b0cb6021477")  # bioc 3.24
         version("1.74.0", commit="c7dbd19487bbf100ad1a6ab58b475c5ec001cc4b")  # bioc 3.23
         version("1.70.0", commit="a8184e6a1b0bc175040118c73fd22062ddcd3392")  # bioc 3.21
         version("1.62.0", commit="7ca03a0332d0a284ea27d16edb7b386c86cf99ea")
@@ -30,8 +31,10 @@ class RAnnotationdbi(RPackage):
         version("1.38.2", commit="67d46facba8c15fa5f0eb47c4e39b53dbdc67c36")
 
     depends_on("r@2.7.0:", type=("build", "run"))
+    depends_on("r@4.1.0:", type=("build", "run"), when="@1.75.2:")
 
     depends_on("r-biobase@1.17.0:", type=("build", "run"))
+    depends_on("r-biocbaseutils", type=("build", "run"), when="@1.75:")
 
     depends_on("r-biocgenerics@0.29.2:", type=("build", "run"), when="@1.46.1:")
     depends_on("r-biocgenerics@0.23.1:", type=("build", "run"), when="@1.40.0:")
@@ -42,6 +45,7 @@ class RAnnotationdbi(RPackage):
     depends_on("r-iranges", type=("build", "run"))
 
     depends_on("r-keggrest", type=("build", "run"), when="@1.56.2:")
+    depends_on("r-keggrest@1.53.1:", type=("build", "run"), when="@1.75:")
 
     depends_on("r-rsqlite", type=("build", "run"))
 

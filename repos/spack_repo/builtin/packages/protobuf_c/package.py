@@ -20,11 +20,19 @@ class ProtobufC(AutotoolsPackage):
 
     license("BSD-2-Clause")
 
+    version("1.5.2", sha256="e2c86271873a79c92b58fef7ebf8de1aa0df4738347a8bd5d4e65a80a16d0d24")
     version("1.4.1", sha256="4cc4facd508172f3e0a4d3a8736225d472418aee35b4ad053384b137b220339f")
     version("1.3.2", sha256="53f251f14c597bdb087aecf0b63630f434d73f5a10fc1ac545073597535b9e74")
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
 
-    depends_on("protobuf@:21.12")
+    depends_on("protobuf@:21.12", when="@:1.4")
+    depends_on("protobuf@3.0:", when="@1.5:")
     depends_on("pkgconfig", type="build")
+
+    patch(
+        "https://github.com/protobuf-c/protobuf-c/commit/d39f001b4578966600de0aaf7fc665eec6e057e5.patch?full_index=1",
+        sha256="10b5ea9c08f62be10ceb1df24a3211118a94cb0d09efcdf043ac3542368915fb",
+        when="@=1.5.2 ^protobuf@34:",
+    )

@@ -20,9 +20,10 @@ class Grass(AutotoolsPackage):
 
     maintainers("adamjstewart")
 
-    license("MIT")
+    license("GPL-2.0-or-later")
 
     version("master", branch="master")
+    version("8.5.0", sha256="5d06c81504ea961fab709943cf41d8b3e27cdbaae7ccca5baf3f7bb0c5d9f33d")
     version("8.2.0", sha256="621c3304a563be19c0220ae28f931a5e9ba74a53218c5556cd3f7fbfcca33a80")
     version("7.8.5", sha256="a359bb665524ecccb643335d70f5436b1c84ffb6a0e428b78dffebacd983ff37")
     version("7.8.2", sha256="33576f7078f805b39ca20c2fa416ac79c64260c0581072a6dc7d813f53aa9abb")
@@ -56,6 +57,8 @@ class Grass(AutotoolsPackage):
     variant("geos", default=False, description="Enable GEOS support")
     variant("x", default=False, description="Use the X Window System")
 
+    requires("+blas", when="@8.5: +lapack", msg="GRASS requires BLAS to enable LAPACK")
+
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
 
@@ -73,7 +76,11 @@ class Grass(AutotoolsPackage):
     # PROJ6 support released in GRASS 7.8.1
     # https://courses.neteler.org/grass-gis-7-8-1-released-with-proj-6-and-gdal-3-support/
     depends_on("proj@6:", when="@7.8.1:")
+    depends_on("proj@9:", when="@8.5:")
     depends_on("python@2.7:", type=("build", "run"))
+    depends_on("python@3.10:", when="@8.5:", type=("build", "run"))
+    depends_on("pkgconfig", when="@8.5:", type="build")
+    depends_on("diffutils", when="@8.5:", type="build")
     depends_on("py-six", when="@7.8:", type=("build", "run"))
 
     # Optional packages
@@ -85,8 +92,9 @@ class Grass(AutotoolsPackage):
     depends_on("gl", when="+opengl")
     depends_on("unixodbc", when="+odbc")
     depends_on("fftw", when="+fftw")
-    depends_on("blas", when="+blas")
-    depends_on("lapack", when="+lapack")
+    depends_on("blas", when="@:8.4 +blas")
+    depends_on("lapack", when="@:8.4 +lapack")
+    depends_on("openblas~ilp64 symbol_suffix=none", when="@8.5: +blas")
     depends_on("cairo@1.5.8:", when="+cairo")
     depends_on("freetype", when="+freetype")
     depends_on("readline", when="+readline")
@@ -94,6 +102,7 @@ class Grass(AutotoolsPackage):
     depends_on("bzip2", when="+bzlib")
     depends_on("zstd", when="+zstd")
     depends_on("gdal", when="+gdal")
+    depends_on("gdal@3.7:", when="@8.5: +gdal")
     conflicts("^gdal@3.3:", when="@7.8")
     depends_on("liblas", when="+liblas")
     depends_on("wxwidgets", when="+wxwidgets")
@@ -101,6 +110,9 @@ class Grass(AutotoolsPackage):
     depends_on("netcdf-c", when="+netcdf")
     depends_on("geos", when="+geos")
     depends_on("libx11", when="+x")
+
+    patch("wxpython-optional.patch", when="@8.5: ~wxwidgets")
+    patch("thumbnails-require-cairo-and-regex.patch", when="@8.5:")
 
     def url_for_version(self, version):
         url = "https://grass.osgeo.org/grass{0}/source/grass-{1}.tar.gz"
@@ -112,11 +124,11 @@ class Grass(AutotoolsPackage):
 
         args = [
             "--without-nls",
-            # TODO: add packages for these optional dependencies
-            "--without-opendwg",
             "--without-pdal",
             "--with-proj-share={0}".format(spec["proj"].prefix.share.proj),
         ]
+        if spec.satisfies("@:8.4"):
+            args.append("--without-opendwg")
 
         if spec.satisfies("+cxx"):
             args.append("--with-cxx")
@@ -128,10 +140,8 @@ class Grass(AutotoolsPackage):
         else:
             args.append("--without-tiff")
 
-        if spec.satisfies("+png"):
-            args.append("--with-png")
-        else:
-            args.append("--without-png")
+        png_option = "libpng" if spec.satisfies("@8.5:") else "png"
+        args.append(f"--{'with' if '+png' in spec else 'without'}-{png_option}")
 
         if spec.satisfies("+postgres"):
             args.append("--with-postgres")
@@ -164,12 +174,12 @@ class Grass(AutotoolsPackage):
             args.append("--without-fftw")
 
         if spec.satisfies("+blas"):
-            args.append("--with-blas")
+            args.append("--with-blas=openblas" if spec.satisfies("@8.5:") else "--with-blas")
         else:
             args.append("--without-blas")
 
         if spec.satisfies("+lapack"):
-            args.append("--with-lapack")
+            args.append("--with-lapack=openblas" if spec.satisfies("@8.5:") else "--with-lapack")
         else:
             args.append("--without-lapack")
 
@@ -228,10 +238,11 @@ class Grass(AutotoolsPackage):
         else:
             args.append("--without-liblas")
 
-        if spec.satisfies("+wxwidgets"):
-            args.append("--with-wxwidgets={0}/wx-config".format(spec["wxwidgets"].prefix.bin))
-        else:
-            args.append("--without-wxwidgets")
+        if spec.satisfies("@:8.4"):
+            if spec.satisfies("+wxwidgets"):
+                args.append("--with-wxwidgets={0}/wx-config".format(spec["wxwidgets"].prefix.bin))
+            else:
+                args.append("--without-wxwidgets")
 
         if spec.satisfies("+netcdf"):
             args.append("--with-netcdf={0}/bin/nc-config".format(spec["netcdf-c"].prefix))

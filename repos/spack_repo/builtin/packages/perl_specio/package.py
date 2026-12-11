@@ -17,11 +17,19 @@ class PerlSpecio(PerlPackage):
 
     license("Artistic-2.0")
 
+    version(
+        "0.53",
+        sha256="0d0eecfb9e89bd0f5f710fac42e1200a882d513a862f98497eaef5927ac6c183",
+        url="https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/Specio-0.53.tar.gz",
+    )
     version("0.48", sha256="0c85793580f1274ef08173079131d101f77b22accea7afa8255202f0811682b2")
 
     depends_on("perl@5.8.0:", type=("build", "link", "run", "test"))
+    depends_on("perl-clone", when="@0.49:", type=("build", "run", "test"))
+    depends_on("perl-clone-pp", when="@0.51:", type=("build", "run", "test"))
     depends_on("perl-devel-stacktrace", type=("build", "run", "test"))
     depends_on("perl-eval-closure", type=("build", "run", "test"))
+    depends_on("perl-module-implementation", when="@0.51:", type=("build", "run", "test"))
     depends_on("perl-module-runtime", type=("build", "run", "test"))
     depends_on("perl-mro-compat", type=("build", "run", "test"))
     depends_on("perl-role-tiny@1.003003:", type=("build", "run", "test"))

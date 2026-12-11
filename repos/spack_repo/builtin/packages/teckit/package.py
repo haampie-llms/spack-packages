@@ -23,6 +23,11 @@ class Teckit(AutotoolsPackage):
 
     license("CPL-1.0")
 
+    version(
+        "2.5.13",
+        sha256="fa8455324402e890e814f0262e7409dbc8f2a4fd8375c37a11a38ccfc32d3eff",
+        url="https://github.com/silnrsi/teckit/archive/refs/tags/v2.5.13.tar.gz",
+    )
     version("2.5.11", commit="fea17dbf17266387c96f74fd9c0ce44d065f0f50")
     version("2.5.10", commit="1c510d4de7ff844207b1273e856fd27a15b3486d")
     version("2.5.9", commit="e2434cef98d59487514450304513efb42c376365")
@@ -36,6 +41,7 @@ class Teckit(AutotoolsPackage):
 
     depends_on("zlib-api")
     depends_on("autoconf", type="build")
+    depends_on("autoconf@2.69:", type="build", when="@2.5.13:")
     depends_on("automake", type="build")
     depends_on("libtool", type="build")
     depends_on("m4", type="build")

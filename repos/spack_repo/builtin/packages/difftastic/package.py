@@ -17,6 +17,7 @@ class Difftastic(CargoPackage):
 
     license("MIT")
 
+    version("0.72.0", sha256="ed8e2d59d44d62289b17c9d241e469bd72565fadf13c260676fc7a23bc28a844")
     version("0.69.0", sha256="49d722fb80a0324ea99fe11907f796cde635443084d15cc6f1afd9e0de54bde0")
     version("0.68.0", sha256="86cfd4232f99c5dac56bd1e6fab7b8d96cfaac7a4271738b50c8189031c97a66")
     version("0.67.0", sha256="a6a15d6ca9f9ab7c034d1770417d1829deb3fbe9dcf4731b9cba867e50e78437")
@@ -32,3 +33,7 @@ class Difftastic(CargoPackage):
 
     depends_on("gmake", type="build")
     depends_on("c", type="build")
+
+    @property
+    def build_args(self):
+        return ["--locked"] if self.spec.satisfies("@0.72.0:") else []

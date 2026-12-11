@@ -2,12 +2,15 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+from pathlib import Path
+
 from spack_repo.builtin.build_systems.python import PythonPackage
 
 from spack.package import *
 
 # Necessary to pin each version to libmetatensor
 VERSIONS = {
+    "0.2.7": "c0dd1e540e68a5077cb82bbbf9bef232f2287029f43af1522318e7e8a1838c99",
     "0.2.5": "1e24dc11620f108ce99009021f9245694dab755bced2e39bdd83452a03cd9a61",
     "0.2.4": "79765886c4939bc13e91760c117e90e2dc47fe5f761116a8c226565fcbc92def",
     "0.2.3": "08a8f175af6bdd04cc9d54d867b88ddc9528803446859d4b67c197dcdfa7fdc1",
@@ -31,6 +34,7 @@ class PyMetatensorCore(PythonPackage):
 
     depends_on("python@3.9:", type=("run", "build"))
     depends_on("python@3.10:", when="@0.1.19:", type=("run", "build"))
+    depends_on("python@3.11:", when="@0.2.7:", type=("run", "build"))
 
     for ver, sha in VERSIONS.items():
         version(ver, sha256=sha)
@@ -41,9 +45,13 @@ class PyMetatensorCore(PythonPackage):
     depends_on("py-packaging@23:", type="build")
     depends_on("py-numpy", type=("run", "build"))
     depends_on("py-ctypes-dlpack", type=("run", "build"), when="@0.2.4:")
+    depends_on("py-ctypes-dlpack@0.1.1:", type=("run", "build"), when="@0.2.7:")
     # CMakeLists.txt
     depends_on("cmake@3.16:", type="build")
     depends_on("cmake@3.22:", type="build", when="@0.1.18:")
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
         env.set("METATENSOR_CORE_PYTHON_USE_EXTERNAL_LIB", "ON")
+        # Give the language-free CMake wrapper the native package configuration directly.
+        for config in find(self.spec["libmetatensor"].prefix, "metatensor-config.cmake"):
+            env.prepend_path("CMAKE_PREFIX_PATH", str(Path(config).parent))

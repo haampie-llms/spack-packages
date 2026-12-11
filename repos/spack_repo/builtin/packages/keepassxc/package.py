@@ -19,6 +19,7 @@ class Keepassxc(CMakePackage):
     license("GPL-2.0-only OR GPL-3.0-only")
 
     version("master", branch="master")
+    version("2.8.0", sha256="4ed4b77d375f021fc04648c257fedfb41dc13c6bd5c4965d8ded31284c9c653c")
     version("2.7.12", sha256="be34eeb297881adea4f894c7c6e4a1835bd7927f8043ddea495040df4792a7de")
     version("2.7.9", sha256="3c44e45f22c00ddac63d8bc11054b4b0ada0222ffac08d3ed70f196cb9ed46fd")
     version("2.7.8", sha256="87d3101712b3c8656a24b908ad5b7e2529bc01717cb4156f53ba195fb81783a3")
@@ -29,7 +30,7 @@ class Keepassxc(CMakePackage):
     version("2.6.6", sha256="3603b11ac39b289c47fac77fa150e05fd64b393d8cfdf5732dc3ef106650a4e2")
     version("2.6.4", sha256="e536e2a71c90fcf264eb831fb1a8b518ee1b03829828f862eeea748d3310f82b")
 
-    variant("autotype", default=False, description="enable auto-type")
+    variant("autotype", default=False, description="enable auto-type", when="@:2.7")
     variant("docs", default=True, description="Build documentation")
 
     depends_on("c", type="build")
@@ -44,29 +45,44 @@ class Keepassxc(CMakePackage):
     conflicts("%gcc@:4.7", when="%gcc", msg="Older than 4.7 GCC compilers are not supported")
     conflicts("%clang@:3.0", when="%clang", msg="Older than 3.0 clang compilers are not supported")
 
-    # The following libraries are required:
-    depends_on("qt+dbus~framework@5.2:")
-    depends_on("libgcrypt@1.6:", type="link")
     depends_on("zlib-api", type="link")
-    depends_on("minizip", when="+autotype")
-    depends_on("libmicrohttpd", type="link")
-    depends_on("libsodium@1.0.12:", type="link")
     depends_on("readline")
-    # Modified argon2 on CentOS to have a standard library directory
-    depends_on("argon2", type=("link", "build"))
-    # Had to add libqrencode
     depends_on("libqrencode", type=("link", "build"))
-    # Has anyone done gem i bundler and gem i asciidoctor ? https://asciidoctor.org/
-    depends_on("ruby-asciidoctor@2.0:", type=("build"), when="+docs")
-    # sudo apt install libxi-dev libxtst-dev libqt5x11extras5-dev libyubikey-dev \
-    # libykpers-1-dev libquazip5-dev libreadline-dev
-    # These are required to build Auto-Type, Yubikey and browser integration support.
-    depends_on("libxi", type="link", when="+autotype")
-    depends_on("libxtst", type="link", when="+autotype")
-    depends_on("gengetopt", when="+autotype")
-    depends_on("libusb", when="+autotype")
-    depends_on("pcsclite", when="+autotype")
-    depends_on("botan@2:", when="@2.7.0:")
+    depends_on("ruby-asciidoctor@2.0:", type="build", when="+docs")
+
+    with when("@:2.7"):
+        depends_on("qt+dbus~framework@5.2:")
+        depends_on("libgcrypt@1.6:", type="link")
+        depends_on("libmicrohttpd", type="link")
+        depends_on("libsodium@1.0.12:", type="link")
+        depends_on("argon2", type=("link", "build"))
+        depends_on("botan@2:", when="@2.7.0:")
+        with when("+autotype"):
+            depends_on("minizip")
+            depends_on("libxi", type="link")
+            depends_on("libxtst", type="link")
+            depends_on("gengetopt")
+            depends_on("libusb")
+            depends_on("pcsclite")
+
+    with when("@2.8:"):
+        depends_on("cmake@3.16:", type="build")
+        depends_on("qt-base@6.2.4:+gui+network+widgets")
+        depends_on("qt-svg@6.2.4:+widgets")
+        depends_on("qt-tools@6.2.4:+linguist", type="build")
+        depends_on("botan@2.19.1:")
+        depends_on("minizip")
+
+        with when("platform=linux"):
+            depends_on("pkgconfig", type="build")
+            depends_on("qt-base+dbus")
+            depends_on("pcsclite")
+            depends_on("libusb")
+            depends_on("keyutils@1.6.2:")
+            depends_on("libxkbcommon")
+            depends_on("libx11")
+            depends_on("libxi")
+            depends_on("libxtst")
 
     def cmake_args(self):
         spec = self.spec
@@ -74,9 +90,16 @@ class Keepassxc(CMakePackage):
             "-DKEEPASSXC_BUILD_TYPE=Release",
             "-DCMAKE_INSTALL_DATADIR=%s" % join_path(spec.prefix, "share"),
         ]
-        args.append(self.define_from_variant("WITH_XC_ALL", "autotype"))
-        args.append(self.define_from_variant("WITH_XC_AUTOTYPE", "autotype"))
-        args.append(self.define_from_variant("WITH_XC_DOCS", "docs"))
+        if spec.satisfies("@2.8:"):
+            args.append(self.define_from_variant("KPXC_FEATURE_DOCS", "docs"))
+        else:
+            args.extend(
+                [
+                    self.define_from_variant("WITH_XC_ALL", "autotype"),
+                    self.define_from_variant("WITH_XC_AUTOTYPE", "autotype"),
+                    self.define_from_variant("WITH_XC_DOCS", "docs"),
+                ]
+            )
 
         if spec.satisfies("platform=darwin"):
             args.append("-DCMAKE_OSX_ARCHITECTURES=x86_64")

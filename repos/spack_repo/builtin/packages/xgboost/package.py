@@ -26,6 +26,11 @@ class Xgboost(CMakePackage, CudaPackage):
     maintainers("adamjstewart")
 
     version("master", branch="master")
+    version(
+        "3.4.2",
+        sha256="d7de76bdaf48e9e0bc84b27c0c42f15f3d831e624d102d6c019bab7027b3cabd",
+        url="https://github.com/dmlc/xgboost/releases/download/v3.4.2/xgboost-src-3.4.2.tar.gz",
+    )
     version("2.1.4", tag="v2.1.4", commit="62e7923619352c4079b24303b367134486b1c84f")
     version("2.1.1", tag="v2.1.1", commit="9c9db1259240bffe9040ed7ca6e3fb2c1bda80e4")
     version("2.1.0", tag="v2.1.0", commit="213ebf7796b757448dfa2cfba532074696fa1524")
@@ -49,6 +54,7 @@ class Xgboost(CMakePackage, CudaPackage):
 
     with when("+cuda"):
         depends_on("cuda@10:")
+        depends_on("cuda@12.9:", when="@3.4.2:")
         # https://github.com/dmlc/xgboost/pull/7379
         depends_on("cuda@:11.4", when="@:1.5.0")
         # https://github.com/dmlc/xgboost/commit/ca0547bb65966896254a99f7868943d606a18c53
@@ -65,6 +71,9 @@ class Xgboost(CMakePackage, CudaPackage):
     # https://github.com/dmlc/xgboost/issues/6972
     conflicts("%gcc@:7", when="+cuda")
     conflicts("%gcc@:4", msg="GCC version must be at least 5.0!")
+    conflicts("%gcc@:8.0", when="@3.4.2:")
+    conflicts("%clang@:8", when="@3.4.2:")
+    conflicts("%apple-clang@:10", when="@3.4.2:")
     conflicts("+nccl", when="~cuda", msg="NCCL requires CUDA")
     conflicts("+cuda", when="~openmp", msg="CUDA requires OpenMP")
     conflicts(

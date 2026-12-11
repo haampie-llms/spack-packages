@@ -22,7 +22,22 @@ class Gmic(MakefilePackage):
     license("CECILL-2.1")
 
     version("develop", branch="master")
+    version("4.1.1", sha256="75edac80b2ea682612fb59f746f27a699e63ea478a0ab4cc35548922508a53cc")
+    version(
+        "4.0.8",
+        sha256="de30b742c2c69526732ace3a413d4e81fc08d9cf770c3a7b197298b6ab830b0f",
+        url="https://github.com/GreycLab/gmic/releases/download/v.4.0.8/gmic_4.0.8.tar.gz",
+    )
     version("3.1.6", tag="v.3.1.6")
+
+    with when("@4.0.8:"):
+        depends_on("cxx", type="build")
+        depends_on("binutils", type="build")
+        depends_on("gmake", type="build")
+        depends_on("pkgconfig", type="build")
+        depends_on("fftw@3: precision=double")
+        depends_on("libwebp", when="platform=linux")
+        depends_on("llvm-openmp", when="platform=linux %clang")
 
     depends_on("curl")
     depends_on("fftw")
@@ -32,13 +47,29 @@ class Gmic(MakefilePackage):
     depends_on("libxcb")
     depends_on("libpng")
     depends_on("openexr")
-    depends_on("opencv")
+    depends_on("opencv", when="@:4.0.7,develop")
     depends_on("zlib-api")
     depends_on("zstd")
     depends_on("libx11")
 
+    @when("@4.0.8: platform=linux")
+    def patch(self):
+        # Use the compiler wrapper's install RPATH for the shared CLI and library.
+        filter_file(r" -Wl,-rpath,\.", "", "src/Makefile")
+
     def build(self, spec, prefix):
-        make("cli")
+        if spec.satisfies("@4.0.8: platform=linux"):
+            make("cli_shared", f"PREFIX={prefix}")
+        else:
+            make("cli")
 
     def install(self, spec, prefix):
-        make("install PREFIX='' USR='' DESTDIR={0}".format(self.prefix))
+        if spec.satisfies("@4.0.8:"):
+            make(
+                "install",
+                f"PREFIX={prefix}",
+                f"PLUGIN={join_path(prefix.lib, 'gimp')}",
+                f"BASH_COMPLETIONSDIR={join_path(prefix.share, 'bash-completion', 'completions')}",
+            )
+        else:
+            make("install PREFIX='' USR='' DESTDIR={0}".format(self.prefix))

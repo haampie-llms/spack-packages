@@ -19,6 +19,11 @@ class Thunar(AutotoolsPackage):
     maintainers("teaguesterling")
     license("GPLv2", checked_by="teaguesterling")  # https://wiki.xfce.org/licenses/audit
 
+    version(
+        "4.20.10",
+        sha256="a5a32b51028dc821155e44cdec025fe70398bae193c619ae6ba8b1babf6f49f1",
+        url="https://archive.xfce.org/src/xfce/thunar/4.20/thunar-4.20.10.tar.bz2",
+    )
     version("4.18.0", sha256="d1f4b080c97b9e390eff199aaaac7562fb20f031686f8d5ee5207e953bfc2feb")
     version("4.16.0", sha256="6277c448116a91ebfa564972645d8d79ef69864992a02bb164b7b13f98fdfd9b")
 
@@ -34,7 +39,10 @@ class Thunar(AutotoolsPackage):
     extendable = True
 
     # Base requirements
-    depends_on("intltool@0.39.0:", type="build")
+    depends_on("c", type="build")
+    depends_on("intltool@0.39.0:", when="@:4.18", type="build")
+    depends_on("gettext", when="@4.20:", type=("build", "link"))
+    depends_on("pkgconfig", when="@4.20:", type="build")
     with default_args(type=("build", "link", "run")):
         depends_on("libxfce4util")
         depends_on("xfconf")
@@ -44,11 +52,21 @@ class Thunar(AutotoolsPackage):
         depends_on("glib@2:")
         depends_on("gtkplus@3:")
         depends_on("libexif", when="+exif")
-        depends_on("dbus-glib", when="+gdbus")
+        depends_on("dbus-glib", when="@:4.18 +gdbus")
         depends_on("libnotify", when="+libnotify")
         depends_on("libjpeg", when="+jpeg")
         depends_on("freetype", when="+freetype")
-        depends_on("startup-notification", when="+notifications")
+        depends_on("startup-notification", when="@:4.18 +notifications")
+        with when("@4.20:"):
+            depends_on("exo@4.19:")
+            depends_on("gdk-pixbuf@2.42.8:")
+            depends_on("glib@2.72:")
+            depends_on("libgudev@145:", when="platform=linux")
+            depends_on("libxfce4ui@4.17.6:")
+            depends_on("libxfce4util@4.17.2:")
+            depends_on("pango@1.38:")
+            depends_on("xfconf@4.12:")
+            depends_on("gobject-introspection@1.72:", when="+introspection")
         with when("+introspection"):
             depends_on("libxfce4util+introspection")
             depends_on("libxfce4ui+introspection")
@@ -70,8 +88,11 @@ class Thunar(AutotoolsPackage):
     def configure_args(self):
         args = []
         args += self.enable_or_disable("introspection")
-        args += self.enable_or_disable("notifications")
-        args += self.enable_or_disable("exif")
+        if self.spec.satisfies("@4.20:"):
+            args += self.enable_or_disable("notifications", variant="libnotify")
+        else:
+            args += self.enable_or_disable("notifications")
+            args += self.enable_or_disable("exif")
         args += self.enable_or_disable("gio-unix")
         args += ["--with-custom-thunarx-dirs-enabled"]
         return args

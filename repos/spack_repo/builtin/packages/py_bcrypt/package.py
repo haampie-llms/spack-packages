@@ -15,6 +15,11 @@ class PyBcrypt(PythonPackage):
 
     license("Apache-2.0")
 
+    version(
+        "5.1.0",
+        sha256="2af663381d5f8846b05b05b375ec6f86f6d483990f4b902e95cf287ed86a8e77",
+        url="https://files.pythonhosted.org/packages/56/71/ec2b7986aa3de83aa66d64a7e7d151efef639fba5d731b6cb2001d141b3b/bcrypt-5.1.0.tar.gz",
+    )
     version("3.2.0", sha256="da18f9af11ec41c57daf3758f9d21bd90292c0cdb2a7ea4e6b803f39e753c350")
     version("3.1.7", sha256="3f7784000846dd85fd626c2cf50065f5078dd76b68f6bd7ba3f132b691035ff4")
     version("3.1.6", sha256="169d3e6edbf8717e8856748b72fb02abe8ce8e0b65d733b1509ae9942e77f2a9")
@@ -22,9 +27,17 @@ class PyBcrypt(PythonPackage):
 
     depends_on("c", type="build")  # generated
 
+    depends_on("python@3.9:", when="@5.1:", type=("build", "run"))
+    depends_on("python@3.8:", when="@5:", type=("build", "run"))
     depends_on("python@3.6:", when="@3.2:", type="build")
     depends_on("python@2.7:2,3.4:", when="@3.1.6:", type="build")
+    depends_on("py-setuptools@70.1:", when="@5.1:", type="build")
+    depends_on("py-setuptools@42:", when="@5:", type="build")
+    depends_on("py-setuptools-rust@1.7:", when="@5:", type="build")
+    depends_on("py-wheel", when="@5.0", type="build")
+    depends_on("rust@1.85:", when="@5.1:", type="build")
+    depends_on("rust@1.74:", when="@5:", type="build")
     depends_on("py-setuptools@40.8:", when="@3.1.7:", type="build")
     depends_on("py-setuptools", type="build")
-    depends_on("py-cffi@1.1:", type=("build", "run"))
-    depends_on("py-six@1.4.1:", type=("build", "run"))
+    depends_on("py-cffi@1.1:", when="@:3", type=("build", "run"))
+    depends_on("py-six@1.4.1:", when="@:3", type=("build", "run"))

@@ -27,6 +27,7 @@ class Libxtst(AutotoolsPackage, XorgPackage):
 
     maintainers("wdconinc")
 
+    version("1.2.6", sha256="f30f2d4f8370077de9f35220a539bf34c042ca02a55669a4d8f345c661ce7839")
     version("1.2.5", sha256="244ba6e1c5ffa44f1ba251affdfa984d55d99c94bb925a342657e5e7aaf6d39c")
     version("1.2.4", sha256="01366506aeb033f6dffca5326af85f670746b0cabbfd092aabefb046cf48c445")
     version("1.2.3", sha256="a0c83acce02d4923018c744662cb28eb0dbbc33b4adc027726879ccf68fbc2c2")
@@ -34,6 +35,7 @@ class Libxtst(AutotoolsPackage, XorgPackage):
 
     depends_on("c", type="build")
 
+    depends_on("libx11@1.6:", when="@1.2.3:")
     depends_on("libx11")
     depends_on("libxext@1.0.99.4:")
     depends_on("libxi")

@@ -16,6 +16,7 @@ class PySqlalchemy(PythonPackage):
 
     license("MIT")
 
+    version("2.1.10", sha256="fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182")
     version("2.0.49", sha256="d15950a57a210e36dd4cec1aac22787e2a4d57ba9318233e2ef8b2daf9ff2d5f")
     version("2.0.43", sha256="788bfcef6787a7764169cfe9859fe425bf44559619e1d9f56f5bddf2ebf6f417")
     version("2.0.19", sha256="77a14fa20264af73ddcdb1e2b9c5a829b8cc6b8304d0f093271980e36c200a3f")
@@ -45,15 +46,19 @@ class PySqlalchemy(PythonPackage):
     )
 
     with default_args(type="build"):
+        depends_on("c", when="@2:")
+        depends_on("py-setuptools@77.0.3:", when="@2.1:")
         depends_on("py-setuptools@61:", when="@2.0.33:")
         depends_on("py-setuptools@47:", when="@2:")
         depends_on("py-setuptools")
         depends_on("py-cython@0.29.24:", when="@2:")
+        depends_on("py-cython@3.3:", when="@2.1:")
 
     with default_args(type=("build", "run")):
+        depends_on("python@3.11:", when="@2.1:")
         depends_on("py-importlib-metadata", when="@1.4.0: ^python@:3.7")
-        depends_on("py-greenlet@1:", when="@2.0.40:")
-        depends_on("py-greenlet", when="@1.4.0:")
+        depends_on("py-greenlet@1:", when="@2.0.40:2.0")
+        depends_on("py-greenlet", when="@1.4.0:2.0")
         depends_on("py-typing-extensions@4.6.0:", when="@2.0.25:")
         depends_on("py-typing-extensions@4.2.0:", when="@2:")
 
