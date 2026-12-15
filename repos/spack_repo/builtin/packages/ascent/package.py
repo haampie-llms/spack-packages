@@ -212,6 +212,8 @@ class Ascent(CMakePackage, CudaPackage, ROCmPackage):
         extends("python")
         depends_on("py-numpy", type=("build", "link", "run"))
         depends_on("py-pip", type="build")
+        # https://github.com/Alpine-DAV/ascent/pull/1810
+        depends_on("py-pip@:26.2", when="@0.9.3:0.9.6", type="build")
         depends_on("py-wheel", when="@0.9.4:", type="build")
         depends_on("py-setuptools", type="build")
 
