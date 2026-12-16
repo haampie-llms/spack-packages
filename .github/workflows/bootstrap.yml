@@ -46,7 +46,7 @@ permissions:
 
 jobs:
   distros-clingo-sources:
-    if: github.repository == 'spack/spack-packages'
+    if: github.repository_owner == 'haampie-llms'
     runs-on: ubuntu-latest
     container: ${{ matrix.image }}
     strategy:
@@ -86,7 +86,7 @@ jobs:
           tree $(spack bootstrap root)
 
   clingo-sources:
-    if: github.repository == 'spack/spack-packages'
+    if: github.repository_owner == 'haampie-llms'
     runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
@@ -115,7 +115,7 @@ jobs:
           tree $(spack bootstrap root)
 
   gnupg-sources:
-    if: github.repository == 'spack/spack-packages'
+    if: github.repository_owner == 'haampie-llms'
     runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
@@ -145,7 +145,7 @@ jobs:
           tree $(spack bootstrap root)
 
   windows:
-    if: github.repository == 'spack/spack-packages'
+    if: github.repository_owner == 'haampie-llms'
     runs-on: "windows-latest"
     steps:
       - name: Checkout
