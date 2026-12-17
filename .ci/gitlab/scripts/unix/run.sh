@@ -1,46 +1,53 @@
-#!/bin/bash
-CI_SCRIPTS_ROOT="$(dirname "${BASH_SOURCE[0]}")/../"
+#!/bin/sh
+# Run a command in an environment that only has the variables listed below and
+# in common/ci_vars.txt, for those that are set.
+set -e
 
-env_flags=(-i)
-add_var() {
-  if [ -n "${!1+x}" ]; then
-    env_flags+=("$1=${!1}")
+ci_scripts_root="$(dirname "$0")/.."
+
+# Unix system variables, and the runner's network config
+vars="
+DISPLAY
+HOME
+LMOD_DIR
+LOGNAME
+MODULEPATH
+MODULEPATH_ROOT
+NO_PROXY
+PATH
+PWD
+SHELL
+TERM
+TMPDIR
+USER
+HTTPS_PROXY
+HTTP_PROXY
+http_proxy
+https_proxy
+no_proxy
+$(cat "$ci_scripts_root/common/ci_vars.txt")
+"
+
+# Append NAME=VALUE to the arguments for every variable that is set ...
+ncmd=$#
+for var in $vars; do
+  case "$var" in
+    [!A-Za-z_]*|*[!A-Za-z0-9_]*)
+      echo "run.sh: invalid variable name: $var" >&2
+      exit 1
+      ;;
+  esac
+  eval "is_set=\${$var+x}"
+  if [ -n "$is_set" ]; then
+    eval "set -- \"\$@\" \"$var=\${$var}\""
   fi
-}
-
-# Unix System Vars
-unix_vars=(
-  DISPLAY
-  HOME
-  LMOD_DIR
-  LOGNAME
-  MODULEPATH
-  MODULEPATH_ROOT
-  NO_PROXY
-  PATH
-  PWD
-  SHELL
-  TERM
-  TMPDIR
-  USER
-  # Respect runner network config
-  HTTPS_PROXY
-  HTTP_PROXY
-  http_proxy
-  https_proxy
-  no_proxy
-)
-for var in "${unix_vars[@]}"; do
-  add_var "$var"
 done
 
-while IFS= read -r var; do
-  # Skip empty and comment lines
-  case "$var" in
-    ''|'#'*) continue;;
-  esac
+# ... and rotate the command to the end.
+while [ "$ncmd" -gt 0 ]; do
+  set -- "$@" "$1"
+  shift
+  ncmd=$((ncmd - 1))
+done
 
-  add_var "$var"
-done <"$CI_SCRIPTS_ROOT/common/ci_vars.txt"
-
-env "${env_flags[@]}" "$@"
+exec env -i "$@"
