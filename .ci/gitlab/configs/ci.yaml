@@ -16,11 +16,9 @@ ci:
         - spack repo list
         - spack compiler list
       - - mkdir -p "${SPACK_ARTIFACTS_ROOT}/user_data"
-        # AWS runners mount E4S public key (verification), UO runners mount public/private (signing/verification)
-      - - k="$CI_GPG_KEY_ROOT/e4s.gpg"; if [ -r "$k" ]; then spack gpg trust -y "$k"; fi
-        # UO runners mount intermediate ci public key (verification), AWS runners mount public/private (signing/verification)
-        - k="$CI_GPG_KEY_ROOT/intermediate_ci_signing_key.gpg"; if [ -r "$k" ]; then spack gpg trust -y "$k"; fi
-        - k="$CI_GPG_KEY_ROOT/spack_public_key.gpg"; if [ -r "$k" ]; then spack gpg trust -y "$k"; fi
+        # e4s: AWS runners mount E4S public key (verification), UO runners mount public/private (signing/verification)
+        # intermediate_ci_signing_key, spack_public_key: UO runners mount intermediate ci public key (verification), AWS runners mount public/private (signing/verification)
+      - - for k in e4s intermediate_ci_signing_key spack_public_key; do if [ -r "$CI_GPG_KEY_ROOT/$k.gpg" ]; then spack gpg trust -y "$CI_GPG_KEY_ROOT/$k.gpg"; fi; done
       script::
         # Optional runner-local cache (unsigned in PRs); not for tutorial, where a local hit skips the push to its isolated mirror
       - - if [ -n "$SPACK_EXTRA_MIRROR" ] && [ "$SPACK_CI_STACK_NAME" != "tutorial" ]; then spack mirror add --type binary ${PR_TARGET_REF_NAME:+--unsigned} local "${SPACK_EXTRA_MIRROR}/${PR_TARGET_REF_NAME:-$CI_COMMIT_REF_NAME}"; fi
@@ -118,4 +116,4 @@ ci:
       - - . "${SPACK_CI_SPACK_ROOT}/share/spack/setup-env.sh"
         - spack --version
         - spack arch
-      - - export SPACK_CI_SCRIPTS="${SPACK_CI_PACKAGES_ROOT}/.ci/gitlab/scripts/"
+      - - export SPACK_CI_SCRIPTS="${SPACK_CI_PACKAGES_ROOT}/.ci/gitlab/scripts"

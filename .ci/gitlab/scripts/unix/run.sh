@@ -3,8 +3,6 @@
 # in common/ci_vars.txt, for those that are set.
 set -e
 
-ci_scripts_root="$(dirname "$0")/.."
-
 # Unix system variables, and the runner's network config
 vars="
 DISPLAY
@@ -25,29 +23,12 @@ HTTP_PROXY
 http_proxy
 https_proxy
 no_proxy
-$(cat "$ci_scripts_root/common/ci_vars.txt")
+$(cat "$(dirname "$0")/../common/ci_vars.txt")
 "
 
-# Append NAME=VALUE to the arguments for every variable that is set ...
-ncmd=$#
+# Prepend NAME=VALUE to the command for every variable that is set
 for var in $vars; do
-  case "$var" in
-    [!A-Za-z_]*|*[!A-Za-z0-9_]*)
-      echo "run.sh: invalid variable name: $var" >&2
-      exit 1
-      ;;
-  esac
-  eval "is_set=\${$var+x}"
-  if [ -n "$is_set" ]; then
-    eval "set -- \"\$@\" \"$var=\${$var}\""
-  fi
-done
-
-# ... and rotate the command to the end.
-while [ "$ncmd" -gt 0 ]; do
-  set -- "$@" "$1"
-  shift
-  ncmd=$((ncmd - 1))
+  eval "[ -z \"\${$var+x}\" ] || set -- \"$var=\${$var}\" \"\$@\""
 done
 
 exec env -i "$@"
