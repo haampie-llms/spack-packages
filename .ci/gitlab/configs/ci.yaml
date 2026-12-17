@@ -27,11 +27,10 @@ ci:
         - spack config blame mirrors
         - spack spec "/${SPACK_JOB_SPEC_DAG_HASH}"
       - - >-
-          "${SPACK_CI_SCRIPTS}/unix/tee.sh"
-          "${SPACK_ARTIFACTS_ROOT}/user_data/pipeline_out.txt"
-          "${SPACK_ARTIFACTS_ROOT}/user_data/pipeline_err.txt"
-          "${SPACK_CI_SCRIPTS}/unix/run.sh"
-          spack --color=always ci rebuild --no-push -j "${SPACK_BUILD_JOBS}" --tests --timeout 300
+          { "${SPACK_CI_SCRIPTS}/unix/run.sh" spack --color=always ci rebuild --no-push -j "${SPACK_BUILD_JOBS}" --tests --timeout 300 2>&1
+          || echo "$?" > rebuild_status; }
+          | tee "${SPACK_ARTIFACTS_ROOT}/user_data/pipeline_out.txt"
+        - if [ -f rebuild_status ]; then exit "$(cat rebuild_status)"; fi
         # Only try to push if the spec is found
         - if spack find "/${SPACK_JOB_SPEC_DAG_HASH}"; then spack buildcache push --only package --private buildcache-destination "/${SPACK_JOB_SPEC_DAG_HASH}"; fi
       after_script:
