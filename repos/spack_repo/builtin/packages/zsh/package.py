@@ -41,15 +41,18 @@ class Zsh(AutotoolsPackage):
 
     depends_on("c", type="build")  # generated
 
-    depends_on("pcre")
+    depends_on("pcre", when="@:5.9.0")
+    depends_on("pcre2", when="@5.9.1:")
     depends_on("ncurses")
 
     conflicts("+lmod", when="~etcdir", msg="local etc required to setup env for lmod")
 
     patch("pointer-types.patch", when="@5.6.2:5.8.1,=5.9")
+    # fixed in 5.9.3
+    patch("pcre2-newline.patch", when="@5.9.1:5.9.2")
 
     def configure_args(self):
-        args = []
+        args = ["--enable-pcre"]
 
         if "+skip-tcsetpgrp-test" in self.spec:
             # assert that we have a functional tcsetpgrp

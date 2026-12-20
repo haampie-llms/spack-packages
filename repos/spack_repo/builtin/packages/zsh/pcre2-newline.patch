@@ -1,0 +1,16 @@
+From https://github.com/zsh-users/zsh/commit/3702a0ff84f6d1abd48180954445a5be3d0082ff
+
+diff --git a/Src/Modules/pcre.c b/Src/Modules/pcre.c
+index 98b52f8de96c19fc321573743c18c4a398820e92..c9f7045ec515626da66a15405c0af06871ca5129 100644
+--- a/Src/Modules/pcre.c
++++ b/Src/Modules/pcre.c
+@@ -35,6 +35,9 @@
+ 
+ /**/
+ #if defined(HAVE_PCRE2_COMPILE_8) && defined(HAVE_PCRE2_H)
++
++#undef newline /* may be defined in term.h, used as parameter in pcre2.h */
++
+ #define PCRE2_CODE_UNIT_WIDTH 8
+ #include <pcre2.h>
+ 
