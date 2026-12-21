@@ -21,3 +21,7 @@ class PyIjson(PythonPackage):
 
     depends_on("python@3.9:", type=("build", "run"))
     depends_on("py-setuptools@77:", type="build")
+    depends_on("yajl@2:")
+
+    def setup_build_environment(self, env: EnvironmentModifications) -> None:
+        env.set("IJSON_BUILD_YAJL2C", "1")
