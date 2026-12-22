@@ -33,8 +33,7 @@ class PyUvBuild(PythonPackage):
         depends_on("rust@1.92:", when="@0.10.10:")
         depends_on("rust@1.86:")
 
-        # otherwise: libbz2.so.1.0 => not found
-        depends_on("c", when="@:0.11")
+        depends_on("c")
 
     depends_on("bzip2", when="@:0.11")
     depends_on("xz", when="@:0.11")
