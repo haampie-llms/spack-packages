@@ -30,6 +30,7 @@ class PyBlosc2(PythonPackage):
     depends_on("py-numpy@1.20.3:", type=("build", "link", "run"))
     depends_on("py-ndindex@1.4:", when="@2.2:", type=("build", "run"))
     depends_on("py-msgpack", type=("build", "run"))
+    depends_on("py-numexpr", when="@2.6:", type=("build", "run"))
     depends_on("py-py-cpuinfo", when="@2.2:", type=("build", "run"))
     depends_on("c-blosc2", type="link")
 
