@@ -19,4 +19,10 @@ class Pystring(CMakePackage):
     version("1.1.4", sha256="49da0fe2a049340d3c45cce530df63a2278af936003642330287b68cefd788fb")
 
     # Core dependencies
+    depends_on("cxx", type="build")
     depends_on("cmake@3.27.9:", type="build")
+
+    @run_after("install", when="@:1.1")
+    def install_header(self):
+        mkdirp(self.prefix.include.pystring)
+        install(join_path(self.stage.source_path, "pystring.h"), self.prefix.include.pystring)
