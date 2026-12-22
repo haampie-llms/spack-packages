@@ -19,14 +19,19 @@ class Openimageio(CMakePackage):
 
     version("2.5.15.0", sha256="7779ef2c3d03c5ed95e13ff292de85c3f8cee301cd46baad0d2dc83c93bfe85c")
 
+    depends_on("c", type="build")
     depends_on("cxx", type="build")
 
     # Core dependencies
-    depends_on("cmake@3.2.2:", type="build")
+    depends_on("cmake@3.15:", type="build")
     depends_on("boost+atomic+filesystem+thread+chrono@1.53:")
     depends_on("libtiff@4.0:")
     depends_on("openexr@3.1:")
     depends_on("libpng@1.6:")
+    depends_on("zlib-api")
+    depends_on("jpeg")
+    depends_on("robin-map")
+    depends_on("fmt@7:")
 
     # Optional dependencies
     variant("ffmpeg", default=False, description="Support video frames")
@@ -52,8 +57,32 @@ class Openimageio(CMakePackage):
         return f"https://github.com/AcademySoftwareFoundation/OpenImageIO/archive/refs/tags/Release-{version}.tar.gz"
 
     def cmake_args(self):
-        args = ["-DUSE_FFMPEG={0}".format("ON" if "+ffmpeg" in self.spec else "OFF")]
-        args += ["-DUSE_OPENJPEG={0}".format("ON" if "+jpeg2k" in self.spec else "OFF")]
-        args += ["-DUSE_PYTHON={0}".format("ON" if "+python" in self.spec else "OFF")]
-        args += ["-DUSE_QT={0}".format("ON" if "+qt" in self.spec else "OFF")]
+        args = [
+            self.define_from_variant("USE_FFMPEG", "ffmpeg"),
+            self.define_from_variant("USE_OPENJPEG", "jpeg2k"),
+            self.define_from_variant("USE_PYTHON", "python"),
+            self.define_from_variant("USE_QT", "qt"),
+            self.define_from_variant("USE_OPENCOLORIO", "ocio"),
+            self.define("BUILD_MISSING_DEPS", False),
+            self.define("BUILD_MISSING_ROBINMAP", False),
+            self.define("BUILD_MISSING_FMT", False),
+            self.define("OpenImageIO_BUILD_TESTS", self.run_tests),
+            self.define("BUILD_DOCS", False),
+            self.define("USE_CCACHE", False),
+        ]
+        for pkg in (
+            "BZIP2",
+            "DCMTK",
+            "FREETYPE",
+            "GIF",
+            "LIBHEIF",
+            "LIBRAW",
+            "NUKE",
+            "OPENCV",
+            "OPENVDB",
+            "PTEX",
+            "TBB",
+            "WEBP",
+        ):
+            args.append(self.define(f"USE_{pkg}", False))
         return args
