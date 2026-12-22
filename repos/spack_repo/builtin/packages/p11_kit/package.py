@@ -25,6 +25,24 @@ class P11Kit(AutotoolsPackage):
     version("0.23.20", sha256="8f6116f34735f6902e9db461c5dbe3e7e25b5cb8c38f42ea2a5aede1cf693749")
     version("0.23.19", sha256="c27921404e82244d97b27f46bae654e5814b5963e0ce3c75ad37007ded46f700")
 
+    variant(
+        "certs",
+        default="mozilla",
+        values=("mozilla", "system", "none"),
+        multi=False,
+        description="Choose Mozilla certificates, system certificates, or no default certificates",
+    )
+
+    depends_on("ca-certificates-mozilla", type="run", when="certs=mozilla")
+
+    def configure_args(self):
+        if self.spec.satisfies("certs=mozilla"):
+            pem = join_path(self.spec["ca-certificates-mozilla"].prefix.share, "cacert.pem")
+            return [f"--with-trust-paths={pem}"]
+        if self.spec.satisfies("certs=none"):
+            return ["--without-trust-paths"]
+        return []
+
     depends_on("c", type="build")  # generated
 
     depends_on("autoconf", type="build")
