@@ -16,13 +16,34 @@ class PerlBioEnsemblVariation(Package):
 
     license("APACHE-2.0", checked_by="teaguesterling")
 
-    for vers, sha in [
-        ("113", "6e930e34ecf524a635c848636e1b479eba9102b3a386f49597640571c25e9e94"),
-        ("112", "ad75ff0a9efbf2d5c10ab5087d414bac685819664d01fbe4a9765393bd742a7c"),
-        ("111", "b2171b3f5f82a2b7e849c0ec8dc254f4bace4b3faba1b3ab75c5eea596e33bef"),
-        ("110", "210d627dcb867d9fda3a0d94428da256f394c32e34df5171b9b9e604507e1f05"),
+    # The release branches still receive commits, so download a fixed commit
+    for vers, commit, sha in [
+        (
+            "113",
+            "ef88b2df3871cdb3161cb0645437a6e85ce80ec0",
+            "a5d5fed2f9e7f885914081abadcbc4d1b1422aa176d6d7e15e03093c00156d09",
+        ),
+        (
+            "112",
+            "491cf21d9feeb63bb5a87529b6770ed72fa55861",
+            "f42950ca8886426dd4b16031ae10833d758e07f8a2be96c095b687a5723dee7e",
+        ),
+        (
+            "111",
+            "c177b94808c70b98444199a0d4e6f5f200e33084",
+            "f7bef3454b742a6c77c9e7d28986654ec5996d3d2e4eaf4009c8e16ed3da01a8",
+        ),
+        (
+            "110",
+            "93ed352deca5e38357b1403b79e284e5a11dc34d",
+            "d014cf7d4286225fff69b14eaff75975fa3835fd2c0063ef092862c3e1397c39",
+        ),
     ]:
-        version(vers, sha256=sha)
+        version(
+            vers,
+            sha256=sha,
+            url=f"https://github.com/Ensembl/ensembl-variation/archive/{commit}.zip",
+        )
         depends_on(f"perl-bio-ensembl@{vers}", when=f"@{vers}")
         depends_on(f"perl-bio-ensembl-io@{vers}", when=f"@{vers}+tools", type="run")
         depends_on(f"perl-bio-ensembl-funcgen@{vers}", when=f"@{vers}", type="run")
