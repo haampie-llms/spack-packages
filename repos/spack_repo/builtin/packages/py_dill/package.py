@@ -37,6 +37,7 @@ class PyDill(PythonPackage):
     depends_on("python@3.7:", when="@0.3.6:", type=("build", "run"))
     depends_on("python@3.8:", when="@0.3.8:", type=("build", "run"))
     depends_on("python@3.9:", when="@0.4.1:", type=("build", "run"))
+    depends_on("python@:3.14", when="@:0.4.1", type=("build", "run"))
     depends_on("py-setuptools@42:", when="@0.3.5.1:", type="build")
     depends_on("py-setuptools@0.6:", type="build")
 
