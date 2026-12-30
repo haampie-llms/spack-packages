@@ -62,6 +62,9 @@ class Munge(AutotoolsPackage):
         localstatedir = self.spec.variants["localstatedir"].value
         if localstatedir != "PREFIX/var":
             args.append("--localstatedir={0}".format(localstatedir))
+        if self.spec.satisfies("@0.5.14:"):
+            # otherwise it depends on the host whether munge.pc is installed
+            args.append(f"--with-pkgconfigdir={self.prefix.lib.pkgconfig}")
         return args
 
     def install(self, spec, prefix):
