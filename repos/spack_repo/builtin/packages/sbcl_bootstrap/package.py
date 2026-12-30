@@ -93,6 +93,8 @@ class SbclBootstrap(Package):
                         when="@{0}".format(ver),
                     )
 
+    depends_on("gmake", type="build")
+
     supported_sysinfo_msg = (
         "Not a supported platform. See https://www.sbcl.org/platform-table.html"
     )
