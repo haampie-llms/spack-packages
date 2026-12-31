@@ -707,6 +707,7 @@ with '-Wl,-commons,use_dylibs' and without
     depends_on("automake @1.13.4:", type="build", when="@5.0.0:,main")
     depends_on("libtool @2.4.2:", type="build", when="@5.0.0:,main")
 
+    depends_on("findutils", type="build", when="@:4")
     depends_on("perl", type="build")
     depends_on("pkgconfig", type="build")
     # Based on https://docs.open-mpi.org/en/v5.0.x/developers/prerequisites.html#flex
