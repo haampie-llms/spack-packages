@@ -26,6 +26,7 @@ class PyQiskit(PythonPackage):
     version("1.4.6", sha256="e004df4eb0a4bba61e75e6b1d71813341b35f04ccb49673fe62df3ff7f79ba2b")
 
     with default_args(type="build"):
+        depends_on("c")
         depends_on("py-setuptools@77.0:")
         depends_on("py-setuptools-rust@1.13.0:")
 
