@@ -34,6 +34,7 @@ class PyMayavi(PythonPackage):
     depends_on("py-pygments", type=("build", "run"))
     depends_on("py-traits@6:", when="@4.7.2:", type=("build", "run"))
     depends_on("py-traits@4.6:", type=("build", "run"))
+    depends_on("py-traitsui@:7", when="@:4.8.1", type=("build", "run"))
     depends_on("py-traitsui@7:", when="@4.7.2:", type=("build", "run"))
     depends_on("py-traitsui@6:", type=("build", "run"))
     depends_on("vtk+python", type=("build", "run"))
