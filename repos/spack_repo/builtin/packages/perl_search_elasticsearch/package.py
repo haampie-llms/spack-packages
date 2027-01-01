@@ -17,6 +17,7 @@ class PerlSearchElasticsearch(PerlPackage):
 
     license("Apache-2.0")
 
+    version("8.12", sha256="02769df0ec74deace9b4f07e5a596c110830872dff162af1452b633c1332fda9")
     version("8.00", sha256="4b95357072b7432e02cc9ef897881976650e03030c15ec752789299284ce30ab")
 
     depends_on("perl-any-uri-escape", type=("build", "run", "test"))
