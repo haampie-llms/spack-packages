@@ -18,6 +18,7 @@ class ChezScheme(AutotoolsPackage):
     license("Apache-2.0", checked_by="Buldram")
 
     version("main", branch="main", submodules=True)
+    version("10.4.1", sha256="2e74952db7bc177f0c3602e2217a341ba677d733eec4cd7726418c3a4e1ef308")
     version("10.1.0", sha256="9181a6c8c4ab5e5d32d879ff159d335a50d4f8b388611ae22a263e932c35398b")
     version("10.0.0", sha256="d37199012b5ed1985c4069d6a87ff18e5e1f5a2df27e402991faf45dc4f2232c")
 
@@ -29,14 +30,13 @@ class ChezScheme(AutotoolsPackage):
 
     depends_on("c", type="build")
     depends_on("zuo", type="build", when="@10.1.0:")
-    depends_on("lz4", type="build")
-    depends_on("zlib-api", type="build")
-    depends_on("uuid", type="build")
+    depends_on("lz4")
+    depends_on("zlib-api")
     depends_on("uuid", type="link", when="platform=windows")
     depends_on("libffi", type="link", when="+libffi")
     depends_on("iconv", type="link", when="+iconv")
     depends_on("ncurses", type="link", when="+curses")
-    depends_on("libx11", type="build", when="+x11")
+    depends_on("libx11", when="+x11")
 
     conflicts("^[virtuals=iconv] libiconv", when="platform=linux")
     conflicts("+iconv", when="platform=windows")
