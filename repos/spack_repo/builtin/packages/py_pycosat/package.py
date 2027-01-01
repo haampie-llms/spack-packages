@@ -20,7 +20,14 @@ class PyPycosat(PythonPackage):
 
     license("MIT")
 
+    version("0.6.6", sha256="a376cfae20b16fcfbef24bf3c047a8a294c35032bb051fa98842c12bbab6f0ff")
     version("0.6.3", sha256="4c99874946a7e939bb941bbb019dd2c20e6068e3107c91366e7779c69d70e0ed")
+
+    depends_on("c", type="build")
 
     # pip silently replaces distutils with setuptools
     depends_on("py-setuptools", type="build")
+
+    def url_for_version(self, version):
+        ext = "tar.gz" if version >= Version("0.6.6") else "zip"
+        return f"https://files.pythonhosted.org/packages/source/p/pycosat/pycosat-{version}.{ext}"
