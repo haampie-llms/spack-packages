@@ -41,6 +41,7 @@ class PyTraitsui(PythonPackage):
     depends_on("py-pyface@7.3:", when="@7.3:", type=("build", "run"))
     depends_on("py-pyface@7.1:", when="@7.1:", type=("build", "run"))
     depends_on("py-pyface@6:", type=("build", "run"))
+    depends_on("py-pyface@:7", when="@:7", type=("build", "run"))
     depends_on("py-six", when="@:6", type=("build", "run"))
 
     conflicts("backend=pyside2", when="@:7.0")
