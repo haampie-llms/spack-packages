@@ -21,6 +21,7 @@ class PyTensorboard(PythonPackage):
     license("Apache-2.0")
     maintainers("aweits")
 
+    version("2.22.0", sha256="ae3fd7746625789a96376b9b64118d2746f5fefe608d09b87f1f0df9a0886f34")
     version("2.21.0", sha256="7279316dcb6bd5bc391d623dea841531299cde1887310e8133bc34a996d32255")
     version("2.20.0", sha256="9dc9f978cb84c0723acf9a345d96c184f0293d18f166bb8d59ee098e6cfaaba6")
     version("2.19.0", sha256="5e71b98663a641a7ce8a6e70b0be8e1a4c0c45d48760b076383ac4755c35b9a0")
