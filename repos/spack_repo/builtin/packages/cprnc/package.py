@@ -16,6 +16,7 @@ class Cprnc(CMakePackage):
 
     maintainers("jedwards4b", "billsacks")
 
+    version("1.1.7", sha256="36c438b66b86908503b2e844fda3aa1c3c5834fb6aac0b5d0a432e05702b9373")
     version("1.0.8", sha256="94ee3b4e724bc06161e576d45f34401f1452acf738803528cb80726eed230cae")
     version("1.0.3", sha256="3e7400f9a13d5de01964d7dd95151d08e6e30818d2a1efa9a9c7896cf6646d69")
     version("1.0.2", sha256="02edfa8050135ac0dc4a74aea05d19b0823d769b22cafa88b9352e29723d4179")
@@ -24,9 +25,11 @@ class Cprnc(CMakePackage):
 
     depends_on("c", type="build")
     depends_on("fortran", type="build")
+    depends_on("perl", type="build")
 
     depends_on("netcdf-fortran")
     depends_on("cmake@3:", type="build")
+    depends_on("cmake@3.14:", type="build", when="@1.0.8:")
 
     # Still need a patch for 1.0.8 ...
     patch("install_rpath.patch", when="@:1.0.7")
