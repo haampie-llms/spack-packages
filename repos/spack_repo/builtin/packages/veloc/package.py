@@ -21,6 +21,7 @@ class Veloc(CMakePackage):
     license("MIT")
 
     version("main", branch="main")
+    version("1.8", sha256="72d18487b7a42a1dbb9e4585275d4d956b2f4d75b181fbcf8290324d217c6c8d")
     version("1.7", sha256="ca50cb300830ea7f7e5679d32e3671ce4ea250eac384e7231def8dbb90e0cf31")
     version("1.6", sha256="451b46ad13e360270044c0dba09d8e4fbd64149f8e8d71310fdb520424c5eeaa")
     version("1.5", sha256="892f3623c73254d40fbbb8cbc3056219a31510e37aae2ede4100c04743701a5c")
@@ -42,6 +43,7 @@ class Veloc(CMakePackage):
     depends_on("axl@0.5.0:", when="@1.6:")
     depends_on("openssl")
     depends_on("cmake@3.10:", type="build")
+    depends_on("cmake@3.14:", type="build", when="@1.7:")
 
     def flag_handler(self, name, flags):
         flags = list(flags)
