@@ -19,6 +19,7 @@ class Openfst(AutotoolsPackage):
 
     license("Apache-2.0")
 
+    version("1.8.5", sha256="895f98d04e98815b6c5c6b94427d112300f2996f14687b2a2bd536d9bd0ff7ec")
     version("1.8.2", sha256="de987bf3624721c5d5ba321af95751898e4f4bb41c8a36e2d64f0627656d8b42")
     version("1.8.1", sha256="24fb53b72bb687e3fa8ee96c72a31ff2920d99b980a0a8f61dda426fca6713f0")
     version("1.7.9", sha256="9319aeb31d1e2950ae25449884e255cc2bc9dfaf987f601590763e61a10fbdde")
@@ -45,6 +46,7 @@ class Openfst(AutotoolsPackage):
     variant("far", default=False, description="Enable FAR support")
     variant("python", default=False, description="Enable python extension")
 
+    depends_on("c", type="build")
     depends_on("cxx", type="build")  # generated
 
     depends_on("python@3.6:", when="+python")
