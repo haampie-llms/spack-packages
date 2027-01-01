@@ -20,6 +20,7 @@ class Cddlib(AutotoolsPackage):
     license("GPL-2.0-or-later")
 
     maintainers("NessieCanCode")
+    version("0.94n", sha256="b87ee07ba2c1d0ab92a3e4eccacdf568f981a095a392e3b9efd7e7e4a9e125b1")
     version("0.94m", sha256="70dffdb3369b8704dc75428a1b3c42ab9047b81ce039f12f427e2eb2b1b0dee2")
     version("0.94h", sha256="7382782c3834214b022c8b2898ed775a7bf915f2cb2acb73fa045d6fd9a3de33")
 
@@ -30,8 +31,8 @@ class Cddlib(AutotoolsPackage):
     depends_on("gmp", when="@0.94h")
 
     def url_for_version(self, version):
-        if self.spec.satisfies("@:0.94i"):
+        if version <= Version("0.94i"):
             url = "https://github.com/cddlib/cddlib/archive/refs/tags/{0}.tar.gz"
-        elif self.spec.satisfies("@0.94j:"):
+        else:
             url = "https://github.com/cddlib/cddlib/releases/download/{0}/cddlib-{0}.tar.gz"
         return url.format(version.dotted)
