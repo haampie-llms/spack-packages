@@ -19,13 +19,16 @@ class Seqan(CMakePackage):
 
     license("BSD-3-Clause")
 
+    version("2.5.3", sha256="b6cd1749eeb1e179cc9156f952cc60a445e0f05dcc20ff689255b102db501252")
     version("2.4.0", sha256="d7084d17729214003e84818e0280a16f223c8f1c6a30eeef040c27e0c0047bd7")
 
     depends_on("cxx", type="build")  # generated
 
     depends_on("cmake@3.4.0:", type="build")
+    depends_on("cmake@3.12:", type="build", when="@2.5:")
     depends_on("python@2.7.0:", type="build")
-    depends_on("py-nose", type="build")
+    depends_on("python@3:", type="build", when="@2.5:")
+    depends_on("py-nose", type="build", when="@:2.4")
     depends_on("py-sphinx", type="build")
     depends_on("boost+exception+math+serialization+container", type=("build", "link"))
     depends_on("zlib-api", type=("build", "link"))
