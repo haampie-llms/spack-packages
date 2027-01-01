@@ -31,9 +31,11 @@ class KimApi(CMakePackage):
 
     maintainers("ellio167")
 
-    license("CDDL-1.0")
+    license("LGPL-2.1-or-later", when="@2.3:")
+    license("CDDL-1.0", when="@:2.2")
 
     version("develop", branch="devel")
+    version("2.4.2", sha256="1710bd6ceaea093062e000d2308719c51cc0a2d2def1bdcb0a03df8ed867b11f")
     version("2.2.1", sha256="1d5a12928f7e885ebe74759222091e48a7e46f77e98d9147e26638c955efbc8e")
     version("2.1.3", sha256="88a5416006c65a2940d82fad49de0885aead05bfa8b59f87d287db5516b9c467")
     version("2.1.2", sha256="16c7dd362cf95288b6288e1a76caf8baef652eb2cf8af500a5eb4767ba2fe80c")
@@ -46,7 +48,7 @@ class KimApi(CMakePackage):
     depends_on("fortran", type="build")  # generated
     # The Fujitsu compiler requires the '--linkfortran'
     # option to combine C++ and Fortran programs.
-    patch("fujitsu_add_link_flags.patch", when="%fj")
+    patch("fujitsu_add_link_flags.patch", when="@:2.1 %fj")
 
     def patch(self):
         # Remove flags not recognized by the NVIDIA compiler
