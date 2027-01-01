@@ -69,6 +69,7 @@ class Wrf(Package):
     maintainers("MichaelLaufer", "ptooley")
     tags = ["windows"]
 
+    version("4.8.1", sha256="fe6f13bb1df1e5c2fb56775fe5e152080648e7f0b5feafdcbeae8b68b47a3dde")
     version(
         "4.8.0",
         sha256="f3b997266379e1719d186c92471a8f44f8185e976244abde82145a7fddeaf418",
@@ -299,6 +300,13 @@ class Wrf(Package):
         "%oneapi", when="@:4.3", msg="Intel oneapi compiler patch only added for version 4.4"
     )
     phases = ["configure", "build", "install"]
+
+    def url_for_version(self, version):
+        # The release archives include the git submodules
+        if version >= Version("4.5.1"):
+            base = "https://github.com/wrf-model/WRF/releases/download"
+            return f"{base}/v{version}/v{version}.tar.gz"
+        return f"https://github.com/wrf-model/WRF/archive/v{version}.tar.gz"
 
     def setup_run_environment(self, env: EnvironmentModifications) -> None:
         env.set("WRF_HOME", self.prefix)
