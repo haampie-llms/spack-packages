@@ -15,18 +15,22 @@ class PyOptax(PythonPackage):
 
     license("Apache-2.0")
 
+    version("0.2.9", sha256="fcaa7e34c37ab2875c72d91e55374ff02a7ef6463b79fdb45bd3d65c6d4d61c5")
     version("0.2.4", sha256="4e05d3d5307e6dde4c319187ae36e6cd3a0c035d4ed25e9e992449a304f47336")
     version("0.2.1", sha256="fc9f430fa057377140d00aa50611dabbd7e8f4999e3c7543f641f9db6997cb1a")
     version("0.1.7", sha256="6a5a848bc5e55e619b187c749fdddc4a5443ea14be85cc769f995779865c110d")
 
+    depends_on("python@3.10:", when="@0.2.5:", type=("build", "run"))
     depends_on("python@3.9:", when="@0.2.1:", type=("build", "run"))
     depends_on("python@3.8:", when="@0.1.7", type=("build", "run"))
     depends_on("py-flit-core@3.2:3", type="build")
     depends_on("py-absl-py@0.7.1:", type=("build", "run"))
-    depends_on("py-chex@0.1.7:", when="@0.2.1:", type=("build", "run"))
+    depends_on("py-chex@0.1.7:", when="@0.2.1:0.2.6", type=("build", "run"))
     depends_on("py-chex@0.1.5:", when="@0.1.7", type=("build", "run"))
     depends_on("py-chex@0.1.89:", when="@0.2.4", type=("build", "run"))
+    depends_on("py-jax@0.5.3:", when="@0.2.6:", type=("build", "run"))
     depends_on("py-jax@0.1.55:", type=("build", "run"))
+    depends_on("py-jaxlib@0.5.3:", when="@0.2.6:", type=("build", "run"))
     depends_on("py-jaxlib@0.1.37:", type=("build", "run"))
     depends_on("py-numpy@1.18.0:", type=("build", "run"))
     depends_on("py-etils@1.7.0", type=("build", "run"), when="@0.2.3:0.2.4")
