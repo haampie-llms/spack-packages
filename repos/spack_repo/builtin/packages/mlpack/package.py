@@ -46,6 +46,7 @@ class Mlpack(CMakePackage):
     depends_on("armadillo@9.800:")
     depends_on("armadillo@10.8:", when="@4.5:")
     depends_on("ensmallen@2.10.0:")
+    depends_on("ensmallen@:2", when="@:4.6")
     depends_on("cereal@1.1.2:")
 
     # Compiler conflicts
