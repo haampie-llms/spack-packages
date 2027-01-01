@@ -29,6 +29,7 @@ class PyFava(PythonPackage):
 
     depends_on("py-babel@2.6.0:", type=("build", "run"))
     depends_on("py-beancount@2.3.0:", type=("build", "run"))
+    depends_on("py-beancount@:2", when="@:1.29", type=("build", "run"))
     depends_on("py-cheroot", type=("build", "run"))
     depends_on("py-click", type=("build", "run"))
     depends_on("py-flask@0.10.1:", type=("build", "run"))
