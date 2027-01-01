@@ -21,6 +21,7 @@ class PyMdanalysis(PythonPackage):
 
     license("CC-BY-ND-3.0")
 
+    version("2.11.0", sha256="aee95dc08d55169c58adbeb2980ff4a39b153bf85f55f291c6c0f7b8226223b0")
     version("2.10.0", sha256="5cef1f1eba4b25cbf9dd4045f08eeab293bb9577b970aa96132f14491312d877")
     version("2.9.0", sha256="fe7a4ac33e7a5c1001d954667d7e630aeb26cab6f8917fdbac6ffad903999497")
     version("2.8.0", sha256="0cf8efda7cb4a1cc33a92d2cd0d69a3d9b33c06c603df3c386caf6edccf46099")
@@ -83,6 +84,7 @@ class PyMdanalysis(PythonPackage):
     depends_on("py-h5py@2.10:", when="+extra_formats", type=("build", "run"))
     depends_on("py-chemfiles@0.10:", when="+extra_formats", type=("build", "run"))
     depends_on("py-parmed", when="+extra_formats @2.6.0:", type=("build", "run"))
+    depends_on("py-pooch", when="@2.11: +extra_formats", type=("build", "run"))
     depends_on("py-pyedr@0.7.0:", when="+extra_formats", type=("build", "run"))
     depends_on("py-pytng@0.2.3:", when="+extra_formats", type=("build", "run"))
     depends_on("py-gsd@3.0.1:", when="+extra_formats @2.6.0:", type=("build", "run"))
