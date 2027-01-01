@@ -16,11 +16,12 @@ class Medipack(CMakePackage):
 
     maintainers("justinh2002")
 
+    version("1.4.0", sha256="18185994a2c2e70261a6d5fa27cee3f3d2620663e003095afb4dbe2f4bc6e637")
     version("1.3.0", sha256="81daf8391ca00286a1276408badc7f1c9f76af889eb16940601c0ffb5f229e1d")
     version("1.2.2", sha256="8937fa1025c6fb12f516cacf38a7f776221e7e818b30f17ce334c63f78513aa7")
     version("1.2.1", sha256="c746196b98cfe24a212584cdb88bd12ebb14f4a54728070d605e0c6d0e75db8a")
 
-    depends_on("c", type="build")  # needed until CMakeLists.txt is fixed
+    depends_on("c", type="build", when="@:1.3")
     depends_on("cxx", type="build")
 
     depends_on("cmake@3.12:", type="build", when="@1.2.2:")
