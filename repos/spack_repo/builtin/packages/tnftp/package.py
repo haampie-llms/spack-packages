@@ -16,9 +16,18 @@ class Tnftp(AutotoolsPackage):
 
     maintainers("EbiArnie")
 
+    version("20260211", sha256="101cda6927e5de4338ad9d4b264304d7d15d6a78b435968a7b95093e0a2efe03")
     version("20230507", sha256="be0134394bd7d418a3b34892b0709eeb848557e86474e1786f0d1a887d3a6580")
 
     depends_on("c", type="build")  # generated
 
     depends_on("bison")
     depends_on("ncurses")
+
+    def patch(self):
+        # the bundled libedit uses functions of libnetbsd, which comes before it in the link line
+        filter_file(
+            r"^(tnftp_LDADD = .*\$\(am__append_2\))",
+            r"\1 ../libnetbsd/libnetbsd.la",
+            "src/Makefile.in",
+        )
