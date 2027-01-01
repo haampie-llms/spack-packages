@@ -12,7 +12,7 @@ class Conquest(MakefilePackage):
     with excellent parallelisation."""
 
     homepage = "http://www.order-n.org/"
-    url = "https://github.com/OrderN/CONQUEST-release/releases/download/v1.2/CONQUEST-release-1.2.tar.gz"
+    url = "https://github.com/OrderN/CONQUEST-release/archive/refs/tags/v1.2.tar.gz"
     git = "https://github.com/OrderN/CONQUEST-release/"
 
     # notify when the package is updated.
@@ -20,18 +20,22 @@ class Conquest(MakefilePackage):
 
     license("MIT")
 
+    version("1.6", sha256="0bc737a0b70431e8ea5ad71b11d920ecda7c84bc29584dbd2420653ab121ac98")
     version("1.2", sha256="74d974f20ec15ff31d97cd42aae6dbe95288eedfa785896d5872b9ff44ee7ae2")
     version("1.1", sha256="772e058f073cccfee45521aa62bb13192ab07cb2979b6076ddbf21ba22f9ba5d")
     version("master", branch="master")
     version("develop", branch="develop")
 
     depends_on("fortran", type="build")  # generated
+    depends_on("perl", type="build")
 
     depends_on("blas")
     depends_on("lapack")
     depends_on("scalapack")
     depends_on("fftw-api")
-    depends_on("libxc@:5")
+    depends_on("libxc@5:", when="@1.5:")
+    depends_on("libxc@:7", when="@:1.6")
+    depends_on("libxc@:5", when="@:1.4")
     depends_on("mpi")
 
     variant("openmp", default=False, description="Build with OpenMP support")
@@ -64,6 +68,10 @@ class Conquest(MakefilePackage):
             return ["Conquest"]
 
     def edit(self, spec, prefix):
+        filter_file(
+            "./makedeps ", f"{spec['perl'].command.path} ./makedeps ", "src/Makefile", string=True
+        )
+
         fflags = "-O3"
         if self.spec.satisfies("%gcc@10:"):
             fflags += " -fallow-argument-mismatch"
@@ -75,8 +83,8 @@ class Conquest(MakefilePackage):
 
         libxc = self.spec["libxc:fortran"]
         fflags += " " + libxc.headers.include_flags
-        ldflags += " " + self.spec["scalapack"].libs.ld_flags
 
+        scalapack_ld = self.spec["scalapack"].libs.ld_flags
         lapack_ld = self.spec["lapack"].libs.ld_flags
         blas_ld = self.spec["blas"].libs.ld_flags
         fftw_ld = self.spec["fftw-api"].libs.ld_flags
@@ -98,7 +106,7 @@ class Conquest(MakefilePackage):
         defs_file.filter(".*BLAS=.*", f"BLAS= {lapack_ld} {blas_ld}")
         defs_file.filter(".*FFT_LIB=.*", f"FFT_LIB={fftw_ld}")
         defs_file.filter(".*XC_LIB=.*", f"XC_LIB={libxc_ld} -lxcf90 -lxc")
-        defs_file.filter("-lscalapack", "")
+        defs_file.filter("-lscalapack", scalapack_ld)
 
         if self.spec.satisfies("+openmp"):
             defs_file.filter("OMP_DUMMY = DUMMY", "OMP_DUMMY = ")
