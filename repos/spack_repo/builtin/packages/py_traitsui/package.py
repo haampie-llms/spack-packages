@@ -21,6 +21,7 @@ class PyTraitsui(PythonPackage):
 
     license("EPL-1.0")
 
+    version("8.0.0", sha256="901b9d1cbc45513e00a7397677b098441b28774b688f30a159bad4801bf40364")
     version("7.2.1", sha256="dfc39015faf0591f9927e3d4d22bd95a16d49c85db30e60acd4ba7b85c7c5d5b")
     version("6.1.3", sha256="48381763b181efc58eaf288431d1d92d028d0d97dfdd33eba7809aae8aef814f")
 
@@ -32,12 +33,15 @@ class PyTraitsui(PythonPackage):
         multi=False,
     )
 
+    depends_on("python@3.7:", when="@8:", type=("build", "run"))
     depends_on("python@3.6:", when="@7.2:", type="build")
+    depends_on("py-setuptools@61:", when="@8:", type="build")
     depends_on("py-setuptools", type="build")
     depends_on("py-traits@6.2:", when="@7.3:", type=("build", "run"))
     depends_on("py-traits@6.1:", when="@7.2:", type=("build", "run"))
     depends_on("py-traits@6:", when="@7.1:", type=("build", "run"))
     depends_on("py-traits", type=("build", "run"))
+    depends_on("py-pyface@8:", when="@8:", type=("build", "run"))
     depends_on("py-pyface@7.3:", when="@7.3:", type=("build", "run"))
     depends_on("py-pyface@7.1:", when="@7.1:", type=("build", "run"))
     depends_on("py-pyface@6:", type=("build", "run"))
@@ -45,6 +49,7 @@ class PyTraitsui(PythonPackage):
     depends_on("py-six", when="@:6", type=("build", "run"))
 
     conflicts("backend=pyside2", when="@:7.0")
+    conflicts("backend=pyqt", when="@8:")
 
     # Backends
     with when("backend=wx"):
