@@ -21,6 +21,7 @@ class Alquimia(CMakePackage):
     license("BSD-3-Clause-LBNL")
 
     version("master")
+    version("1.3.0", commit="af68a36300024914e172e5733eb03a4ea8f78542")  # tag v1.3.0
     version("1.1.0", commit="211931c3e76b1ae7cdb48c46885b248412d6fe3d")  # tag v1.1.0
     version("1.0.10", commit="b2c11b6cde321f4a495ef9fcf267cb4c7a9858a0")  # tag v.1.0.10
     version("1.0.9", commit="2ee3bcfacc63f685864bcac2b6868b48ad235225")  # tag v.1.0.9
@@ -33,7 +34,7 @@ class Alquimia(CMakePackage):
 
     depends_on("mpi")
     depends_on("hdf5")
-    depends_on("pflotran@5.0.0", when="@1.1.0")
+    depends_on("pflotran@5.0.0", when="@1.1:1.3")
     depends_on("pflotran@4.0.1", when="@1.0.10")
     depends_on("pflotran@3.0.2", when="@1.0.9")
     depends_on("pflotran@develop", when="@develop")
