@@ -30,3 +30,7 @@ class Sysfsutils(AutotoolsPackage):
     def configure_args(self):
         args = ["--build=arm-linux"]
         return args
+
+    def install(self, spec, prefix):
+        # The makefile has a fixed includedir of /usr/include/sysfs
+        make("install", f"includedir={prefix.include.sysfs}")
