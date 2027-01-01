@@ -16,6 +16,7 @@ class PyFtputil(PythonPackage):
 
     license("AFL-2.1")
 
+    version("5.2.0", sha256="d882ba51c5035cf8a8fb33240836075606d7629e456ac4bd0e80c0da381eef6d")
     version("5.0.4", sha256="6889db8649dd20d9b6d40a6c5f0f84ccf340a7dac1e0bfc0f0024090fc2afb33")
 
     # https://git.sr.ht/~sschwarzer/ftputil/tree/v5.0.4/item/setup.py
