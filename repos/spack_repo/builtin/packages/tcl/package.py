@@ -42,6 +42,7 @@ class Tcl(AutotoolsPackage, NMakePackage, SourceforgePackage):
 
     license("TCL")
 
+    version("9.1.0", sha256="536c45543f64d6eb11832d97ba3494aacff046fbc5040273bd55258d0e448ff1")
     version("9.0.2", sha256="e074c6a8d9ba2cddf914ba97b6677a552d7a52a3ca102924389a05ccb249b520")
     version(
         "8.6.17",
@@ -63,6 +64,7 @@ class Tcl(AutotoolsPackage, NMakePackage, SourceforgePackage):
 
     extendable = True
 
+    depends_on("findutils", type="build", when="@9: platform=linux")
     depends_on("zlib-api")
 
     if sys.platform != "win32":
@@ -194,6 +196,17 @@ class AnyBuilder(BaseBuilder):
 
 class AutotoolsBuilder(AnyBuilder, autotools.AutotoolsBuilder):
     configure_directory = "unix"
+
+    # bundled packages run the newly built tclsh when they are configured
+    @run_before("configure")
+    def order_bundled_packages(self):
+        if self.spec.satisfies("@9.1:"):
+            filter_file(
+                "configure-packages:",
+                "configure-packages: ${TCL_EXE}",
+                "unix/Makefile.in",
+                string=True,
+            )
 
     # if TCL is present on the system this may be set to the system's
     # existing TCL so ensure it is unset
