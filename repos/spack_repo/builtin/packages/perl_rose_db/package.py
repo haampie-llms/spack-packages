@@ -17,6 +17,7 @@ class PerlRoseDb(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("0.788", sha256="d380136016ebe5e349b80a06dbc20da2ca19c2eaeaa0ef2faea2820e955e762d")
     version("0.785", sha256="7849307d748d9672b42ef3cd78f83d44dec034cdc94f4d4251d2761e27c67a3c")
 
     depends_on("perl@5.6.0:", type=("build", "link", "run", "test"))
