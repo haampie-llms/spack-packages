@@ -17,6 +17,7 @@ class PerlCatalystRuntime(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("5.90132", sha256="bb83758b7bda360d16e002e5ace69c6459e3d47227cdee6ac4b1b65a6685f110")
     version("5.90131", sha256="9d641efacf0f9935e6ecb98f5a3b476c961b1f819bd2f8f23a647d1d867e1849")
 
     depends_on("perl@5.8.3:", type=("build", "link", "run", "test"))
