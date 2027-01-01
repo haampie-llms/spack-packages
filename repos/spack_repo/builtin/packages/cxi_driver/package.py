@@ -17,6 +17,7 @@ class CxiDriver(Package):
     license("GPL-2.0")
 
     version("main", branch="main")
+    version("15.0.0", tag="release/shs-15.0.0", commit="8842eea69a1fab5e7faca2aee9287df56f7ca0bd")
     version("14.0.1", tag="release/shs-14.0.1", commit="bb11c8594e4cffb90f83f687c6c339a5e2e67045")
     version("14.0.0", tag="release/shs-14.0.0", commit="021715bc84423aa552e811299bcbefba68f87bec")
     version("13.1.0", tag="release/shs-13.1.0", commit="a1d91b2b0cca3782b7587dadfe7f660e326b53cb")
