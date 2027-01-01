@@ -18,6 +18,7 @@ class PyBreathe(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("5.1.0", sha256="ff56af8bfd0b50ebf10c81a07b8a5739787eb015d26b4ba162b6983d6e17c7c3")
     version("4.36.0", sha256="94fc2277e639929e898cb95559d9d2c51cf764b787eaf6fa04f848a6550c2ff5")
     version("4.35.0", sha256="55b54723752fc04b892a0f868782b1df65e69db6ca94fb32cf04be495bfd7841")
     version("4.34.0", sha256="b22e70eb4000492508d687d71f258c8f9678398e277bcee0daf34cd438a46e25")
@@ -55,4 +56,11 @@ class PyBreathe(PythonPackage):
     # Doxygen is *implicitly* required to build the XML files used by breathe,
     # but it is not called directly. It is used directly by the examples, which
     # are not hooked up to this spack recipe.
+    depends_on("doxygen@1.9.2:", when="@4.36:", type="run")
     depends_on("doxygen@1.8.4:", type="run")
+
+    def url_for_version(self, version):
+        # the generated breathe/_parser.py is only part of the sdist
+        if version >= Version("5"):
+            return f"https://files.pythonhosted.org/packages/source/b/breathe/breathe-{version}.tar.gz"
+        return f"https://github.com/breathe-doc/breathe/archive/refs/tags/v{version}.tar.gz"
