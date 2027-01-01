@@ -26,11 +26,17 @@ class Openmc(CMakePackage):
     version("develop", branch="develop", submodules=True, get_full_repo=True)
     version("master", branch="master", submodules=True, get_full_repo=True)
     version(
+        "0.16.0",
+        tag="v0.16.0",
+        commit="617d35a5063c57796b43428bc401e627d2011046",
+        submodules=True,
+        get_full_repo=True,
+    )
+    version(
         "0.15.2",
         commit="e23760b0264c66fb7bb373aa0596801e5209d920",
         submodules=True,
         get_full_repo=True,
-        preferred=True,
     )
     version(
         "0.15.1",
@@ -61,7 +67,9 @@ class Openmc(CMakePackage):
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
 
+    depends_on("cmake@3.16:", type="build", when="@0.15:")
     depends_on("git", type="build")
+    depends_on("libpng", when="@0.13:")
     depends_on("hdf5+hl~mpi", when="~mpi")
     depends_on("mpi", when="+mpi")
     depends_on("hdf5+hl+mpi", when="+mpi")
