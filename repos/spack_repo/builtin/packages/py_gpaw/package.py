@@ -20,6 +20,7 @@ class PyGpaw(PythonPackage, CudaPackage):
 
     license("GPL-3.0-or-later", checked_by="alikhamze")
 
+    version("26.11.0", sha256="185a18f62ff3be39b4662008d88fe39d7dc7dff8d30e835b8aa83924a4afeffb")
     version("26.7.0", sha256="1509af00cfcd032bbbce197a5b3e37edb82bf458db5e200f6a105ec74efbca15")
     version("25.7.0", sha256="93ac829bba36be74eab0d7deef5eb798613c04edbce196837208d206cf39c431")
     version("25.1.0", sha256="80236e779784df3317e7da395dc59ea403bc0213bb3a68d02c17957162e972ea")
@@ -54,7 +55,9 @@ class PyGpaw(PythonPackage, CudaPackage):
         # the C++ path also pulls in pybind11 headers.
         depends_on("py-setuptools@77.0.3:", type="build")
         depends_on("py-pybind11@2.6.2:", type="build")
+        depends_on("py-pybind11@3.0.1:", type="build", when="@26.11:")
         depends_on("python@3.10:", type=("build", "run"))
+        depends_on("python@3.11:", type=("build", "run"), when="@26.11:")
         depends_on("py-ase@3.29.0:", type=("build", "run"))
         depends_on("py-numpy@1.20.0:", type=("build", "run"))
         depends_on("py-scipy@1.6.0:", type=("build", "run"))
@@ -98,6 +101,9 @@ class PyGpaw(PythonPackage, CudaPackage):
     depends_on("py-cupy +cuda", when="+cuda")
     depends_on("openmpi +cuda", when="+cuda +mpi", type=("build", "link", "run"))
     conflicts("cuda_arch=none", when="+cuda", msg="CUDA arch required when building cuda variant.")
+    for _arch in CudaPackage.cuda_arch_values:
+        if int(_arch.rstrip("af")) < 70:
+            conflicts(f"cuda_arch={_arch}", when="@26.11:", msg="GPAW requires cuda_arch >= 70")
     conflicts("elpa", when="+cuda", msg="CUDA and ELPA have not been tested together.")
     conflicts(
         "+openmp", when="%apple-clang", msg="Apple Clang does not (natively) support OpenMP."
@@ -174,6 +180,11 @@ class PyGpaw(PythonPackage, CudaPackage):
             f.write(f"include_dirs = {repr(include_dirs)}\n")
             f.write(f"library_dirs = {repr(lib_dirs)}\n")
             f.write(f"extra_link_args += ['-Wl,-rpath={rpath_str}']\n")
+            if spec.satisfies("@26.7:+mpi"):
+                f.write("mpi = True\n")
+                f.write("compiler = 'mpic++'\n")
+            elif spec.satisfies("@26.7:~mpi"):
+                f.write("mpi = False\n")
             if "+mpi" in spec:
                 if spec.satisfies("@:19.8.1"):
                     f.write("define_macros += [('PARALLEL', '1')]\n")
