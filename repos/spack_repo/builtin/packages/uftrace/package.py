@@ -24,6 +24,7 @@ class Uftrace(AutotoolsPackage):
 
     # The build process uses 'git describe --tags' to get the package version
     version("master", branch="master", get_full_repo=True)
+    version("0.20", sha256="03189061130693b274a4d0af47c4a3135d4a496ca111b78233593bfcb3d3720f")
     version("0.16", sha256="dd0549f610d186b6f25fa2334a5e82b6ddc232ec6ca088dbb41b3fe66961d6bb")
 
     variant("doc", default=False, description="Build uftrace's documentation")
@@ -40,6 +41,7 @@ class Uftrace(AutotoolsPackage):
     depends_on("libunwind")
     depends_on("libtraceevent")
     depends_on("ncurses")
+    depends_on("xz", when="@0.20:")
     depends_on("python@2.7:", when="+python2")
     depends_on("python@3.5:", when="+python3")
     depends_on("lua-luajit")
