@@ -17,6 +17,7 @@ class PerlHttpEntityParser(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("0.26", sha256="9ba0c654684fdd355bd40aebd2a5567004aec7d2c83d5bea020a73d6ab4770cc")
     version("0.25", sha256="3a8cd0d8cba3d17cd8c04ee82d7341dfaa247dbdd94a49eb94b53f69e483ec3a")
 
     depends_on("perl@5.8.1:", type=("build", "link", "run", "test"))
