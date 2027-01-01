@@ -19,6 +19,7 @@ class Pdal(CMakePackage):
 
     license("BSD")
 
+    version("2.10.2", sha256="cd85b00503a596107eb67be6e837f6cd679db2d1cb7d1121f4c426563a5f0723")
     version("2.9.2", sha256="a93f9e5d56814fd9c46a0f48de6c0f65b00ce09984c9f3293774a9c78e094266")
     version("2.6.2", sha256="ec4175cfe19dc6b70a0434850f837317f7202f84b63cd8dcc65ca83e04678f57")
     version("2.6.1", sha256="da6e615f01b6110414ef3e2250f112e49df129091abc91ba6866bb01dc68454e")
@@ -33,10 +34,17 @@ class Pdal(CMakePackage):
 
     depends_on("cmake@3.13:", type="build")
     depends_on("gdal@3:")
+    depends_on("gdal@3.8:", when="@2.10:")
     depends_on("gdal@3.4:", when="@2.6:")
     depends_on("gdal@:3.6", when="@:2.4")
     depends_on("libgeotiff@1.3.0:")
+    depends_on("libgeotiff@1.7.0:", when="@2.9:")
     depends_on("proj@4.9.3:")
+    depends_on("proj@9:", when="@2.7.2:")
+    depends_on("curl")
+    depends_on("libxml2")
+    depends_on("openssl@1.1:")
+    depends_on("zlib-api")
 
     # https://github.com/PDAL/PDAL/issues/3826
     patch("stdcppfs.patch", when="@:2.4 %gcc@:8")
