@@ -17,10 +17,17 @@ class PyKrb5(PythonPackage):
 
     license("MIT", checked_by="wdconinc")
 
+    version("0.10.0", sha256="8f4711a0ab11ee43fda567371ef6d9487afdbd4f156ca093e8fb306f4cc685ae")
     version("0.7.0", sha256="6a308f2e17d151c395b24e6aec7bdff6a56fe3627a32042fc86d412398a92ddd")
     version("0.6.0", sha256="712ba092fbe3a28ec18820bb1b1ed2cc1037b75c5c7033f970c6a8c97bbd1209")
 
+    depends_on("c", type="build")
+
     depends_on("python@3.8:", type=("build", "run"), when="@0.7.0:")
+    depends_on("python@3.9:", type=("build", "run"), when="@0.8:")
     depends_on("py-setuptools@42:", type="build")
     depends_on("py-cython@0.29.32:3", type=("build", "run"))
-    depends_on("krb5", type=("build", "run"))
+    depends_on("py-cython@3.1.3:", type="build", when="@0.8:")
+    depends_on("py-cython@3.2.1:", type="build", when="@0.9:")
+    depends_on("py-cython@3.3.0:", type="build", when="@0.10:")
+    depends_on("krb5", type=("build", "link", "run"))
