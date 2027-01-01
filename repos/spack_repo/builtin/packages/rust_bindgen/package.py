@@ -14,6 +14,7 @@ class RustBindgen(CargoPackage):
 
     license("BSD-3-Clause")
 
+    version("0.73.2", sha256="5fc3277dd334e4bbbd7bdb8cad5d4fb87a667b2e95a2bae350a8d5424c280629")
     version("0.69.4", sha256="c02ce18b95c4e5021b95b8b461e5dbe6178edffc52a5f555cbca35b910559b5e")
     version("0.69.3", sha256="5cdaa156403841e7b286ccbb7b31398c8b49b99f89ebf329457101819aa5eaf0")
     version("0.69.2", sha256="78fbb8bd100e145d1effc982eaab21b555ccc3fc1cbe6e734f17cdfe5c33af32")
@@ -27,7 +28,10 @@ class RustBindgen(CargoPackage):
     depends_on("c", type="build")
     depends_on("cxx", type="build")
 
+    depends_on("rust@1.71:", type="build", when="@0.73:")
+
     def build(self, spec, prefix):
         # The carogopackage installer doesn't allow for an option to install from a subdir
         # see: https://github.com/rust-lang/cargo/issues/7599
-        cargo("install", "--root", "out", "bindgen-cli")
+        path = "bindgen-cli" if spec.satisfies("@0.61:") else "."
+        cargo("install", "--root", "out", "--path", path)
