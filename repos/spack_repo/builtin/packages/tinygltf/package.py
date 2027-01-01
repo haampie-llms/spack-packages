@@ -17,6 +17,7 @@ class Tinygltf(CMakePackage):
     license("MIT")
 
     version("release", branch="release")
+    version("3.1.0", sha256="6e3043d1353d31daa4a06b17606bc9f4c46bf8f047bddffe1a63a6a79446182e")
     version("2.8.21", sha256="e567257d7addde58b0a483832cbaa5dd8f15e5bcaee6f023831e215d1a2c0502")
     version("2.8.14", sha256="63cd43746c9ddfe5777494500422e831a312299e386fbf80922839dc1a5575f8")
     version("2.7.0", sha256="a1bbc0b831719e3a809a1bb01ce299a60e80b4e15221f58e822303ba22a69d45")
@@ -27,3 +28,4 @@ class Tinygltf(CMakePackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("cmake@3.6:", type="build")
+    depends_on("cmake@3.10:", type="build", when="@3.0.1:")
