@@ -22,6 +22,7 @@ class Microsocks(MakefilePackage):
     license("MIT")
 
     version("develop", branch="master")
+    version("1.0.5", sha256="939d1851a18a4c03f3cc5c92ff7a50eaf045da7814764b4cb9e26921db15abc8")
     version("1.0.2", sha256="5ece77c283e71f73b9530da46302fdb4f72a0ae139aa734c07fe532407a6211a")
 
     depends_on("c", type="build")  # generated
