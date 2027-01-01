@@ -16,6 +16,7 @@ class Elk(MakefilePackage):
 
     license("LGPL-3.0-or-later")
 
+    version("11.2.3", sha256="7bd2c32d59ac6b2e6a1d605e6800f45fe0c505e3263e1f90fa2463c7c972421b")
     version("10.2.4", sha256="015e1d2a04a6c8335af2e5f5adaae143c6c0287f34772e069834a691bb15ac9d")
     version("9.6.8", sha256="d5b60406744a13be42a258a6efd9545ce38a7006d8e76e40e3770368e05c1dae")
     version("8.8.26", sha256="f0d397a0e2fd8b6f74bc9fccc03fae701bb348e3f08ca143d41757f5f6cf794a")
@@ -91,6 +92,7 @@ class Elk(MakefilePackage):
 
     depends_on("mpi@2:", when="+mpi")
     depends_on("libxc@7:", when="@10:+libxc")
+    depends_on("libxc@:7.0", when="@:11+libxc")
     depends_on("libxc@6:", when="@:9+libxc")
     depends_on("libxc@5:", when="@:7+libxc")
     depends_on("wannier90", when="+w90")
@@ -206,11 +208,12 @@ class Elk(MakefilePackage):
         print(self.build_targets)
         # Libxc support
         if spec.satisfies("+libxc"):
+            libxc_dir = spec["libxc"].libs.directories[0]
             if self.spec.satisfies("@10:"):
-                config[libxc_env_var_lib] = join_path(spec["libxc"].prefix.lib, "libxcf03.so")
+                config[libxc_env_var_lib] = join_path(libxc_dir, "libxcf03.so")
             else:
-                config[libxc_env_var_lib] = join_path(spec["libxc"].prefix.lib, "libxcf90.so")
-            _libxc_lib = join_path(spec["libxc"].prefix.lib, "libxc.so")
+                config[libxc_env_var_lib] = join_path(libxc_dir, "libxcf90.so")
+            _libxc_lib = join_path(libxc_dir, "libxc.so")
             config[libxc_env_var_lib] += f" {_libxc_lib}"
 
             if self.spec.satisfies("@10:"):
