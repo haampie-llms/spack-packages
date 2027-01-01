@@ -17,9 +17,11 @@ class Navi(Package):
 
     license("Apache-2.0")
 
+    version("2.24.0", sha256="4c10f47c306826255b07483b7e94eed8ffc1401555c52434a56246295d3f2728")
     version("2.20.1", sha256="92644677dc46e13aa71b049c5946dede06a22064b3b1834f52944d50e3fdb950")
     depends_on("c", type="build")
     depends_on("rust")
+    depends_on("rust@1.81:", when="@2.24:")
 
     def install(self, spec, prefix):
         cargo = which("cargo", required=True)
