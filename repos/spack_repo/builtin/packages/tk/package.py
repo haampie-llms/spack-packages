@@ -17,6 +17,11 @@ from spack.package import *
 # NMakeBuilder.fixup_tk_nmake_build): win/tclWinPort.h and win/rules.vc.
 # Keyed by Tk version: (tcl commit sha, tclWinPort.h sha256, rules.vc sha256).
 _TCL_WIN_FILES = {
+    "9.1.0": (
+        "8cd214142108c3620d23a5bda1d928ddb0e4e7b8",
+        "2bc5fdeb6366a2cceaddf2ed742718ddafb1f496c9d1d8b22ebdddf8609ff1f3",
+        "689c2aa08aa39ebbe88c0d8e35c9ab267697a614a7ea08fec1d487289d6e3ea4",
+    ),
     "9.0.2": (
         "9b38e7eaac00e5617f1c6d51f8ca38798674a091",
         "dacfd960292c80512b9c36e315a929b89af033c860b29f178b4443f712da8de6",
@@ -57,6 +62,7 @@ class Tk(AutotoolsPackage, NMakePackage, SourceforgePackage):
 
     license("TCL")
 
+    version("9.1.0", sha256="772ce7a97c07c2db4c957c93af7ab4dff4bd3037772836b6afbcd0974023b3d6")
     version("9.0.2", sha256="76fb852b2f167592fe8b41aa6549ce4e486dbf3b259a269646600e3894517c76")
     version(
         "8.6.17",
@@ -77,13 +83,20 @@ class Tk(AutotoolsPackage, NMakePackage, SourceforgePackage):
     extends("tcl", type=("build", "link", "run"))
 
     depends_on("c", type="build")
+    depends_on("findutils", type="build", when="@9: platform=linux")
+    depends_on("zip", type="build", when="@9: platform=linux")
 
     depends_on("tcl@8.6:8.6", type=("build", "link", "run"), when="@8.6:8.6")
-    depends_on("tcl@9.0:", type=("build", "link", "run"), when="@9.0:")
+    depends_on("tcl@9.0:9.0", type=("build", "link", "run"), when="@9.0:9.0")
+    depends_on("tcl@9.1:", type=("build", "link", "run"), when="@9.1:")
     with when("build_system=autotools"):
         depends_on("libx11")
         depends_on("libxft", when="+xft")
         depends_on("libxscrnsaver", when="+xss")
+        with when("@9.1:"):
+            depends_on("pkgconfig", type="build")
+            depends_on("harfbuzz@2.8.2:", when="+xft")
+            depends_on("libxrender")
 
     build_system("autotools", "nmake", default="autotools")
 
@@ -155,7 +168,7 @@ class Tk(AutotoolsPackage, NMakePackage, SourceforgePackage):
         "https://raw.githubusercontent.com/macports/macports-ports/v2.7.0-archive/x11/tk/files/patch-dyld_fallback_library_path.diff",
         sha256="9ce6512f1928db9987986f4d3540207c39429395d5234bd6489ba9d86a6d9c31",
         level=0,
-        when="platform=darwin",
+        when="@:8 platform=darwin",
     )
 
     @property
@@ -197,7 +210,8 @@ class Tk(AutotoolsPackage, NMakePackage, SourceforgePackage):
     @property
     def libs(self):
         lib = "lib" if not sys.platform == "win32" else ""
-        return find_libraries([f"{lib}tk{self._tk_name}"], root=self.prefix, recursive=True)
+        name = "tcl9tk" if self.spec.satisfies("@9:") else "tk"
+        return find_libraries([f"{lib}{name}{self._tk_name}"], root=self.prefix, recursive=True)
 
     def _find_script_dir(self):
         # Put more-specific prefixes first
@@ -254,6 +268,9 @@ class AutotoolsBuilder(AnyBuilder, autotools.AutotoolsBuilder):
         ]
         config_args += self.enable_or_disable("xft")
         config_args += self.enable_or_disable("xss")
+        if spec.satisfies("@9.1:"):
+            # Bidirectional text support needs Xft
+            config_args += self.enable_or_disable("bidi", variant="xft")
 
         return config_args
 
