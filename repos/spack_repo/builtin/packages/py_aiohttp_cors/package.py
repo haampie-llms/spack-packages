@@ -17,8 +17,15 @@ class PyAiohttpCors(PythonPackage):
 
     license("Apache-2.0")
 
+    version("0.8.1", sha256="ccacf9cb84b64939ea15f859a146af1f662a6b1d68175754a07315e305fb1403")
     version("0.7.0", sha256="4d39c6d7100fd9764ed1caf8cebf0eb01bf5e3f24e2e073fda6234bc48b19f5d")
 
+    depends_on("python@3.9:", when="@0.8.1:", type=("build", "run"))
     depends_on("python@3.4.1:", type=("build", "run"))
     depends_on("py-setuptools@20.8.1:", type="build")
+    depends_on("py-aiohttp@3.9:", when="@0.8:", type=("build", "run"))
     depends_on("py-aiohttp@1.1:", type=("build", "run"))
+
+    def url_for_version(self, version):
+        name = "aiohttp_cors" if version >= Version("0.8.0") else "aiohttp-cors"
+        return f"https://files.pythonhosted.org/packages/source/a/aiohttp_cors/{name}-{version}.tar.gz"
