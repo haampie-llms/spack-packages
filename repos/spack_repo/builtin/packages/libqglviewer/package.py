@@ -12,17 +12,22 @@ class Libqglviewer(QMakePackage):
     """libQGLViewer is a C++ library based on Qt that eases the creation of
     OpenGL 3D viewers."""
 
-    homepage = "http://libqglviewer.com/"
-    url = "http://libqglviewer.com/src/libQGLViewer-2.7.2.tar.gz"
+    homepage = "https://gillesdebunne.github.io/libQGLViewer/"
+    url = "https://gillesdebunne.github.io/libQGLViewer/src/libQGLViewer-2.7.2.tar.gz"
     git = "https://github.com/GillesDebunne/libQGLViewer.git"
 
-    license("GPL-2.0-or-later")
+    license("LGPL-3.0-or-later", when="@3:")
+    license("GPL-2.0-or-later", when="@:2")
 
+    version("3.0.0", sha256="466bd94595d69ca8626781f84fd38590661684f305464ed91beebbcb3191ec74")
     version("2.7.2", sha256="e2d2799dec5cff74548e951556a1fa06a11d9bcde2ce6593f9c27a17543b7c08")
 
     # http://libqglviewer.com/installUnix.html
 
+    depends_on("cxx", type="build")
+
     depends_on("qt+gui+opengl")
+    requires("%qmake=qt")
     depends_on("freeglut", when="^qt@:3.0")
     depends_on("glu", type="link")
 
