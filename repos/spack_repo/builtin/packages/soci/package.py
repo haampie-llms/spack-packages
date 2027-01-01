@@ -15,6 +15,7 @@ class Soci(CMakePackage):
 
     license("BSL-1.0")
 
+    version("4.1.4", sha256="144f017cccc2e2d806badb3313d6ab3c67a1925bccaa747a46fb3907108a615d")
     version("4.1.2", sha256="c0974067e57242f21d9a85677c5f6cc7848fba3cbd5ec58d76c95570a5a7a15b")
     version("4.1.1", sha256="a8a3111b1a09b5ff527d3def2f6e973e6454bb99e389834cc1e2f1d9aebf0744")
     version("4.0.3", sha256="4b1ff9c8545c5d802fbe06ee6cd2886630e5c03bf740e269bb625b45cf934928")
@@ -47,6 +48,8 @@ class Soci(CMakePackage):
     depends_on("c", type="build")
     depends_on("cxx", type="build")  # generated
 
+    depends_on("cmake@3.23:", type="build", when="@4.1:")
+    depends_on("fmt", when="@4.1.3:")
     depends_on("boost", when="+boost")
     depends_on("sqlite", when="+sqlite")
     depends_on("postgresql+client_only", when="+postgresql")
@@ -59,13 +62,14 @@ class Soci(CMakePackage):
             return self.stage.source_path
 
     def cmake_args(self):
+        prefix = "SOCI" if self.spec.satisfies("@4.1:") else "WITH"
         args = [
             # SOCI_STATIC does not work with BOOL:OFF
             "-DSOCI_STATIC=" + ("ON" if "+static" in self.spec else "OFF"),
             self.define_from_variant("CMAKE_CXX_STANDARD", "cxxstd"),
             self.define_from_variant("WITH_BOOST", "boost"),
-            self.define_from_variant("WITH_SQLITE3", "sqlite"),
-            self.define_from_variant("WITH_POSTGRESQL", "postgresql"),
+            self.define_from_variant(f"{prefix}_SQLITE3", "sqlite"),
+            self.define_from_variant(f"{prefix}_POSTGRESQL", "postgresql"),
         ]
 
         return args
