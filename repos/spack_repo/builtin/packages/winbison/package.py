@@ -23,6 +23,7 @@ class Winbison(CMakePackage):
 
     license("GFDL-1.3-only")
 
+    version("2.5.26", sha256="9b4bbddc13d4ff53593b4d660aa7e6fcd30febf3127daa5043ebe5cc5b679770")
     version("2.5.25", sha256="8e1b71e037b524ba3f576babb0cf59182061df1f19cd86112f085a882560f60b")
     version("2.5.24", sha256="a49d6e310636e3487e1e066e411d908cfeae2d5b5fde1f3cf74fe1d6d4301062")
     version("2.5.23", sha256="445bd1bcb90e0c84e97f6e44de76869f8e778c60ddbd7c39a7b2142f8ba43e61")
@@ -41,6 +42,8 @@ class Winbison(CMakePackage):
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
+
+    depends_on("cmake@3.16:", type="build", when="@2.5.26:")
 
     build_directory = "spack-build"
     cmake_dir = os.path.join(build_directory, "CMakeBuild")
