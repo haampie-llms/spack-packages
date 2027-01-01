@@ -18,6 +18,7 @@ class Libcxi(AutotoolsPackage):
     license("LGPL-2.1-or-later or BSD-3-Clause")
 
     version("main", branch="main")
+    version("15.0.0", tag="release/shs-15.0.0", commit="c83abfb4dc63851f046c08a58a101ab6bf4916b1")
     version("14.0.1", tag="release/shs-14.0.1", commit="136a213673e9e41c9229236b84a2cc6a013d278e")
     version("14.0.0", tag="release/shs-14.0.0", commit="136a213673e9e41c9229236b84a2cc6a013d278e")
     version("13.1.0", tag="release/shs-13.1.0", commit="9d460216fdc449d53c5c3ff367bbc7c9c65c02fe")
