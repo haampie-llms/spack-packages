@@ -19,6 +19,7 @@ class PremakeCore(MakefilePackage):
 
     license("BSD-3-Clause")
 
+    version("5.0.0", sha256="ed52d17463112d6b93bc6e34bb6e15c6332e1f313ad5259fdde60e270aa30aec")
     version(
         "5.0.0-alpha15", sha256="188c590f23b944f8fb2a3254acbb63c9655617be021ba4a670d81e6d499ff6cf"
     )
@@ -32,8 +33,11 @@ class PremakeCore(MakefilePackage):
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
 
+    depends_on("uuid", when="@5.0.0-beta2: platform=linux")
+
     def build(self, spec, prefix):
-        make("-f", "Bootstrap.mak", self.architecture.platform.name)
+        target = "osx" if spec.satisfies("platform=darwin") else "linux"
+        make("-f", "Bootstrap.mak", target)
 
     def install(self, spec, prefix):
         install_tree("bin/release", prefix.bin)
