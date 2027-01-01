@@ -19,6 +19,7 @@ class Libdeflate(MakefilePackage, CMakePackage):
 
     license("MIT")
 
+    version("1.27", sha256="ba2050017be82bac2b18b0bb0e27f1991fc2365cbe5ad5582e05371c617ab1cb")
     version("1.26", sha256="bba03fffc5538576213675ce6968fcff6ce2e67d82e4d5febea2d05f9f13cf85")
     version("1.25", sha256="d11473c1ad4c57d874695e8026865e38b47116bbcb872bfc622ec8f37a86017d")
     version("1.18", sha256="225d982bcaf553221c76726358d2ea139bb34913180b20823c782cede060affd")
