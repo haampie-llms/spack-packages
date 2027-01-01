@@ -19,6 +19,7 @@ class PyLsprotocol(PythonPackage):
     license("MIT")
 
     version("main", branch="main")
+    version("2025.0.0", sha256="e879da2b9301e82cfc3e60d805630487ac2f7ab17492f4f5ba5aaba94fe56c29")
     version("2023.0.1", sha256="cc5c15130d2403c18b734304339e51242d3018a05c4f7d0f198ad6e0cd21861d")
 
     depends_on("python@3.8:", type=("build", "run"))
@@ -27,4 +28,4 @@ class PyLsprotocol(PythonPackage):
     depends_on("py-attrs@21.3.0:", type=("build", "run"))
     depends_on("py-cattrs", type=("build", "run"))
 
-    conflicts("^py-cattrs@23.2.1", when="@2023.0.1")
+    conflicts("^py-cattrs@23.2.1", when="@2023.0.1:")
