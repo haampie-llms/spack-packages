@@ -16,9 +16,14 @@ class PyEphem(PythonPackage):
 
     license("MIT")
 
+    version("4.2.1", sha256="d1232fc4b5861bcaa258709ec1d210f63c8f5d5661f3bfca6ac789880cc83388")
     version("3.7.7.1", sha256="d9d05d85c0d38a79169acaef25964ac9df2d808f0d833354545b9ef681ff584d")
 
     depends_on("c", type="build")  # generated
 
     # pip silently replaces distutils with setuptools
     depends_on("py-setuptools", type="build")
+
+    def url_for_version(self, version):
+        prefix = "" if version >= Version("4") else "v"
+        return f"https://github.com/brandon-rhodes/pyephem/archive/{prefix}{version}.tar.gz"
