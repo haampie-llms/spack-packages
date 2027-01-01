@@ -16,6 +16,7 @@ class Libisal(AutotoolsPackage):
 
     license("BSD-3-Clause")
 
+    version("2.32.1", sha256="d9f7179ab0e14a3db9b610fac22793854a1435e8423ec9ce07f4cbedc5f92f5e")
     version("2.31.0", sha256="e218b7b2e241cfb8e8b68f54a6e5eed80968cc387c4b1af03708b54e9fb236f1")
     version("2.29.0", sha256="832d9747ef3f0c8c05d39e3d7fd6ee5299a844e1ee7382fc8c8b52a268f36eda")
 
@@ -27,6 +28,7 @@ class Libisal(AutotoolsPackage):
     depends_on("m4", type="build")
 
     depends_on("nasm", type="build")
+    depends_on("nasm@2.14.01:", type="build", when="@2.32:")
 
     def autoreconf(self, spec, prefix):
         autogen = Executable("./autogen.sh")
