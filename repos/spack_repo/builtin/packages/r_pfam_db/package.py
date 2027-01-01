@@ -16,6 +16,7 @@ class RPfamDb(RPackage):
     bioc = "PFAM.db"
     url = "https://www.bioconductor.org/packages/release/data/annotation/src/contrib/PFAM.db_3.4.1.tar.gz"
 
+    version("3.22.0", sha256="e2b31360840a629a83d790232ba9636e7e3ee0427d2fe8dd02b4abf876755dd5")
     version(
         "3.17.0",
         url="https://bioconductor.org/packages/3.17/data/annotation/src/contrib/PFAM.db_3.17.0.tar.gz",
@@ -60,3 +61,7 @@ class RPfamDb(RPackage):
     depends_on("r-annotationdbi@1.57.1:", type=("build", "run"), when="@3.15.0:")
     depends_on("r-annotationdbi@1.59.1:", type=("build", "run"), when="@3.16.0:")
     depends_on("r-annotationdbi@1.61.0:", type=("build", "run"), when="@3.17.0:")
+    depends_on("r-annotationdbi@1.71.1:", type=("build", "run"), when="@3.22.0:")
+
+    def url_for_version(self, version):
+        return f"https://bioconductor.org/packages/{version.up_to(2)}/data/annotation/src/contrib/PFAM.db_{version}.tar.gz"
