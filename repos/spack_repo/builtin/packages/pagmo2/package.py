@@ -21,15 +21,18 @@ class Pagmo2(CMakePackage):
     license("LGPL-3.0-or-later")
 
     version("master", branch="master")
+    version("2.20.0", sha256="8d684e9a3667dcccc844489083906c35aba7610594c5fce0f4eccce9c2264f4d")
     version("2.18.0", sha256="5ad40bf3aa91857a808d6b632d9e1020341a33f1a4115d7a2b78b78fd063ae31")
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")
 
     depends_on("boost+system+serialization+thread")
+    depends_on("boost@1.68:", when="@2.20:")
     depends_on("intel-tbb")
     depends_on("mpi")
     depends_on("cmake@3.1:", type="build")
+    depends_on("cmake@3.20:", type="build", when="@2.20:")
 
     variant("shared", default=True, description="Build shared libraries")
 
