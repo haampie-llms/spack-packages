@@ -21,6 +21,7 @@ class Portage(CMakePackage):
     maintainers("raovgarimella")
 
     # tarballs don't have submodules, so use git tags
+    version("3.0.2", sha256="d31915098a0aa8e0a5ae0332e1316b4d2aeb36d28108e732e0403495e43442e5")
     version("3.0.0", sha256="7a5a21ffbc35fa54a5136d937cfda6f836c7496ff2b5adf54deb4107501333da")
     version("master", branch="master", submodules=True)
 
