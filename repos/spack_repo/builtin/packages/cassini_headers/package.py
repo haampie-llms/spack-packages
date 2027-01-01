@@ -18,6 +18,7 @@ class CassiniHeaders(Package):
     license("GPL-2.0-only or BSD-2-Clause")
 
     version("main", branch="main")
+    version("15.0.0", tag="release/shs-15.0.0", commit="99b5a52e12886adc69d752631767a4203db37fc7")
     version("14.0.1", tag="release/shs-14.0.1", commit="125b3d00d0d65029a21aa139f8dce88d845491c5")
     version("14.0.0", tag="release/shs-14.0.0", commit="96e971c9cf26c8fa3aa2f33be55fc36f25055b14")
     version("13.1.0", tag="release/shs-13.1.0", commit="2f6e60a44367ff7439dbb2315531b73fcf5dc4c8")
