@@ -27,6 +27,7 @@ class Hdf5VolAsync(CMakePackage):
     license("BSD-3-Clause-LBNL")
 
     version("develop", branch="develop")
+    version("1.9", tag="v1.9", commit="4ca376c91e1b188c61b77af6f44586c18345c7eb")
     version("1.7", tag="v1.7", commit="70a22cf9863a7c1386d97be865342deb751ca501")
     version("1.6", tag="v1.6", commit="f3406d62ec055cdcfe077979a1068bd102c598a5")
     version("1.5", tag="v1.5", commit="b917713ffcb207d9799c6d6863cf805ee54ccfea")
@@ -38,6 +39,7 @@ class Hdf5VolAsync(CMakePackage):
     depends_on("mpi")
     depends_on("argobots@1.1:")
     depends_on("hdf5@1.14.0: +mpi +threadsafe")
+    depends_on("hdf5@:1", when="@:1.8")
 
     # Require MPI_THREAD_MULTIPLE.
     depends_on("openmpi +thread_multiple", when="^[virtuals=mpi] openmpi@:2")
