@@ -19,6 +19,7 @@ class PyPatsy(PythonPackage):
 
     license("PSF-2.0")
 
+    version("1.0.3", sha256="79ebf4c93ff4d296e58a9d5be2b2ee31bd49d737cf11d70ffbd8a44b2de42e65")
     version("1.0.2", sha256="cdc995455f6233e90e22de72c37fcadb344e7586fb83f06696f54d92f8ce74c0")
     version("1.0.1", sha256="e786a9391eec818c054e359b737bbce692f051aee4c661f4141cc88fb459c0c4")
     version("0.5.4", sha256="7dabc527597308de0e8f188faa20af7e06a89bdaa306756dfc7783693ea16af4")
@@ -34,7 +35,8 @@ class PyPatsy(PythonPackage):
 
     depends_on("py-setuptools", type="build")
 
-    depends_on("py-six", type=("build", "run"))
+    depends_on("py-six", type=("build", "run"), when="@:0")
+    depends_on("py-packaging", type=("build", "run"), when="@1.0.3:")
     depends_on("py-numpy@1.4:", type=("build", "run"), when="@0.5.1:")
     depends_on("py-numpy", type=("build", "run"))
 
