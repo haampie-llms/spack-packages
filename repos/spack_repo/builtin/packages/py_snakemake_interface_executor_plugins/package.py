@@ -18,6 +18,7 @@ class PySnakemakeInterfaceExecutorPlugins(PythonPackage):
 
     license("MIT")
 
+    version("9.4.0", sha256="9d4138897beacbaadaedad94b63f948eaeb604b7fc78f9cf65ac57f090f2c066")
     version("9.3.2", sha256="19c50dc82989ff25d10386cfb3c99da9d2dc980d95ecd30bbb431374dcd390b3")
     version("9.3.1", sha256="98e1b7a6c5e0997ac391812ab66a79822c38ac98ea9322f2fd8d6a1294e219a0")
     version("9.3.0", sha256="11e70cf3d821d9f071b18b8a8147bc4dbad37f3ee68647f72aa3c80c4ab5c8dc")
@@ -27,6 +28,7 @@ class PySnakemakeInterfaceExecutorPlugins(PythonPackage):
     depends_on("py-argparse-dataclass@2", type=("build", "run"))
     depends_on("py-throttler@1.2.2:1", type=("build", "run"))
 
+    depends_on("py-snakemake-interface-common@1.19:", type=("build", "run"), when="@9.3.7:")
     depends_on("py-snakemake-interface-common@1.17.4:1", type=("build", "run"), when="@9.3:")
     depends_on("py-snakemake-interface-common@1.12:1", type=("build", "run"))
 
