@@ -20,6 +20,7 @@ class Gdrcopy(MakefilePackage, CudaPackage):
     license("MIT")
 
     version("master", branch="master")
+    version("2.7", sha256="806d6d3a3dabb966cb699ca6f9f035ab333a43ac8c24838f8589f0ad6b1ceae9")
     version("2.5.1", sha256="c6d5ebb7dabb89d798f27609511735595004da73af28d93ac041bb5290c4cbec")
     version("2.5", sha256="196400877be7e511edcf2a87b21a605cca99522ff217c97429348fd9153b30d7")
     version("2.4.4", sha256="8802f7bc4a589a610118023bdcdd83c10a56dea399acf6eeaac32e8cc10739a8")
@@ -47,6 +48,7 @@ class Gdrcopy(MakefilePackage, CudaPackage):
     depends_on("pkgconfig", type="build", when="@2.0:2.3")
     depends_on("check")
     requires("+cuda")
+    conflicts("target=ppc64le:", when="@2.7:")
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
         env.set("CUDA", self.spec["cuda"].prefix)
