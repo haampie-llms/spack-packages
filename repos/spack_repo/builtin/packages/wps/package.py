@@ -26,6 +26,9 @@ class Wps(Package):
     version("4.2", sha256="3e175d033355d3e7638be75bc7c0bc0de6da299ebd175a9bbc1b7a121acd0168")
 
     # Serial variant recommended in WRF/WPS docs
+    # The compile script does not fail if the build does
+    sanity_check_is_file = ["geogrid.exe", "metgrid.exe", "ungrib.exe"]
+
     variant(
         "build_type",
         default="serial",
@@ -45,6 +48,8 @@ class Wps(Package):
     patch("patches/4.7/configure.patch", when="@4.7:")
 
     depends_on("c", type="build")  # generated
+    depends_on("gmake", type="build")
+    depends_on("perl", type="build")
     depends_on("cxx", type="build")  # generated
     depends_on("fortran", type="build")  # generated
 
@@ -85,6 +90,8 @@ class Wps(Package):
         env.append_path("PATH", self.prefix.util)
 
     def patch(self):
+        filter_file("/usr/bin/cpp", "cpp", "arch/configure.defaults", string=True)
+
         # Let's not assume csh is intalled in bin
         files = glob.glob("*.csh")
 
@@ -117,7 +124,8 @@ class Wps(Package):
 
     def build(self, spec, prefix):
         csh = which("csh", required=True)
-        csh("./compile")
+        # The Makefiles do not support parallel builds
+        csh("./compile", extra_env={"MAKEFLAGS": "-j1"})
 
     def install(self, spec, prefix):
         # Copy all of WPS staging dir to install dir
