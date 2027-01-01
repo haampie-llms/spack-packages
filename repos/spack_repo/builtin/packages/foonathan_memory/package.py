@@ -16,10 +16,16 @@ class FoonathanMemory(CMakePackage):
 
     license("Zlib")
 
+    version("0.7-4", sha256="e6b532c78022709dcf8ae3db9cad0d687df12ec67141f688a01a1abd82ed2810")
     version("0.7-3", sha256="4203d15db22a94a3978eeb1afb59a37d35c57c0f148733f0f1a53a6281cb74dd")
     version("0.7", sha256="01a7cc5a5ebddbd71bec69c89562a4a2ecd7c29334c0a29d38d83e7f7f66eb53")
 
+    depends_on("c", type="build")
     depends_on("cxx", type="build")  # generated
 
     depends_on("cmake@3.14:", when="@0.7-3:", type="build")
     depends_on("cmake@3.1:", type="build")
+
+    def cmake_args(self):
+        # The tests download doctest
+        return [self.define("FOONATHAN_MEMORY_BUILD_TESTS", self.run_tests)]
