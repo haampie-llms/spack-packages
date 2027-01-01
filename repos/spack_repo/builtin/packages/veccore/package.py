@@ -23,6 +23,7 @@ class Veccore(CMakePackage):
     license("Apache-2.0")
 
     version("master", branch="master")
+    version("0.8.3", sha256="1604eee2775d32bceb80d673f4e3c58d3239d947940d0f3fb49c8fb2591e75a8")
     version("0.8.2", sha256="1268bca92acf00acd9775f1e79a2da7b1d902733d17e283e0dd5e02c41ac9666")
     version(
         "0.8.1",
@@ -92,9 +93,11 @@ class Veccore(CMakePackage):
     depends_on("c", type="build")
     depends_on("cxx", type="build")
 
+    depends_on("cmake@3.22:", type="build", when="@0.8.3:")
     depends_on("cmake@3.16:", type="build", when="@0.8.1:")
     depends_on("vc@1.2.0:", when="@0.2.0: +vc")
     depends_on("vc@1.3.3:", when="@0.6.0: +vc")
+    depends_on("vc@1.4:", when="@0.8.3: +vc")
 
     def cmake_args(self):
         return [self.define_from_variant("VC", "vc")]
