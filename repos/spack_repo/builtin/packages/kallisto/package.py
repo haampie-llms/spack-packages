@@ -16,6 +16,7 @@ class Kallisto(CMakePackage):
 
     license("BSD-2-Clause")
 
+    version("0.52.0", sha256="68184e41706d77e409f05a598a87dacdf3cf227f18c028175e2bce8b284bdea4")
     version("0.50.1", sha256="030752bab3b0e33cd3f23f6d8feddd74194e5513532ffbf23519e84db2a86d34")
     version("0.48.0", sha256="1797ac4d1f0771e3f1f25dd7972bded735fcb43f853cf52184d3d9353a6269b0")
     version("0.46.2", sha256="c447ca8ddc40fcbd7d877d7c868bc8b72807aa8823a8a8d659e19bdd515baaf2")
@@ -62,14 +63,27 @@ class Kallisto(CMakePackage):
                 autoreconf = which("autoreconf", required=True)
                 autoreconf("--install")
 
+    # 0.52.0 links the vendored htslib but no longer builds it
+    @run_before("cmake", when="@0.52: +bam")
+    def build_htslib(self):
+        with working_dir(join_path(self.stage.source_path, "ext", "htslib")):
+            which("autoreconf", required=True)("--install")
+            Executable("./configure")("--disable-bz2", "--disable-lzma", "--disable-libcurl")
+            make("lib-static")
+
     # Including '-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON' in the cmake args
     # causes bits of cmake's output to end up in the autoconf-generated
     # configure script.
     # See https://github.com/spack/spack/issues/15274 and
     # https://github.com/pachterlab/kallisto/issues/253
     def cmake_args(self):
-        return [
+        args = [
             self.define("CMAKE_VERBOSE_MAKEFILE", False),
             self.define_from_variant("USE_HDF5", "hdf5"),
             self.define_from_variant("USE_BAM", "bam"),
         ]
+        if self.spec.satisfies("@0.52: +hdf5"):
+            hdf5 = self.spec["hdf5"]
+            args.append(self.define("HDF5_INCLUDE_DIRS", hdf5.headers.directories))
+            args.append(self.define("HDF5_LIBRARIES", hdf5.libs))
+        return args
