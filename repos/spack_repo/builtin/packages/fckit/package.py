@@ -23,6 +23,7 @@ class Fckit(CMakePackage):
 
     version("master", branch="master")
     version("develop", branch="develop")
+    version("0.14.4", sha256="a8b95670a3707e4165a663b17e54a83de0fe01a48cf55c7919d1568e4efbd2cc")
     version("0.14.3", sha256="d441688e581140e725e590a35f649e9a3031fe5dd5fed63377709362e595835f")
     version("0.14.2", sha256="e12b3a2101c39ec478f1208962ef4c3d0f95ef3ef2d4ff39c804c48f8dfb147b")
     version("0.14.1", sha256="b15c3a30d4c6aaf9b97d8930bf1b7fd94b015746c421daeb3e648170b30bcbcb")
