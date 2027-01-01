@@ -20,6 +20,7 @@ class Uncrustify(CMakePackage, AutotoolsPackage):
     license("GPL-2.0-or-later")
 
     version("master", branch="master")
+    version("0.84.0", tag="uncrustify-0.84.0", commit="5a8169174b62c034ca5e0775664d37993ec39391")
     version("0.83.0", commit="1cfbe058d6a226b44a6b8c841598699e98598e77")
     version("0.74", commit="62048b01507304653ea98a74b31e0edbadaf7496")
     version("0.73", commit="25b765b4ccf1fc50302df3779188ccd402962ee0")
