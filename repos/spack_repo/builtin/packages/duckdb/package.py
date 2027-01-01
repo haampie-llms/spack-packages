@@ -89,6 +89,11 @@ class Duckdb(CMakePackage):
             env.set("SETUPTOOLS_SCM_PRETEND_VERSION", f"{self.spec.version}")
             env.set("PIP_PREFIX", self.prefix)
 
+    @when("@1.5.1:")
+    def patch(self):
+        # Writes a cache for clangd outside of the build directory
+        filter_file("clangd_cache ALL", "clangd_cache", "CMakeLists.txt", string=True)
+
     #: The commit of each release. A release archive has no git metadata, so the build would
     #: report the placeholder 0123456789 as its source_id. A client that links libduckdb, such
     #: as r-duckdb, compares this commit with the commit of its own headers.
