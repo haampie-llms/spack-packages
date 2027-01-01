@@ -15,19 +15,23 @@ class PyLibcst(PythonPackage):
 
     license("Apache-2.0")
 
+    version("1.10.0", sha256="3d0a2a2aaee4eb5f70eba9339284a67cc48d1fc7d680a081c2b5075472a58222")
     version("1.8.6", sha256="f729c37c9317126da9475bdd06a7208eb52fcbd180a6341648b45a56b4ba708b")
     version("0.4.9", sha256="01786c403348f76f274dbaf3888ae237ffb73e6ed6973e65eba5c1fc389861dd")
 
     depends_on("c", type="build")
     depends_on("python@3.9:", type=("build", "run"), when="@1.2.0:")
+    depends_on("python@:3.14", type=("build", "run"), when="@:1.8")
 
     with default_args(type="build"):
         depends_on("py-setuptools-rust", type="build")
         depends_on("py-setuptools-scm", type="build")
         depends_on("py-setuptools", type="build")
+        depends_on("rust@1.97:", type="build", when="@1.10:")
         depends_on("rust", type="build")
 
     with default_args(type=("build", "run")):
+        depends_on("py-pyyaml@6.0.4:", when="@1.10: ^python@3.15:")
         depends_on("py-pyyaml@6.0.3:", when="@1.8.6: ^python@3.14:")
         depends_on("py-pyyaml-ft@8:", when="@1.8: ^python@3.13")
         depends_on("py-pyyaml@5.2:", when="^python@:3.12")
