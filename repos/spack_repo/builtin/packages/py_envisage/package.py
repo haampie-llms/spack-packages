@@ -28,6 +28,8 @@ class PyEnvisage(PythonPackage):
     depends_on("python@3.6:", when="@5:", type=("build", "run"))
     depends_on("python@2.7:2.8,3.5:", when="@:4", type=("build", "run"))
     depends_on("py-apptools", type=("build", "run"))
+    depends_on("py-apptools@:4", when="@:4", type=("build", "run"))
+    depends_on("py-configobj", type=("build", "run"))
     depends_on("py-setuptools", type=("build", "run"))
     depends_on("py-six", when="@:4", type=("build", "run"))
     depends_on("py-traits@6.2:", when="@6:", type=("build", "run"))
