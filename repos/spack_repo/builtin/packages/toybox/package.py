@@ -16,6 +16,7 @@ class Toybox(MakefilePackage):
 
     license("0BSD", checked_by="Buldram")
 
+    version("0.8.15", sha256="44e2bab43dfe2c171743297631ce558c6d9ed38b87a66fd751cef617574b375e")
     version("0.8.12", sha256="ad88a921133ae2231d9f2df875ec0bd42af4429145caea7d7db9e02208a6fd2e")
     version("0.8.11", sha256="15aa3f832f4ec1874db761b9950617f99e1e38144c22da39a71311093bfe67dc")
     version("0.8.10", sha256="d3afee05ca90bf425ced73f527e418fecd626c5340b5f58711a14531f8d7d108")
@@ -36,7 +37,7 @@ class Toybox(MakefilePackage):
     version("0.7.4", sha256="49d74ca897501e5c981516719870fe08581726f5c018abe35ef52c6f0de113e7")
 
     conflicts("platform=darwin", when="@:0.7.8,=0.8.1")
-    conflicts("platform=freebsd", when="@:0.7.8,0.8.1:0.8.8")
+    conflicts("platform=freebsd", when="@:0.7.8,0.8.1:0.8.8,0.8.14:")
 
     variant("userland", default=True, description="Install symlinked individual commands")
     variant("static", default=False, description="Build static binary")
@@ -45,7 +46,9 @@ class Toybox(MakefilePackage):
 
     depends_on("c", type="build")
     depends_on("bash", type="build")
+    depends_on("findutils", type="build")
     depends_on("sed", type="build")
+    depends_on("libxcrypt", type="link", when="platform=linux")
     depends_on("openssl", type="link", when="+ssl")
     depends_on("zlib-api", type="link", when="+zlib")
 
