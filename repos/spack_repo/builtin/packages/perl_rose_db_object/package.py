@@ -17,6 +17,7 @@ class PerlRoseDbObject(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("0.823", sha256="b5f881e05ae77d5f9a0602a304f3239b945dc64b3686faf98d733e837a4d4978")
     version("0.820", sha256="a0077609250966636f1411bcce2493cf1e1166ba935071738eb4b713104da83b")
 
     depends_on("perl@5.6.0:", type=("build", "link", "run", "test"))
@@ -24,8 +25,9 @@ class PerlRoseDbObject(PerlPackage):
     depends_on("perl-clone@0.29:", type=("build", "run", "test"))
     depends_on("perl-datetime", type=("build", "run", "test"))
     depends_on("perl-dbi@1.40:", type=("build", "run", "test"))
-    depends_on("perl-list-moreutils", type=("build", "run", "test"))
+    depends_on("perl-list-moreutils", type=("build", "run", "test"), when="@:0.821")
     depends_on("perl-rose-datetime", type=("build", "run", "test"))
     depends_on("perl-rose-db@0.782:", type=("build", "run", "test"))
+    depends_on("perl-rose-db@0.787:", type=("build", "run", "test"), when="@0.823:")
     depends_on("perl-rose-object@0.854:", type=("build", "run", "test"))
     depends_on("perl-time-clock@1.00:", type=("build", "run", "test"))
