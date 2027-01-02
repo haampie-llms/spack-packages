@@ -29,6 +29,8 @@ class PyPybedtools(PythonPackage):
 
     depends_on("cxx", type="build")  # generated
 
+    depends_on("zlib-api")
+
     depends_on("py-setuptools@0.6c5:", type="build")
     depends_on("py-cython", type="build")
 
