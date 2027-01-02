@@ -32,7 +32,7 @@ class EprosimaFastdds(CMakePackage):
 
     depends_on("asio")
     depends_on("asio@:1.32", when="@:2.10")
-    depends_on("tinyxml2")
+    depends_on("tinyxml2+shared")
     depends_on("openssl")
     depends_on("openssl@:3", when="@:2.10")
     depends_on("foonathan-memory")
