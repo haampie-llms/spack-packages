@@ -20,4 +20,5 @@ class PerlUriFind(PerlPackage):
     version("20160806", sha256="e213a425a51b5f55324211f37909d78749d0bacdea259ba51a9855d0d19663d6")
 
     depends_on("perl@5.8.8:", type=("build", "link", "run", "test"))
+    depends_on("perl-module-build", type="build")
     depends_on("perl-uri@1.60:", type=("build", "run", "test"))
