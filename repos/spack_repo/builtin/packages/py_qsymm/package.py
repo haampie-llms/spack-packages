@@ -22,12 +22,25 @@ class PyQsymm(PythonPackage):
 
     license("BSD-2-Clause")
 
+    version("1.4.0", sha256="3920e49207f597cb41706b97a15e832c342ebbbfc3d0e20207cd7318ad205221")
     version("1.2.7", sha256="9af92a30c3f72883c744d4717e4ec30c8b48121e208c10553e8e0e428fe43bbc")
 
-    depends_on("python@3.5:", type=("build", "run"))
-    depends_on("py-setuptools", type="build")
-    depends_on("py-numpy@1.13:", type=("build", "run"))
-    depends_on("py-scipy@0.19:", type=("build", "run"))
-    depends_on("py-sympy@1.1:", type=("build", "run"))
-    depends_on("py-tinyarray", type=("build", "run"))
     depends_on("py-pytest-runner", type="build")
+
+    with default_args(type=("build", "run")):
+        depends_on("python@3.7:", when="@1.4:")
+        depends_on("python@3.5:")
+        depends_on("py-setuptools")
+        depends_on("py-numpy@1.16.2:", when="@1.4:")
+        depends_on("py-numpy@1.13:")
+        depends_on("py-scipy@1.1:", when="@1.4:")
+        depends_on("py-scipy@0.19:")
+        depends_on("py-sympy@1.3:", when="@1.4:")
+        depends_on("py-sympy@1.1:")
+        depends_on("py-tinyarray@1.2.2:", when="@1.4:")
+        depends_on("py-tinyarray")
+
+        # Historical dependencies
+        # pkg_resources
+        depends_on("py-setuptools@:81", when="@:1.2")
+        depends_on("py-sympy@:1.11", when="@:1.2")
