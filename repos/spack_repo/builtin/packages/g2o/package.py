@@ -36,6 +36,7 @@ class G2o(CMakePackage):
     depends_on("suite-sparse")
     depends_on("qt@5:+gui+opengl")
     depends_on("libqglviewer")
+    depends_on("libqglviewer@:2", when="@:20200410_git")
 
     def cmake_args(self):
         return [
