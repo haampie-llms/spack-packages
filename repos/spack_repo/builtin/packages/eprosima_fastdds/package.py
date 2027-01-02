@@ -24,6 +24,12 @@ class EprosimaFastdds(CMakePackage):
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
 
+    patch(
+        "https://github.com/eProsima/Fast-DDS/commit/add29f42591fe3d785df727aea128f250040834f.patch?full_index=1",
+        sha256="262f86f0313af1b6c800376cd6512fd17882b0755201484641bb2a703d59cc3a",
+        when="@2.10.1",
+    )
+
     depends_on("asio")
     depends_on("asio@:1.32", when="@:2.10")
     depends_on("tinyxml2")
