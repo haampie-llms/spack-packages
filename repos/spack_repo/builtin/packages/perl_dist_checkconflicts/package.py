@@ -16,3 +16,5 @@ class PerlDistCheckconflicts(PerlPackage):
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
     version("0.11", sha256="ea844b9686c94d666d9d444321d764490b2cde2f985c4165b4c2c77665caedc4")
+
+    depends_on("perl-module-runtime@0.009:", type=("build", "run"))
