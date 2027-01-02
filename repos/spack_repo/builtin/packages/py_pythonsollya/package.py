@@ -28,7 +28,7 @@ class PyPythonsollya(PythonPackage):
     depends_on("c", type="build")
 
     depends_on("gmake", type="build")
-    depends_on("py-cython", type="build")
+    depends_on("py-cython@:0", type="build")
     depends_on("py-six", type=("build", "run"))
     depends_on("py-setuptools", type="build")
     depends_on("libffi", type="build")
@@ -36,6 +36,17 @@ class PyPythonsollya(PythonPackage):
     depends_on("py-bigfloat", type=("build", "run"))
     depends_on("mpfi", type=("build", "link"))
 
+    def setup_build_environment(self, env: EnvironmentModifications) -> None:
+        # sollya.h includes headers of these packages, and is preprocessed without compiler wrapper
+        for name in ("gmp", "mpfi", "mpfr"):
+            env.prepend_path("CPATH", self.spec[name].prefix.include)
+
     @run_before("install")
     def patch(self):
         filter_file("PYTHON ?= python2", f"PYTHON ?= {python.path}", "GNUmakefile", string=True)
+        filter_file(
+            "SOLLYA_DIR = /usr/local",
+            f"SOLLYA_DIR = {self.spec['sollya'].prefix}",
+            "GNUmakefile",
+            string=True,
+        )
