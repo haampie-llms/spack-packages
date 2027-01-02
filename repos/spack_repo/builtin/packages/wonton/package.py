@@ -55,13 +55,14 @@ class Wonton(CMakePackage):
     # dependencies
     depends_on("c", type="build")
     depends_on("cxx", type="build")
-    depends_on("fortran", type="build")
+    depends_on("fortran", type="build", when="+lapacke")
 
     depends_on("cmake@3.13:", type="build")
 
-    depends_on("blas")
-    depends_on("lapack")
-    requires("^netlib-lapack +lapacke", when="+lapacke ^[virtuals=blas,lapack] netlib-lapack")
+    depends_on("blas", when="+lapacke")
+    depends_on("lapack", when="+lapacke")
+    # needs the CMake config file of LAPACKE
+    requires("%lapack=netlib-lapack+lapacke", when="+lapacke")
 
     depends_on("mpi", when="+mpi")
     depends_on("flecsi", when="+flecsi")
