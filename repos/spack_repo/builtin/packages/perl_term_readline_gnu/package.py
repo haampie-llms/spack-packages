@@ -17,4 +17,15 @@ class PerlTermReadlineGnu(PerlPackage):
     version("1.46", sha256="b13832132e50366c34feac12ce82837c0a9db34ca530ae5d27db97cf9c964c7b")
     version("1.36", sha256="9a08f7a4013c9b865541c10dbba1210779eb9128b961250b746d26702bab6925")
 
+    depends_on("c", type="build")
+
+    depends_on("ncurses")
     depends_on("readline")
+
+    def setup_build_environment(self, env: EnvironmentModifications) -> None:
+        # Makefile.PL runs executables that are linked to readline
+        for name in ("readline", "ncurses"):
+            env.prepend_path("LD_LIBRARY_PATH", self.spec[name].prefix.lib)
+
+    def configure_args(self):
+        return [f"--prefix={self.spec['readline'].prefix}:{self.spec['ncurses'].prefix}"]
