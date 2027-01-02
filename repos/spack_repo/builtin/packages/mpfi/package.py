@@ -34,6 +34,8 @@ class Mpfi(AutotoolsPackage):
         when="@1.5.4",
     )
 
+    depends_on("c", type="build")
+
     depends_on("autoconf", type="build")
     depends_on("automake", type="build")
     depends_on("libtool", type="build")

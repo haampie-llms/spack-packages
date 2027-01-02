@@ -19,6 +19,8 @@ class PerlDatetime(PerlPackage):
 
     version("1.65", sha256="0bfda7ff0253fb3d88cf4bdb5a14afb8cea24d147975d5bdf3c88b40e7ab140e")
 
+    depends_on("c", type="build")
+
     depends_on("perl@5.8.4:", type=("build", "link", "run", "test"))
     depends_on("perl-cpan-meta-check@0.011:", type=("build", "test"))
     depends_on("perl-datetime-locale@1.06:", type=("build", "run", "test"))

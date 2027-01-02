@@ -26,6 +26,8 @@ class PyWcwidth(PythonPackage):
     version("0.2.5", sha256="c4d647b99872929fdb7bdcaa4fbe7f01413ed3d98077df798530e5b04f116c83")
     version("0.1.7", sha256="3df37372226d6e63e1b1e1eda15c594bca98a22d33a23832a90998faa96bc65e")
 
+    depends_on("c", type="build", when="@0.9:")
+
     with default_args(type="build"):
         depends_on("py-hatchling", when="@0.3:0.8.5")
         depends_on("py-setuptools", when="@:0.2,0.9:")

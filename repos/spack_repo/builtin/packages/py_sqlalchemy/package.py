@@ -69,6 +69,8 @@ class PySqlalchemy(PythonPackage):
 
     conflicts("^py-greenlet@0.4.17", when="@1.4:2.0.39 ^python@:3.13")
 
+    depends_on("c", type="build")
+
     depends_on("py-greenlet@1:", when="@2.0.40: +asyncio", type=("build", "run"))
     depends_on("py-greenlet", when="@1.4: +asyncio", type=("build", "run"))
 

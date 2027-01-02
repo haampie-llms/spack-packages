@@ -18,5 +18,7 @@ class PerlParamsValidate(PerlPackage):
     version("1.31", sha256="1bf2518ef2c4869f91590e219f545c8ef12ed53cf313e0eb5704adf7f1b2961e")
     version("1.29", sha256="49a68dfb430bea028042479111d19068e08095e5a467e320b7ab7bde3d729733")
 
+    depends_on("c", type="build")
+
     depends_on("perl-module-build", type="build")
     depends_on("perl-module-implementation", type=("build", "run"))

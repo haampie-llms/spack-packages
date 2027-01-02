@@ -18,4 +18,6 @@ class PerlClassLoadXs(PerlPackage):
 
     version("0.10", sha256="5bc22cf536ebfd2564c5bdaf42f0d8a4cee3d1930fc8b44b7d4a42038622add1")
 
+    depends_on("c", type="build")
+
     depends_on("perl-class-load", type=("build", "run"))
