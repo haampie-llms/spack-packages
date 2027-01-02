@@ -19,5 +19,7 @@ class PerlDatetimeFormatMysql(PerlPackage):
 
     version("0.08", sha256="19cb70e98584655e354d2d6a8e71cc5ca902dddc3ac44416712f9163d122b9e8")
 
+    depends_on("perl-module-build", type="build")
+
     depends_on("perl-datetime", type=("build", "run", "test"))
     depends_on("perl-datetime-format-builder@0.6:", type=("build", "run", "test"))
