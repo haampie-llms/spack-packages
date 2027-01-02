@@ -16,3 +16,5 @@ class PerlDevelGlobaldestruction(PerlPackage):
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
     version("0.14", sha256="34b8a5f29991311468fe6913cadaba75fd5d2b0b3ee3bb41fe5b53efab9154ab")
+
+    depends_on("perl-sub-exporter-progressive@0.001011:", type=("build", "run"))
