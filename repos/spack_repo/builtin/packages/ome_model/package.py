@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+import shutil
+
 from spack_repo.builtin.build_systems.cmake import CMakePackage
 
 from spack.package import *
@@ -34,11 +36,17 @@ class OmeModel(CMakePackage):
     depends_on("ome-common-cpp@6.0.0", when="@6.0.0")
     # For running the xsd-fu bundled build tool.
     depends_on("python@3", type="build")
+    depends_on("python@:3.11", type="build", when="@:6.0.0")
     # From the requirements.txt of xsd-fu
     depends_on("py-genshi", type="build")
     depends_on("py-six", type="build")
     # Optional tests.
     depends_on("googletest", type="test")
+
+    @when("@:6.0.0")
+    def patch(self):
+        # use py-genshi, the bundled version does not support recent versions of Python
+        shutil.rmtree(join_path("xsd-fu", "python", "genshi"))
 
     def cmake_args(self):
         return ["-DCMAKE_CXX_STANDARD=17", "-DCMAKE_CXX_STANDARD_REQUIRED=ON"]
