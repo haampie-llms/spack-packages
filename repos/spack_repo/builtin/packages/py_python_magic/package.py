@@ -26,3 +26,9 @@ class PyPythonMagic(PythonPackage):
     depends_on("python@2.7.0:2.7,3.5:", type=("build", "run"))
     depends_on("py-setuptools", type="build")
     depends_on("file", type="run")
+
+    def setup_run_environment(self, env: EnvironmentModifications) -> None:
+        env_var = "LD_LIBRARY_PATH"
+        if self.spec.satisfies("platform=darwin"):
+            env_var = "DYLD_FALLBACK_LIBRARY_PATH"
+        env.prepend_path(env_var, self.spec["file"].prefix.lib)
