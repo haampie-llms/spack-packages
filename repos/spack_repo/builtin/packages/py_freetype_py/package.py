@@ -23,3 +23,9 @@ class PyFreetypePy(PythonPackage):
     depends_on("py-setuptools-scm@3.4: +toml", type="build")
 
     depends_on("freetype", type=("build", "run"))
+
+    def setup_run_environment(self, env: EnvironmentModifications) -> None:
+        env_var = "LD_LIBRARY_PATH"
+        if self.spec.satisfies("platform=darwin"):
+            env_var = "DYLD_FALLBACK_LIBRARY_PATH"
+        env.prepend_path(env_var, self.spec["freetype"].libs.directories[0])
