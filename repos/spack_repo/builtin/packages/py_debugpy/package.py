@@ -27,6 +27,8 @@ class PyDebugpy(PythonPackage):
     version("1.5.1", sha256="d2b09e91fbd1efa4f4fda121d49af89501beda50c18ed7499712c71a4bf3452e")
     version("1.4.1", sha256="889316de0b8ff3732927cb058cfbd3371e4cd0002ecc170d34c755ad289c867c")
 
+    depends_on("c", type="build")
+
     depends_on("python@3.10:", type=("build", "run"), when="@1.8.22:")
 
     depends_on("py-setuptools", type="build")

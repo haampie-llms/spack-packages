@@ -21,3 +21,5 @@ class PerlTermreadkey(PerlPackage):
 
     version("2.38", sha256="5a645878dc570ac33661581fbb090ff24ebce17d43ea53fd22e105a856a47290")
     version("2.37", sha256="4a9383cf2e0e0194668fe2bd546e894ffad41d556b41d2f2f577c8db682db241")
+
+    depends_on("c", type="build")
