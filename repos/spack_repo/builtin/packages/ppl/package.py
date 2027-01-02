@@ -34,6 +34,7 @@ class Ppl(Package):
 
     depends_on("gmp")
     depends_on("gmake", type="build")
+    depends_on("m4", type="build")
 
     def install(self, spec, prefix):
         configure("--prefix=%s" % prefix, "--with-gmp=%s" % spec["gmp"].prefix)
