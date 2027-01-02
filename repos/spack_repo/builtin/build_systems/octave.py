@@ -8,6 +8,7 @@ from spack.package import (
     Prefix,
     Spec,
     build_system,
+    depends_on,
     extends,
     register_builder,
     when,
@@ -30,6 +31,7 @@ class OctavePackage(PackageBase):
 
     with when("build_system=octave"):
         extends("octave")
+        depends_on("gmake", type="build")
 
 
 @register_builder("octave")
