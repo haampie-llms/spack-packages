@@ -25,6 +25,9 @@ class PyPythonsollya(PythonPackage):
         preferred=True,
     )
 
+    depends_on("c", type="build")
+
+    depends_on("gmake", type="build")
     depends_on("py-cython", type="build")
     depends_on("py-six", type=("build", "run"))
     depends_on("py-setuptools", type="build")
