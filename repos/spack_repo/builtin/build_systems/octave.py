@@ -1,6 +1,9 @@
 # Copyright Spack Project Developers. See COPYRIGHT file for details.
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
+import glob
+import os
+
 from spack.package import (
     BuilderWithDefaults,
     EnvironmentModifications,
@@ -33,6 +36,13 @@ class OctavePackage(PackageBase):
         extends("octave")
         depends_on("gmake", type="build")
 
+    def setup_run_environment(self, env: EnvironmentModifications) -> None:
+        for packinfo in sorted(glob.glob(os.path.join(self.prefix, "*", "packinfo"))):
+            package_dir = os.path.dirname(packinfo)
+            env.append_path("OCTAVE_PATH", package_dir)
+            for arch_dir in sorted(glob.glob(os.path.join(package_dir, "*-api-v*"))):
+                env.append_path("OCTAVE_PATH", arch_dir)
+
 
 @register_builder("octave")
 class OctaveBuilder(BuilderWithDefaults):
@@ -51,13 +61,17 @@ class OctaveBuilder(BuilderWithDefaults):
 
     def install(self, pkg: OctavePackage, spec: Spec, prefix: Prefix) -> None:
         """Install the package from the archive file"""
+        # The default list is in the home directory, and pkg removes the files of packages listed
+        # there when they are installed again, including those in other prefixes.
+        package_list = os.path.join(self.pkg.stage.path, "octave_packages")
         pkg.module.octave(
             "--quiet",
             "--norc",
             "--built-in-docstrings-file=/dev/null",
             "--texi-macros-file=/dev/null",
             "--eval",
-            "pkg prefix %s %s; pkg install %s" % (prefix, prefix, self.pkg.stage.archive_file),
+            "pkg prefix %s %s; pkg local_list %s; pkg install -nodeps %s"
+            % (prefix, prefix, package_list, self.pkg.stage.archive_file),
         )
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
