@@ -26,6 +26,7 @@ class PyPytestHttpbin(PythonPackage):
     depends_on("py-flask", when="@:0.2", type=("build", "run"))
     depends_on("py-decorator", when="@:0.2", type=("build", "run"))
     depends_on("py-httpbin", type=("build", "run"))
+    depends_on("py-pytest", type=("build", "run"))
     depends_on("py-six", when="@:1", type=("build", "run"))
 
     def url_for_version(self, version):
