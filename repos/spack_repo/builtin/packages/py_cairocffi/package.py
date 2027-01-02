@@ -21,3 +21,10 @@ class PyCairocffi(PythonPackage):
     depends_on("python@3.5:", type=("build", "run"))
     depends_on("py-setuptools@39.2.0:", type="build")
     depends_on("py-cffi@1.1.0:", type=("build", "run"))
+    depends_on("cairo", type=("link", "run"))
+
+    def setup_run_environment(self, env: EnvironmentModifications) -> None:
+        env_var = "LD_LIBRARY_PATH"
+        if self.spec.satisfies("platform=darwin"):
+            env_var = "DYLD_FALLBACK_LIBRARY_PATH"
+        env.prepend_path(env_var, self.spec["cairo"].libs.directories[0])
