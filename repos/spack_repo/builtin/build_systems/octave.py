@@ -57,7 +57,7 @@ class OctaveBuilder(BuilderWithDefaults):
             "--built-in-docstrings-file=/dev/null",
             "--texi-macros-file=/dev/null",
             "--eval",
-            "pkg prefix %s; pkg install %s" % (prefix, self.pkg.stage.archive_file),
+            "pkg prefix %s %s; pkg install %s" % (prefix, prefix, self.pkg.stage.archive_file),
         )
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
