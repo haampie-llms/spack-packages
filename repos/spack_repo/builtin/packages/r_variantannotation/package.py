@@ -73,4 +73,6 @@ class RVariantannotation(RPackage):
     depends_on("gmake", type="build")
 
     # Not listed but needed
+    depends_on("bzip2")
     depends_on("curl")
+    depends_on("xz")
