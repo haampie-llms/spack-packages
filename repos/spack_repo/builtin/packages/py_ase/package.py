@@ -19,6 +19,7 @@ class PyAse(PythonPackage):
 
     maintainers("alikhamze")
 
+    version("3.30.0", sha256="59e1b1e5aa208775a6eb845d4d163450015fa7390851f3e7b73dee020cd830ff")
     version("3.29.0", sha256="ef4e2caa38169e3fbbc4164764a060d1877a6692519a4bed82521328eeb0d9aa")
     version("3.28.0", sha256="74fe77ca38bf78070e24cd283f5d25be129bad6503fd26619008548518144732")
     version("3.27.0", sha256="92ada752d6866a61d2d27e0e6a4fd5b8cd86f59ca79a58f1d2fe29d7099153dc")
@@ -39,13 +40,20 @@ class PyAse(PythonPackage):
     version("3.15.0", sha256="5e22d961b1311ef4ba2d83527f7cc7448abac8cf9bddd1593bee548459263fe8")
     version("3.13.0", sha256="c4046c50debac28415b36616d79aa28e68ae2cd03c013c2aed6a1e3d465c0ee1")
 
-    with when("@3.27.0:"):
+    with when("@3.30:"):
+        depends_on("python@3.11:", type=("build", "run"))
+        depends_on("py-numpy@1.24:", type=("build", "run"))
+        depends_on("py-scipy@1.10:", type=("build", "run"))
+        depends_on("py-matplotlib@3.7:", type=("build", "run"))
+        depends_on("py-setuptools@77.0.3:", type="build")
+
+    with when("@3.27.0:3.29"):
         depends_on("python@3.10:", type=("build", "run"))
         depends_on("py-numpy@1.21.6:", type=("build", "run"))
         depends_on("py-scipy@1.8.1:", type=("build", "run"))
         depends_on("py-matplotlib@3.5.2:", type=("build", "run"))
         depends_on("py-setuptools@77.0.3:", type="build")
-        with when("@3.29.0:"):
+        with when("@3.29"):
             depends_on("py-typing-extensions@4.13.1:", type=("build", "run"))
 
     with when("@3.24.0:3.26.0"):

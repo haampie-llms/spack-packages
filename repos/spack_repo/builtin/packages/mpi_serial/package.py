@@ -18,6 +18,7 @@ class MpiSerial(AutotoolsPackage):
     # notify when the package is updated.
     maintainers("jedwards4b")
 
+    version("2.5.4", sha256="f65902cee9f1661d87859dea9804c55b5d72f7b74d8b583fd98118a66e1f4a8e")
     version("2.5.3", sha256="9575cc259a3e5f3f244c76e9b7464b59ed77159fdcb99ef7ae7019ac69ebb95e")
     version("2.5.2", sha256="a9e828d34e379cfef5a95a06be683ea9ce0acc2fce794e0b9e9d920efeb38bf0")
     version("2.5.0", sha256="2faf459ea1f37020662067e7ab6c76b926501c4b94e8fdf77591c0040ba1f006")

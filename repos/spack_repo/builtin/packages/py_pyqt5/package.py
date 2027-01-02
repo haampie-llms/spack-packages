@@ -24,6 +24,8 @@ class PyPyqt5(SIPPackage):
     depends_on("cxx", type="build")  # generated
     depends_on("c", type="build")
 
+    depends_on("python@:3.14", type=("build", "link", "run"), when="@:5.15.11")
+
     # pyproject.toml
     depends_on("py-sip@6.6.2:6", type="build")
     depends_on("py-sip@6.8.6:6", type="build", when="@5.15.11:")

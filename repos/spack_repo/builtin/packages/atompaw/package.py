@@ -22,6 +22,7 @@ class Atompaw(AutotoolsPackage):
 
     license("GPL-3.0-only")
 
+    version("4.2.0.6", sha256="20dee459f96b06fa6cc1cacd1dad640b841203eda45fe0d9410fa8d70a5052b1")
     version("4.2.0.3", sha256="9fd4f9b60e793eee10aead4296e89f0bd6e8612b729a15e2401bbd90e4e9dd2d")
     version("4.2.0.2", sha256="c16648611f5798b8e1781fb2229854c54fa63f085bd11440fdc4ecacbf0ad93e")
     version("4.2.0.1", sha256="d3476a5aa5f80f9430b81f28273c2c2a9b6e7d9c3d08c65544247bb76cd5a114")
@@ -33,6 +34,13 @@ class Atompaw(AutotoolsPackage):
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
     depends_on("fortran", type="build")  # generated
+
+    # the release tarball lacks install-sh and other autotools helper scripts
+    with when("@4.2.0.6"):
+        depends_on("autoconf", type="build")
+        depends_on("automake", type="build")
+        depends_on("libtool", type="build")
+        depends_on("m4", type="build")
 
     depends_on("lapack")
     depends_on("blas")
@@ -53,12 +61,17 @@ class Atompaw(AutotoolsPackage):
                 flags.append("-Kfast")
         return (flags, None, None)
 
+    @property
+    def force_autoreconf(self):
+        return self.spec.satisfies("@4.2.0.6")
+
     def configure_args(self):
         spec = self.spec
         linalg = spec["lapack"].libs + spec["blas"].libs
+        libxc_libs = "-lxc" if spec.satisfies("@4.1:") else "-lxcf90 -lxc"
         return [
             f"--with-linalg-libs={linalg.ld_flags}",
             "--enable-libxc",
             f"--with-libxc-incs=-I{spec['libxc'].prefix.include}",
-            f"--with-libxc-libs=-L{spec['libxc'].prefix.lib} -lxcf90 -lxc",
+            f"--with-libxc-libs={spec['libxc'].libs.search_flags} {libxc_libs}",
         ]

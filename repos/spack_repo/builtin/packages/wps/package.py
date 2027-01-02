@@ -61,6 +61,7 @@ class Wps(Package):
     # this fixes that for csh install scripts
     depends_on("time", type=("build"))
     depends_on("m4", type="build")
+    depends_on("perl", type="build")
     depends_on("libtool", type="build")
     depends_on("jasper@:2")
     phases = ["configure", "build", "install"]

@@ -16,8 +16,13 @@ class PyMarkdownInclude(PythonPackage):
 
     maintainers("wscullin")
 
+    version("0.8.1", sha256="1d0623e0fc2757c38d35df53752768356162284259d259c486b4ab6285cdbbe3")
     version("0.6.0", sha256="6f5d680e36f7780c7f0f61dca53ca581bd50d1b56137ddcd6353efafa0c3e4a2")
 
+    depends_on("python@3.7:", type=("build", "run"), when="@0.7.2:")
     depends_on("py-setuptools", type="build")
+    depends_on("py-setuptools@61:", type="build", when="@0.7.2:")
+    depends_on("py-setuptools-scm@6.2:", type="build", when="@0.7.2:")
 
     depends_on("py-markdown", type=("build", "run"))
+    depends_on("py-markdown@3:", type=("build", "run"), when="@0.7.2:")

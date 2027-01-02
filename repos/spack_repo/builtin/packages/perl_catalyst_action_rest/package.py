@@ -17,6 +17,7 @@ class PerlCatalystActionRest(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("1.22", sha256="f45b2cd80a1d596165951cb8644175e96870799439427f18d62b9df34b0f7433")
     version("1.21", sha256="ccf81bba5200d3a0ad6901f923af173a3d4416618aea08a6938baaffdef4cb20")
 
     depends_on("perl-catalyst-runtime@5.80030:", type=("build", "run", "test"))
@@ -30,3 +31,12 @@ class PerlCatalystActionRest(PerlPackage):
     depends_on("perl-params-validate@0.76:", type=("build", "run", "test"))
     depends_on("perl-test-requires", type=("build", "test"))
     depends_on("perl-uri-find", type=("build", "run", "test"))
+
+    def url_for_version(self, version):
+        if version >= Version("1.22"):
+            author = "E/ET/ETHER"
+        else:
+            author = "J/JJ/JJNAPIORK"
+        return (
+            f"https://cpan.metacpan.org/authors/id/{author}/Catalyst-Action-REST-{version}.tar.gz"
+        )

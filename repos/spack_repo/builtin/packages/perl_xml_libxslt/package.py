@@ -20,4 +20,5 @@ class PerlXmlLibxslt(PerlPackage):
     depends_on("c", type="build")  # generated
 
     depends_on("libxslt")
-    depends_on("perl-xml-libxml")
+    depends_on("perl-xml-libxml@1.70:", type=("build", "run"))
+    depends_on("pkgconfig", type="build")

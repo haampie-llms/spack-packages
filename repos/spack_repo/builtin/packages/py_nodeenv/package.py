@@ -13,6 +13,7 @@ class PyNodeenv(PythonPackage):
     homepage = "https://github.com/ekalinin/nodeenv"
     pypi = "nodeenv/nodeenv-1.3.3.tar.gz"
 
+    version("1.12.0", sha256="4ea7f88339310afebc3253f2c7a91b94bacf97d73a36a5c108962abdfaca501e")
     version("1.10.0", sha256="996c191ad80897d076bdfba80a41994c2b47c68e224c542b48feba42ba00f8bb")
     version("1.9.1", sha256="6ec12890a2dab7946721edbfbcd91f3319c6ccc9aec47be7c7e6b7011ee6645f")
     version("1.8.0", sha256="d51e0c37e64fbf47d017feac3145cdbb58836d7eee8c6f6d3b6880c5456227d2")
@@ -22,6 +23,7 @@ class PyNodeenv(PythonPackage):
     with default_args(type=("build", "run")):
         # https://github.com/ekalinin/nodeenv/commit/c1dffc5c64377cfcda9f2befd357e4791903bf39
         depends_on("python@:3.12", when="@:1.8")
+        depends_on("python@3.10:", when="@1.12:")
         depends_on("python +ssl", when="@1.5:")
         depends_on("py-setuptools", when="@1.7:")
 

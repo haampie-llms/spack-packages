@@ -26,6 +26,7 @@ class PyMayavi(PythonPackage):
     depends_on("c", type="build")  # generated
     depends_on("fortran", type="build")  # generated
 
+    depends_on("python@:3.11", when="@:4.8.1", type=("build", "run"))
     depends_on("py-setuptools", type="build")
     depends_on("py-apptools", type=("build", "run"))
     depends_on("py-envisage", type=("build", "run"))
@@ -34,6 +35,7 @@ class PyMayavi(PythonPackage):
     depends_on("py-pygments", type=("build", "run"))
     depends_on("py-traits@6:", when="@4.7.2:", type=("build", "run"))
     depends_on("py-traits@4.6:", type=("build", "run"))
+    depends_on("py-traitsui@:7", when="@:4.8.1", type=("build", "run"))
     depends_on("py-traitsui@7:", when="@4.7.2:", type=("build", "run"))
     depends_on("py-traitsui@6:", type=("build", "run"))
     depends_on("vtk+python", type=("build", "run"))

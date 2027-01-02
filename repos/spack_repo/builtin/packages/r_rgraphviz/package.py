@@ -29,8 +29,10 @@ class RRgraphviz(RPackage):
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
+    depends_on("findutils", type="build")
 
     depends_on("r+X", type=("build", "run"))
     depends_on("r@2.6.0:", type=("build", "run"))
+    depends_on("r@:4.4", type=("build", "run"), when="@:2.50")
     depends_on("r-graph", type=("build", "run"))
     depends_on("graphviz@2.16:", type="run")

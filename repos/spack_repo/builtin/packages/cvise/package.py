@@ -18,6 +18,7 @@ class Cvise(CMakePackage):
     license("NCSA")
 
     version("master", branch="master")
+    version("2.12.0", tag="v2.12.0", commit="2d0889e738e4d6c7720cc56fcdce7de153bbd1b8")
     version("2.10.0", tag="v2.10.0", commit="c8606497e354ddab273745cf823823bdd3e86bd8")
     version("2.7.0", tag="v2.7.0", commit="d9e4a50514d9931b2a1293755a7e96e0f9520032")
 
@@ -30,8 +31,11 @@ class Cvise(CMakePackage):
     depends_on("cmake@2.8.12:", type="build")
     depends_on("cmake@3.14:", when="@2.9:", type="build")
     depends_on("flex", type=("build", "run"))
-    depends_on("llvm@9.0.0:", type=("build", "run"))
+    depends_on("llvm@9.0.0:", type=("build", "link", "run"))
+    depends_on("llvm@:20", when="@:2.12", type=("build", "link", "run"))
+    depends_on("llvm@:18", when="@:2.10", type=("build", "link", "run"))
     depends_on("python@3.6:", type=("build", "run"))
+    depends_on("python@3.8:", when="@2.9:", type=("build", "run"))
     depends_on("py-pebble", type=("build", "run"))
     depends_on("py-chardet", type=("build", "run"))
     depends_on("py-psutil", type=("build", "run"))

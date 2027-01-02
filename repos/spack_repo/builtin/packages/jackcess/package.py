@@ -15,6 +15,11 @@ class Jackcess(Package):
     url = "https://sourceforge.net/projects/jackcess/files/jackcess/2.1.12/jackcess-2.1.12.jar"
 
     version(
+        "5.1.0",
+        sha256="5106e1167c7a53bab5ecfa1a81843747e3a4fe49996f94714e24b9464f97fec0",
+        expand=False,
+    )
+    version(
         "2.1.12",
         sha256="347e666d8f6abf382a0e1a7597421911423f20cf71237225f9eb53626f377f22",
         expand=False,
@@ -27,6 +32,7 @@ class Jackcess(Package):
     )
 
     extends("java", type="run")
+    extends("java@11:", type="run", when="@5:")
     depends_on("commons-lang@2.6", when="@2.1.12", type="run")
     depends_on("commons-lang@2.4", when="@1.2.14.3", type="run")
     depends_on("commons-logging@1.1.3", when="@2.1.12", type="run")

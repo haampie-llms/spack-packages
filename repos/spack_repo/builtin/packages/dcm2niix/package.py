@@ -17,6 +17,9 @@ class Dcm2niix(CMakePackage):
     license("BSD-3-Clause AND MIT", checked_by="Markus92")
 
     version(
+        "1.0.20261029", sha256="be5d1a54604672110ec090fdb3a47904f8e742bbf0dbe193ccff85d33af3c5b7"
+    )
+    version(
         "1.0.20260724", sha256="be6478b15aaf1e0c396df242e272a6a695966dc916672f519844ad1682b59e59"
     )
     version(

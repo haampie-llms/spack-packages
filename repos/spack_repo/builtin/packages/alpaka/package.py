@@ -21,6 +21,7 @@ class Alpaka(CMakePackage, CudaPackage):
     license("MPL-2.0-no-copyleft-exception")
 
     version("develop", branch="develop")
+    version("3.0.0", sha256="9afd1c14f445127aeeca9f29b5d17a33cdb0b9e974418a96d9f880b370b854f2")
     version("2.2.0", sha256="b38dc3f461da261a746956bd84ae85c62a9b3ef13c078c94bceb9783ae94d1f2")
     version("2.1.1", sha256="2d30a43594c55067297947b0ec83300e4f2899497464c5cc6f142c823f3ea1b2")
     # 2.1.0 is deprecated due to the buffer/view arrow operator bug
@@ -42,14 +43,13 @@ class Alpaka(CMakePackage, CudaPackage):
         multi=True,
         values=(
             "serial",
-            "threads",
             "tbb",
             "omp2_gridblock",
-            "omp2_blockthread",
             "cuda",
-            "cuda_only",
             "hip",
-            "hip_only",
+            conditional(
+                "threads", "omp2_blockthread", "cuda_only", "hip_only", when="@:2,develop"
+            ),
         ),
         description="Backends to enable",
         default="serial",
@@ -62,11 +62,15 @@ class Alpaka(CMakePackage, CudaPackage):
     variant(
         "boost_atomic_ref",
         default=False,
-        when="@2:",
+        when="@2,develop",
         description="To use atomic ref from boost, if C++20 std::atomic_ref is not available",
     )
-    depends_on("boost@1.74:")
-    depends_on("boost@1.78:+atomic", when="@2: +boost_atomic_ref")
+    depends_on("boost@1.74:", when="@:2,develop")
+    depends_on("boost@1.78:+atomic", when="@2,develop +boost_atomic_ref")
+
+    depends_on("intel-tbb@2021.10:", when="@3 backend=tbb")
+    depends_on("cuda", when="@3 backend=cuda")
+    depends_on("hip@6:", when="@3 backend=hip")
 
     depends_on("cmake@3.18:")
     depends_on("cmake@3.22:", when="@1:")
@@ -83,6 +87,17 @@ class Alpaka(CMakePackage, CudaPackage):
 
     def cmake_args(self):
         spec = self.spec
+        if spec.satisfies("@3"):
+            return [
+                self.define("alpaka_DEP_OMP", spec.satisfies("backend=omp2_gridblock")),
+                self.define("alpaka_DEP_TBB", spec.satisfies("backend=tbb")),
+                self.define("alpaka_DEP_CUDA", spec.satisfies("backend=cuda")),
+                self.define("alpaka_DEP_HIP", spec.satisfies("backend=hip")),
+                self.define("alpaka_DEP_HWLOC", "OFF"),
+                self.define_from_variant("alpaka_EXAMPLES", "examples"),
+                self.define("alpaka_TESTS", self.run_tests),
+            ]
+
         args = []
         if spec.satisfies("backend=serial"):
             args.append(self.define("ALPAKA_ACC_CPU_B_SEQ_T_SEQ_ENABLE", True))

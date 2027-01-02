@@ -17,9 +17,17 @@ class PerlCatalystPluginStaticSimple(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("0.38", sha256="04eb67ebdc787327f77ef2c73976abecf93f9aefca0a718522fe98b8ca5238b0")
     version("0.37", sha256="5a4d85a3588cd4e83f1b002581412e7d71b7d57f66056e5d87a36f93d89c9e7c")
 
     depends_on("perl-catalyst-runtime@5.80008:", type=("build", "run", "test"))
     depends_on("perl-mime-types@2.03:", type=("build", "run", "test"))
     depends_on("perl-moose", type=("build", "run", "test"))
     depends_on("perl-namespace-autoclean", type=("build", "run", "test"))
+
+    def url_for_version(self, version):
+        if version >= Version("0.38"):
+            author = "E/ET/ETHER"
+        else:
+            author = "I/IL/ILMARI"
+        return f"https://cpan.metacpan.org/authors/id/{author}/Catalyst-Plugin-Static-Simple-{version}.tar.gz"

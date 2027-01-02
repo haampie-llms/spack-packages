@@ -17,3 +17,5 @@ class PerlPadwalker(PerlPackage):
 
     version("2.5", sha256="07b26abb841146af32072a8d68cb90176ffb176fd9268e6f2f7d106f817a0cd0")
     version("2.2", sha256="fc1df2084522e29e892da393f3719d2c1be0da022fdd89cff4b814167aecfea3")
+
+    depends_on("c", type="build")

@@ -17,13 +17,17 @@ class PyIsal(PythonPackage):
 
     license("PSF-2.0")
 
+    version("1.9.1", sha256="d210dca02a689ef2af709d2c62d2daac2e36b5d2fa06e6dc0d023c83fee77e91")
     version("1.1.0", sha256="1364f4e3255a57d51c01422ab3ae785a43c076d516ebf49f6a25adecf8232105")
     version("1.0.0", sha256="a30369de6852109eef8ca1bdd46d7e4b5c4517846a25acfc707cbb19db66ac80")
 
     depends_on("c", type="build")  # generated
 
     depends_on("python@3.7:", type=("build", "run"))
+    depends_on("python@3.11:", type=("build", "run"), when="@1.9:")
     depends_on("py-setuptools@51:", type="build")
+    depends_on("py-setuptools@77:", type="build", when="@1.8:")
+    depends_on("py-setuptools-scm@8:", type="build", when="@1.8:")
     depends_on("libisal")
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:

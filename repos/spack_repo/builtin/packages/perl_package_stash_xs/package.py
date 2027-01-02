@@ -18,6 +18,8 @@ class PerlPackageStashXs(PerlPackage):
     version("0.30", sha256="26bad65c1959c57379b3e139dc776fbec5f702906617ef27cdc293ddf1239231")
     version("0.28", sha256="23d8c5c25768ef1dc0ce53b975796762df0d6e244445d06e48d794886c32d486")
 
+    depends_on("c", type="build")
+
     def url_for_version(self, version):
         if self.spec.satisfies("@0.29:"):
             return f"https://cpan.metacpan.org/authors/id/E/ET/ETHER/Package-Stash-XS-{version}.tar.gz"

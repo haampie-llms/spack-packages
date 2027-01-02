@@ -50,7 +50,8 @@ class Gdl(CMakePackage):
     depends_on("proj@:5", when="+proj")
     depends_on("wxwidgets", when="+wx")
 
-    depends_on("eigen")
+    depends_on("eigen@3.2.4:")
+    depends_on("eigen@:3", when="@:0.9.9")
     depends_on("fftw")
     depends_on("gsl")
     depends_on("jpeg")
@@ -116,7 +117,7 @@ class Gdl(CMakePackage):
         if self.spec.satisfies("+python"):
             args += ["-DPYTHON_MODULE=ON"]
         else:
-            args += ["-DPYTHON_MODULE=OFF"]
+            args += ["-DPYTHON=OFF", "-DPYTHON_MODULE=OFF"]
 
         if self.spec.satisfies("+wx"):
             args += ["-DWXWIDGETS=ON"]

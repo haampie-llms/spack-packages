@@ -15,6 +15,7 @@ class Polymake(Package):
 
     license("GPL-2.0-or-later")
 
+    version("4.15", sha256="5a50dc9ef35c0c1da032dd9ada5feec5ed7c5dde58325bc4db72c9da3e68a687")
     version("3.5", sha256="c649f8536ccef5a5e22b82c514a09278ebcd99d0815aa7170461fe12843109bd")
     version("3.0r2", sha256="e7c0f8e3a45ea288d2fb4ae781a1dcea913ef9c275fed401632cdb11a672d6dc")
     version("3.0r1", sha256="cdc223716b1cc3f4f3cc126089a438f9d12390caeed78291a87565717c7b504d")
@@ -30,12 +31,15 @@ class Polymake(Package):
     # for instance depends_on('boost +filesystem')
     # See https://github.com/spack/spack/pull/22303 for reference
     depends_on(Boost.with_default_variants)
-    depends_on("cddlib")
+    depends_on("cddlib+gmp")
+    depends_on("flint@2.5.2:", when="@3.5:")
+    depends_on("flint@:2", when="@3.5:4.10")
     depends_on("gmp")
     depends_on("lrslib")
     depends_on("mpfr")
     depends_on("ninja", type="build", when="@3.2:")
     depends_on("perl")
+    depends_on("perl@:5.42", when="@:4.15")
     depends_on("perl-json")
     depends_on("perl-termreadkey")
     depends_on("perl-term-readline-gnu")
@@ -47,8 +51,18 @@ class Polymake(Package):
     depends_on("readline")
     depends_on("gmake", type="build")
 
+    @when("@4.11:")
+    def patch(self):
+        # accept --without-polydb when the build runs configure again
+        filter_file(
+            "qw( mongoc ",
+            "qw( polydb mongoc ",
+            "bundled/polydb/support/configure.pl",
+            string=True,
+        )
+
     def install(self, spec, prefix):
-        configure(
+        args = [
             "--prefix=%s" % prefix,
             "--with-bliss=%s" % spec["bliss"].prefix,
             "--with-boost=%s" % spec["boost"].prefix,
@@ -57,6 +71,20 @@ class Polymake(Package):
             "--with-lrs=%s" % spec["lrslib"].prefix,
             "--with-mpfr=%s" % spec["mpfr"].prefix,
             "--with-ppl=%s" % spec["ppl"].prefix,
-        )
+        ]
+        if spec.satisfies("@3.5:"):
+            args.extend(
+                [
+                    "--with-flint=%s" % spec["flint"].prefix,
+                    "--without-java",
+                    "--without-native",
+                    "--without-scip",
+                    "--without-singular",
+                    "--without-soplex",
+                ]
+            )
+        if spec.satisfies("@4.11:"):
+            args.append("--without-polydb")
+        configure(*args)
         make()
         make("install")

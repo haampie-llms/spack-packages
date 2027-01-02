@@ -8,6 +8,7 @@ from spack.package import (
     Prefix,
     Spec,
     build_system,
+    depends_on,
     extends,
     register_builder,
     when,
@@ -30,6 +31,7 @@ class OctavePackage(PackageBase):
 
     with when("build_system=octave"):
         extends("octave")
+        depends_on("gmake", type="build")
 
 
 @register_builder("octave")
@@ -55,7 +57,7 @@ class OctaveBuilder(BuilderWithDefaults):
             "--built-in-docstrings-file=/dev/null",
             "--texi-macros-file=/dev/null",
             "--eval",
-            "pkg prefix %s; pkg install %s" % (prefix, self.pkg.stage.archive_file),
+            "pkg prefix %s %s; pkg install %s" % (prefix, prefix, self.pkg.stage.archive_file),
         )
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:

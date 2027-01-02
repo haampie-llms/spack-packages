@@ -21,6 +21,10 @@ class PyBigfloat(PythonPackage):
 
     depends_on("python@2.7:2.8,3.5:", type=("build", "run"))
     depends_on("py-setuptools", type="build")
+    depends_on("py-cython", type="build")
     depends_on("py-six", type=("build", "run"))
     depends_on("gmp", type="link")
     depends_on("mpfr", type=("build", "link"))
+
+    def patch(self):
+        filter_file("USE_CYTHON = False", "USE_CYTHON = True", "setup.py", string=True)

@@ -17,6 +17,7 @@ class Librsb(AutotoolsPackage):
 
     license("LGPL-3.0-only")
 
+    version("1.3.0.3", sha256="f9d343f9e24bceb1d6f76c3db0617ad326eb246891b51424f3931a8f3965bf5f")
     version("1.3.0.2", sha256="18c6fc443fa1cfd2a8110f7d4b88d5bbcb493b9e85b3a62014b8bb57a848e04f")
     version("1.3.0.1", sha256="3fc024a410f94aca2a7139ae79f4d713b11fa83304293630c363786874c17db4")
     version("1.3.0.0", sha256="2ac8725d1f988f57df9383ae6b0bb2ed221ec935187d31ebb62ea95ee868a790")

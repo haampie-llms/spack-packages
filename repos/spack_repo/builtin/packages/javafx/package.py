@@ -9,6 +9,28 @@ from spack_repo.builtin.build_systems.generic import Package
 from spack.package import *
 
 _versions = {
+    "21.0.13": {
+        "linux": {
+            "aarch64": (
+                "https://download2.gluonhq.com/openjfx/21.0.13/openjfx-21.0.13_linux-aarch64_bin-sdk.zip",
+                "a8eccb541b272a180f022562fa2c7fa443ee6c99f159fb4bd81fc38138310f01",
+            ),
+            "x86_64": (
+                "https://download2.gluonhq.com/openjfx/21.0.13/openjfx-21.0.13_linux-x64_bin-sdk.zip",
+                "400e44bdc8c9cc6f8f9aca691bd7590fabb723370dd075c71550566dad18c772",
+            ),
+        },
+        "darwin": {
+            "arm64": (
+                "https://download2.gluonhq.com/openjfx/21.0.13/openjfx-21.0.13_osx-aarch64_bin-sdk.zip",
+                "59e8facf371f62c02c0668841ae8a7ef0e6424d54203e03f466d4b58100a43f4",
+            ),
+            "x86_64": (
+                "https://download2.gluonhq.com/openjfx/21.0.13/openjfx-21.0.13_osx-x64_bin-sdk.zip",
+                "4a8a9e23ad5b2aa7913c131fed816836ede2c2913d7676f351d075a360ac9d13",
+            ),
+        },
+    },
     "21.0.8": {
         "linux": {
             "x86_64": (
@@ -80,7 +102,8 @@ class Javafx(Package):
     for i in _versions:
         try:
             url, sha256 = _versions[i][platform.system().lower()][platform.machine()]
-            version(i, url=url, sha256=sha256)
+            # CVE-2026-43660, CVE-2026-6732, CVE-2026-91385
+            version(i, url=url, sha256=sha256, deprecated=i != "21.0.13")
         except KeyError:
             continue
 

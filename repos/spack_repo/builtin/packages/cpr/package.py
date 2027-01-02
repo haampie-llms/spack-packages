@@ -16,6 +16,7 @@ class Cpr(CMakePackage):
     maintainers("prudhomm")
     license("MIT")
 
+    version("1.15.1", sha256="c2fc62a030c4ca5d7c3517e8068531297f938bf4ab52bf951d4fc9bbc9222716")
     version("1.11.0", sha256="fdafa3e3a87448b5ddbd9c7a16e7276a78f28bbe84a3fc6edcfef85eca977784")
     version("1.10.5", sha256="c8590568996cea918d7cf7ec6845d954b9b95ab2c4980b365f582a665dea08d8")
     version("1.10.4", sha256="88462d059cd3df22c4d39ae04483ed50dfd2c808b3effddb65ac3b9aa60b542d")
@@ -26,16 +27,24 @@ class Cpr(CMakePackage):
 
     depends_on("cxx", type="build")
 
+    depends_on("cmake@3.18:", type="build", when="@1.14.2:")
+    depends_on("cmake@3.24:", type="build", when="@1.15:")
+
     depends_on("curl")
     depends_on("git", type="build")
 
     def cmake_args(self):
         _force = "_FORCE" if self.spec.satisfies("@:1.9") else ""
 
-        return [
+        args = [
             self.define("CPR_USE_SYSTEM_GTEST", True),
             self.define(f"CPR{_force}_USE_SYSTEM_CURL", True),
             self.define("CPR_ENABLE_SSL", True),
             self.define_from_variant("BUILD_SHARED_LIBS", "shared"),
             self.define_from_variant("CMAKE_POSITION_INDEPENDENT_CODE", "pic"),
         ]
+
+        if self.spec.satisfies("@1.15:"):
+            args.append(self.define("CPR_WARNINGS_AS_ERRORS", False))
+
+        return args

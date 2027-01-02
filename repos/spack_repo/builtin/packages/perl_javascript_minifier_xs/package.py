@@ -19,5 +19,7 @@ class PerlJavascriptMinifierXs(PerlPackage):
 
     version("0.15", sha256="5d9b034f58f0b6ff5b64647bd3c5a9ce05b2a70edee339fbc3173aee747cc050")
 
+    depends_on("c", type="build")
+
     depends_on("perl@5.8.1:", type=("build", "link", "run", "test"))
     depends_on("perl-test-diaginc@0.002:", type=("build", "test"))

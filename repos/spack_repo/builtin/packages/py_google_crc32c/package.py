@@ -18,6 +18,7 @@ class PyGoogleCrc32c(PythonPackage):
 
     license("Apache-2.0")
 
+    version("1.9.1", sha256="e47d676744bbfbabe31c9d05f3edb826456b0f38a2522709c10f75975c628c08")
     version("1.8.0", sha256="a428e25fb7691024de47fecfbff7ff957214da51eddded0da0ae0e0f03a2cf79")
     version("1.3.0", sha256="276de6273eb074a35bc598f8efbc00c7869c5cf2e29c90748fccc8c898c244df")
 
@@ -25,6 +26,7 @@ class PyGoogleCrc32c(PythonPackage):
 
     depends_on("py-setuptools", type="build")
     depends_on("python@3.9:", type=("build", "run"))
+    depends_on("python@3.10:", type=("build", "run"), when="@1.9:")
     depends_on("google-crc32c", type=("build", "run"))
 
     def url_for_version(self, version):

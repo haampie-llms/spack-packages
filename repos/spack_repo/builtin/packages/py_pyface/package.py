@@ -20,6 +20,7 @@ class PyPyface(PythonPackage):
 
     license("EPL-1.0")
 
+    version("8.0.0", sha256="7e13618347b7a648ed20cdbd4fd1a51648f5010291f35e4e0ff1bf70a720cbf8")
     version("7.3.0", sha256="a7031ec4cfff034affc822e47ff5e6c1a0272e576d79465cdbbe25f721740322")
     version("6.1.2", sha256="7c2ac3d5cbec85e8504b3b0b63e9307be12c6d710b46bae372ce6562d41f4fbc")
 
@@ -31,14 +32,17 @@ class PyPyface(PythonPackage):
         multi=False,
     )
 
+    depends_on("python@3.7:", when="@8:", type=("build", "run"))
+    depends_on("py-setuptools@61:", when="@8:", type="build")
     depends_on("py-setuptools", type="build")
-    depends_on("py-importlib-metadata", when="@7.2:", type=("build", "run"))
-    depends_on("py-importlib-resources@1.1:", when="@7.2:", type=("build", "run"))
+    depends_on("py-importlib-metadata", when="@7.2:7", type=("build", "run"))
+    depends_on("py-importlib-resources@1.1:", when="@7.2:7", type=("build", "run"))
     depends_on("py-traits@6.2:", when="@7.3:", type=("build", "run"))
     depends_on("py-traits@6:", when="@7:", type=("build", "run"))
     depends_on("py-traits", type=("build", "run"))
 
     conflicts("backend=pyside2", when="@:6")
+    conflicts("backend=pyqt", when="@8:")
 
     # Backends
     with when("backend=wx"):

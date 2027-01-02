@@ -61,6 +61,8 @@ class PyPyproj(PythonPackage):
 
     # In setup.py (PROJ_MIN_VERSION)
     # https://pyproj4.github.io/pyproj/stable/installation.html#installing-from-source
+    depends_on("c", type="build")
+
     depends_on("proj@9.4:", when="@3.7.2:")
     depends_on("proj@9.2:", when="@3.7:")
     depends_on("proj@9:", when="@3.5:")

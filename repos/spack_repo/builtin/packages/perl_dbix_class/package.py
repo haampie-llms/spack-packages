@@ -17,6 +17,7 @@ class PerlDbixClass(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("0.082844", sha256="e0784e3861a197ad5aa17396f18901f0aaa8bab04a4330cb50038337ec30ca7f")
     version("0.082843", sha256="341e0b6ecb29d8c49174a6c09d7c6dbf38729ba4015ee7fd70360a4ffee1f251")
 
     depends_on("perl@5.8.1:", type=("build", "link", "run", "test"))

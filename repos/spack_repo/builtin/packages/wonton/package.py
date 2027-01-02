@@ -55,13 +55,14 @@ class Wonton(CMakePackage):
     # dependencies
     depends_on("c", type="build")
     depends_on("cxx", type="build")
-    depends_on("fortran", type="build")
+    depends_on("fortran", type="build", when="+lapacke")
 
     depends_on("cmake@3.13:", type="build")
 
-    depends_on("blas")
-    depends_on("lapack")
-    requires("^netlib-lapack +lapacke", when="+lapacke ^[virtuals=blas,lapack] netlib-lapack")
+    depends_on("blas", when="+lapacke")
+    depends_on("lapack", when="+lapacke")
+    # needs the CMake config file of LAPACKE
+    requires("%lapack=netlib-lapack+lapacke", when="+lapacke")
 
     depends_on("mpi", when="+mpi")
     depends_on("flecsi", when="+flecsi")
@@ -76,7 +77,7 @@ class Wonton(CMakePackage):
     # TODO: replace this with an explicit list of components of Boost,
     # for instance depends_on('boost +filesystem')
     # See https://github.com/spack/spack/pull/22303 for reference
-    depends_on(Boost.with_default_variants, when="@:1.2.10 ~thrust")
+    depends_on(Boost.with_default_variants, when="~thrust")
 
     # CUDA library
     depends_on("cuda", when="+cuda")

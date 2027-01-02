@@ -31,6 +31,7 @@ class RVariantannotation(RPackage):
 
     depends_on("r@2.8.0:", type=("build", "run"))
     depends_on("r@4.0.0:", type=("build", "run"), when="@1.40.0:")
+    depends_on("r@:4.4", type=("build", "run"), when="@:1.50")
     depends_on("r-biocgenerics@0.15.3:", type=("build", "run"))
     depends_on("r-biocgenerics@0.37.0:", type=("build", "run"), when="@1.40.0:")
     depends_on("r-matrixgenerics", type=("build", "run"), when="@1.36.0:")
@@ -72,4 +73,6 @@ class RVariantannotation(RPackage):
     depends_on("gmake", type="build")
 
     # Not listed but needed
+    depends_on("bzip2")
     depends_on("curl")
+    depends_on("xz")

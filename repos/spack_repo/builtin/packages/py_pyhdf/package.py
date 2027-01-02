@@ -21,6 +21,7 @@ class PyPyhdf(PythonPackage):
     license("MIT")
 
     version("master", branch="master")
+    version("0.11.7", sha256="5c015589e0d01c191f70855a016ccd8c19106aba7390c9204f3e2a1b7080d335")
     version("0.11.4", sha256="f4d48ee6f297be76e07b1a31710ef898caa31757dfdf173e5a4b94988ea76164")
     version("0.10.4", sha256="ea09b2bdafc9be0f7f43d72ff122d8efbde61881f4da3a659b33be5e29215f93")
 
@@ -28,6 +29,7 @@ class PyPyhdf(PythonPackage):
 
     # Python versions
     depends_on("py-setuptools", type="build")
+    depends_on("py-setuptools-scm", type="build", when="@0.11.6:")
 
     # hdf4, libjpeg and zlib are (build+link)-time dependencies, unlike py-numpy
     depends_on("zlib-api")

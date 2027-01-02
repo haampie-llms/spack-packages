@@ -31,10 +31,10 @@ class Gcta(CMakePackage):
     depends_on("intel-oneapi-mkl", when="target=x86_64:")
     depends_on("openblas", when="target=aarch64:")
     depends_on("eigen@3.3.1", when="@1.91.2")
-    depends_on("eigen@3.3.7:", when="@1.94.0beta:")
+    depends_on("eigen@3.3.7:3.3", when="@1.94.0beta:")
     depends_on("boost@1.79:", when="@1.94.0beta:")
     depends_on("zlib-api")
-    depends_on("sqlite@3.3.1:", when="@1.94.0beta:")
+    depends_on("sqlite@3.31.1:", when="@1.94.0beta:")
     depends_on("zstd@1.4.4:", when="@1.94.0beta:")
     depends_on("spectra", when="@1.94.0beta:")
     depends_on("gsl", when="@1.94.0beta:")
@@ -50,6 +50,15 @@ class Gcta(CMakePackage):
         ]
         for s in strings:
             filter_file(s, "", "CMakeLists.txt", string=True)
+
+        # boost 1.82 and later require C++14
+        if self.spec.satisfies("@1.94.0beta"):
+            filter_file(
+                "SET(CMAKE_CXX_STANDARD 11)",
+                "SET(CMAKE_CXX_STANDARD 14)",
+                "CMakeLists.txt",
+                string=True,
+            )
 
     def flag_handler(self, name, flags):
         # To compile with newer compilers like gcc-13, gcta needs to include <cstdint>:

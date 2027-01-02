@@ -28,6 +28,11 @@ class Picard(Package):
     # They started distributing a single jar file at v2.6.0, prior to
     # that it was a .zip file with multiple .jar and .so files
     version(
+        "3.5.0",
+        sha256="b7d97861c3a54ba5a421f5a317f38382f955803862d30ef4aca2bcdc54943631",
+        expand=False,
+    )
+    version(
         "3.3.0",
         sha256="58819a7660646b74b34e282f5d4d21c8dbaea22ddeff96e3258755dafa0f86dc",
         expand=False,

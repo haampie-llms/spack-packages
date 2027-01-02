@@ -17,3 +17,9 @@ class PerlClassLoad(PerlPackage):
 
     version("0.25", sha256="2a48fa779b5297e56156380e8b32637c6c58decb4f4a7f3c7350523e11275f8f")
     version("0.24", sha256="0bb983da46c146534fc77a556d6e40d925142f2eb43103534025ee545265ca36")
+
+    depends_on("perl-data-optlist@0.110:", type=("build", "run"))
+    depends_on("perl-module-implementation@0.04:", type=("build", "run"))
+    depends_on("perl-module-runtime@0.012:", type=("build", "run"))
+    depends_on("perl-package-stash@0.14:", type=("build", "run"))
+    depends_on("perl-try-tiny", type=("build", "run"))

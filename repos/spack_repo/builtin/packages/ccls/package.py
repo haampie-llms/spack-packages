@@ -19,6 +19,9 @@ class Ccls(CMakePackage):
     license("Apache-2.0")
 
     version(
+        "0.20261004", sha256="8e022718ac8d54aef36cd728a177ad036994d7abf535941b948ae14d1a9085dd"
+    )
+    version(
         "0.20241108", sha256="76224663c3554eef9102dca66d804874d0252312d7c7d02941c615c87dcb68af"
     )
     version(
@@ -41,6 +44,8 @@ class Ccls(CMakePackage):
     depends_on("c", type="build")
 
     depends_on("cmake@3.8:", type="build")
+    depends_on("llvm@10:", when="@0.20250815:")
+    depends_on("llvm@:24", when="@:0.20261004")
     depends_on("llvm@10:19", when="@=0.20241108")
     depends_on("llvm@7:19", when="@=0.20240505")
     depends_on("llvm@7:18", when="@:0.20240202")

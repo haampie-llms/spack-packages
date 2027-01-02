@@ -22,6 +22,8 @@ class Passt(MakefilePackage):
         url="https://passt.top/passt/snapshot/passt-2025_01_21.4f2c8e7.tar.gz",
     )
 
+    depends_on("c", type="build")
+
     def install(self, spec, prefix):
         mkdirp(prefix.bin)
         make()

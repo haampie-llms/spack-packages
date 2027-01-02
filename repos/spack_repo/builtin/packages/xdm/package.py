@@ -16,6 +16,7 @@ class Xdm(AutotoolsPackage, XorgPackage):
 
     license("MIT")
 
+    version("1.1.17", sha256="b1d1db9ba7fd96d50e0b6cf743be2b9ff954f7969a7a9b74d1951b89ec15ca9c")
     version("1.1.16", sha256="931013642b7fab893f374eb1aa6f9ad043c88b654802fc51f841cea76aff44e0")
     version("1.1.14", sha256="bcc543c3c120094d58d9cc9837958d4303693c2116ba342ba3dd9440137b4026")
     version("1.1.13", sha256="2f05aa58c205dcf10443ba414d27535b74ec11466dc95228343b0ce4f0c2a307")
@@ -24,6 +25,7 @@ class Xdm(AutotoolsPackage, XorgPackage):
 
     depends_on("c", type="build")  # generated
 
+    depends_on("libxcrypt", when="platform=linux")
     depends_on("libxmu")
     depends_on("libx11")
     depends_on("libxau")
@@ -37,3 +39,10 @@ class Xdm(AutotoolsPackage, XorgPackage):
 
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        args = [f"--with-appdefaultdir={self.prefix.share.X11.join('app-defaults')}"]
+        return args
+
+    def setup_run_environment(self, env: EnvironmentModifications) -> None:
+        env.prepend_path("XFILESEARCHPATH", self.prefix.share.X11.join("app-defaults/%N"))

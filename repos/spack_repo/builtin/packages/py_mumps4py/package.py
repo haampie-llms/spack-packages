@@ -11,10 +11,12 @@ class PyMumps4py(PythonPackage):
 
     maintainers = ["williampiat3"]
 
+    version("1.0.1", sha256="b6dfccecbd3802fe80ae07266b225667bc55af2a12e39643c028d5b7b343b1a1")
     version("1.0.0", sha256="634dd52a9942e88a430d6c8b519cbf6e50db77dd5f1be1cb04e5ab3f3e9da8ba")
 
     # build dependencies
     with default_args(type="build"):
+        depends_on("c")
         depends_on("cmake")
         depends_on("py-setuptools")
         depends_on("py-cython")

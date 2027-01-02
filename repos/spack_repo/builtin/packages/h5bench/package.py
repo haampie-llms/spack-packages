@@ -22,6 +22,7 @@ class H5bench(CMakePackage):
     version("latest", branch="master", submodules=True)
     version("develop", branch="develop", submodules=True)
 
+    version("1.6", tag="1.6", commit="675c86d11832c625f1d71e63d7626308170ba8c5", submodules=True)
     version("1.4", commit="67a3e6d91508e5ab77db79c6187b2eb3c96119e0", submodules=True)
     version("1.3", commit="ec75a466a77c337b4252c0afe1055c7fbe841e16", submodules=True)
 
@@ -38,10 +39,13 @@ class H5bench(CMakePackage):
     depends_on("fortran", type="build")  # generated
 
     depends_on("cmake@3.10:", type="build")
+    depends_on("cmake@3.18:", type="build", when="@1.5:+amrex")
+    depends_on("cmake@3.18:", type="build", when="@1.5:+all")
     depends_on("mpi")
     depends_on("python", type=("build", "run"))
     depends_on("hdf5+mpi@1.12.0:1,develop-1.12:")
-    depends_on("hdf5-vol-async@1.5", when="+async")
+    depends_on("hdf5-vol-async@1.7:", when="@1.5:+async")
+    depends_on("hdf5-vol-async@1.5", when="@:1.4+async")
     depends_on("parallel-netcdf", when="+e3sm")
     depends_on("parallel-netcdf", when="+all")
 

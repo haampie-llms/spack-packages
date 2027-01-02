@@ -2,12 +2,14 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+from spack_repo.builtin.build_systems import makefile
 from spack_repo.builtin.build_systems.makefile import MakefilePackage
+from spack_repo.builtin.build_systems.python import PythonPackage
 
 from spack.package import *
 
 
-class GitImerge(MakefilePackage):
+class GitImerge(PythonPackage, MakefilePackage):
     """git-imerge: Incremental merge & rebase for git
 
     Perform a merge between two branches incrementally. If
@@ -30,16 +32,27 @@ class GitImerge(MakefilePackage):
 
     license("GPL-2.0-or-later")
 
+    build_system(
+        conditional("python_pip", when="@1.2:"),
+        conditional("makefile", when="@:1.1"),
+        default="python_pip",
+    )
+
+    version("1.2.0", sha256="cd80a817bc8dd4b5642f83610237e855fc0a23f5c11978d6f7d021cfb0e87bb2")
     version("1.1.0", sha256="62692f43591cc7d861689c60b68c55d7b10c7a201c1026096a7efc771df2ca28")
     version("1.0.0", sha256="2ef3a49a6d54c4248ef2541efc3c860824fc8295a7226760f24f0bb2c5dd41f2")
 
-    depends_on("python@2.6:")
+    depends_on("python@2.6:", type=("build", "run"))
+    depends_on("python@2.7:2,3.4:", when="@1.2:", type=("build", "run"))
+    depends_on("py-setuptools", when="@1.2:", type="build")
     depends_on("git")
 
+
+class MakefileBuilder(makefile.MakefileBuilder):
     # Package copies a Python script and bash-completion files, so
     # there's no need to "build" anything.
-    def build(self, spec, prefix):
+    def build(self, pkg, spec, prefix):
         pass
 
-    def install(self, spec, prefix):
+    def install(self, pkg, spec, prefix):
         make("DESTDIR={0}".format(prefix), "PREFIX=", "install")

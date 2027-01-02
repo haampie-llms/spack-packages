@@ -17,6 +17,7 @@ class Voms(AutotoolsPackage):
 
     license("Apache-2.0", checked_by="wdconinc")
 
+    version("2.1.4", sha256="8e09d7e5964f905ecd077ddf89a3ebd539bcf62414a27e5b16ec8315c478a294")
     version("2.1.2", sha256="171cfa66b000422761b2a534a84ad88b646c675ff7910409b08b900775dbf035")
     version("2.1.0", sha256="2fd2468620af531c02e9ac495aaaf2a8d5b8cfbe24d4904f2e8fa7f64cdeeeec")
 
@@ -30,6 +31,8 @@ class Voms(AutotoolsPackage):
     depends_on("pkgconfig", type="build")
 
     depends_on("openssl")
+    depends_on("openssl@1.1:", when="@2.1.4:")
+    depends_on("openssl@:3", when="@:2.1.3")
     depends_on("gsoap@2.7:")
     depends_on("expat")
     depends_on("zlib-api")
