@@ -44,3 +44,5 @@ class PyBlosc(PythonPackage):
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
         if self.spec.satisfies("^c-blosc"):
             env.set("USE_SYSTEM_BLOSC", "1")
+            libs = self.spec["c-blosc"].libs.directories[0]
+            env.append_flags("LDFLAGS", f"-Wl,-rpath,{libs}")
