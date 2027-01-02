@@ -116,7 +116,7 @@ class Gdl(CMakePackage):
         if self.spec.satisfies("+python"):
             args += ["-DPYTHON_MODULE=ON"]
         else:
-            args += ["-DPYTHON_MODULE=OFF"]
+            args += ["-DPYTHON=OFF", "-DPYTHON_MODULE=OFF"]
 
         if self.spec.satisfies("+wx"):
             args += ["-DWXWIDGETS=ON"]
