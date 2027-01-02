@@ -25,7 +25,9 @@ class EprosimaFastdds(CMakePackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("asio")
+    depends_on("asio@:1.32", when="@:2.10")
     depends_on("tinyxml2")
     depends_on("openssl")
+    depends_on("openssl@:3", when="@:2.10")
     depends_on("foonathan-memory")
-    depends_on("eprosima-fastcdr")
+    depends_on("eprosima-fastcdr@:1", when="@:2.10")
