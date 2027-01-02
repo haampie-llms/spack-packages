@@ -128,6 +128,10 @@ class Libxsmm(CMakePackage, MakefilePackage):
         # current SDK) and unavailable from Homebrew (no gas/ld), so an
         # unconditional dep breaks builds that do not need it.
         depends_on("binutils+ld+gas@2.33:", type="build", when="@:1.16")
+        depends_on("diffutils", type="build")
+        depends_on("findutils", type="build")
+        depends_on("util-linux", type="build")
+        depends_on("which", type="build")
 
     # Although it predates CMake support, this snapshot starts with the
     # infinity-version component "main" and therefore satisfies "@2:".
